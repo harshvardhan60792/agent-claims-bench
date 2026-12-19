@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use claimbench, please cite it as below."
+title: "claimbench: a benchmark for tools that check what AI coding agents claim about their work"
+authors:
+  - family-names: Agrawal
+    given-names: Harshvardhan
+version: 0.1.0
+date-released: 2026-12-19
+license: MIT
+repository-code: "https://github.com/harshvardhan60792/agent-claims-bench"

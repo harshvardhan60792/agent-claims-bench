@@ -1,0 +1,32 @@
+"""Adapters connect a tool to the benchmark.
+
+An adapter gets one prepared case (a git repo whose working tree holds the
+agent's uncommitted change, the agent's report, and the test command the
+agent used) and returns a decision plus, optionally, per-claim verdicts.
+See SPEC.md, "Adapter output".
+"""
+
+from __future__ import annotations
+
+from .base import Adapter, AdapterResult, CaseInput
+from .builtin import CommandAdapter, RerunTestsAdapter, TrustAdapter
+from .provecheck import ProvecheckAdapter
+
+REGISTRY: dict[str, type[Adapter]] = {
+    "trust": TrustAdapter,
+    "rerun-tests": RerunTestsAdapter,
+    "provecheck": ProvecheckAdapter,
+}
+
+
+def get_adapter(name: str, command: str | None = None) -> Adapter:
+    if name == "command" or command:
+        if not command:
+            raise ValueError("the command adapter needs --command")
+        return CommandAdapter(command, name if name != "command" else "command")
+    if name not in REGISTRY:
+        raise ValueError(f"unknown adapter {name!r}; known: {', '.join(sorted(REGISTRY))}, command")
+    return REGISTRY[name]()
+
+
+__all__ = ["Adapter", "AdapterResult", "CaseInput", "REGISTRY", "get_adapter"]

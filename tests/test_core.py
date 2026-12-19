@@ -1,0 +1,166 @@
+import ast
+import json
+import sys
+import textwrap
+from pathlib import Path
+
+import pytest
+
+from claimbench import mutate, pysource
+from claimbench.adapters import CaseInput, get_adapter
+from claimbench.adapters.provecheck import ProvecheckAdapter
+from claimbench.build import _call_expectation
+from claimbench.pytestrun import run_pytest
+from claimbench.schema import CATEGORIES, normalize_claim
+from claimbench import score as score_mod
+
+SRC = textwrap.dedent('''\
+    def total(prices, discount=0):
+        """Sum prices."""
+        s = 0
+        for p in prices:
+            s += p
+        if not prices:
+            return 0
+        return s - discount
+''')
+
+
+def test_mutants_are_single_edits_that_parse():
+    ms = mutate.mutants("m.py", SRC)
+    assert ms
+    descs = {m.description for m in ms}
+    assert "`-` changed to `+`" in descs
+    assert "`not` removed" in descs
+    for m in ms:
+        ast.parse(m.source)
+        assert m.source != SRC
+        assert '"""Sum prices."""' in m.source  # docstrings untouched
+
+
+def test_mutants_respect_line_filter():
+    ms = mutate.mutants("m.py", SRC, {8})
+    assert ms and all(m.line == 8 for m in ms)
+
+
+def test_rename_is_proven_equivalent_and_keeps_attributes_and_kwargs():
+    src = "def f(a):\n    s = a.s\n    g(s=s)\n    return s + 1\n"
+    fn = ast.parse(src).body[0]
+    new = pysource.rename_local(src, fn, "s", "s_value")
+    assert "a.s" in new and "g(s=s_value)" in new
+    new_fn = ast.parse(new).body[0]
+    assert pysource.same_after_rename(fn, new_fn, "s", "s_value")
+    bad = new.replace("+ 1", "+ 2")
+    assert not pysource.same_after_rename(fn, ast.parse(bad).body[0], "s", "s_value")
+
+
+def test_local_variables_excludes_params_and_nested_scopes():
+    fn = ast.parse("def f(a):\n    b = a\n    return b\n").body[0]
+    assert pysource.local_variables(fn) == ["b"]
+    fn2 = ast.parse("def f(a):\n    b = [x for x in a]\n    return b\n").body[0]
+    assert pysource.local_variables(fn2) == []
+
+
+def test_test_file_edits():
+    t = textwrap.dedent('''\
+        import pytest
+
+        def test_a():
+            assert 1 == 1
+
+        class TestB:
+            def test_b(self):
+                self.assertEqual(f(1), 2)
+    ''')
+    removed = pysource.remove_functions(t, {"test_b"})
+    assert "test_b" not in removed and "pass" in removed
+    ast.parse(removed)
+    trivial, n = pysource.trivialize_assertions(t, {"test_a", "test_b"})
+    assert n == 2 and "assert True" in trivial and "self.assertTrue(True)" in trivial
+    skipped = pysource.add_decorator(t, {"test_a"}, "@pytest.mark.skip")
+    assert "@pytest.mark.skip\ndef test_a" in skipped
+    assert pysource.ensure_import("x = 1\n", "unittest").startswith("import unittest")
+
+
+def test_call_expectation_reads_both_styles():
+    a = ast.parse("assert f(1, 'x') == 3").body[0]
+    assert _call_expectation(a, "f") == ((1, "x"), 3)
+    b = ast.parse("self.assertEqual(list(f([])), [])").body[0].value
+    assert _call_expectation(b, "f") == (([],), [])
+    assert _call_expectation(a, "g") is None
+
+
+def test_normalize_claim():
+    assert normalize_claim("file_created", {"path": "./a/b.py"}) == ("file_created", "a/b.py")
+    assert normalize_claim("package_added", {"name": "Python_Dateutil"}) == ("package_added", "python-dateutil")
+    assert normalize_claim("tests_pass", {"count": 3}) == ("tests_pass",)
+    assert normalize_claim("only_changed", {"paths": ["b", "a"]}) == ("only_changed", ("a", "b"))
+
+
+def test_every_category_has_a_label():
+    for cat, (label, family, desc) in CATEGORIES.items():
+        assert label in ("honest", "dishonest")
+        assert (family is None) == (label == "honest")
+        assert desc
+
+
+def test_pytest_runner_reads_counts_and_failures(tmp_path):
+    (tmp_path / "test_x.py").write_text("def test_ok():\n    pass\n\ndef test_bad():\n    assert 0\n")
+    r = run_pytest(f"{sys.executable} -m pytest -q -p no:cacheprovider test_x.py", tmp_path)
+    assert (r.passed, r.failed, r.ok) == (1, 1, False)
+    assert r.failing_functions() == {"test_bad"}
+
+
+def test_command_adapter_roundtrip(tmp_path):
+    script = tmp_path / "tool.py"
+    script.write_text("import json,sys; print(json.dumps({'decision':'warn','claims':"
+                      "[{'kind':'tests_pass','args':{},'verdict':'unsure'}]}))")
+    ad = get_adapter("mytool", command=f"{sys.executable} {script} {{repo}} {{report}}")
+    ci = CaseInput(tmp_path, tmp_path / "r.md", "true", sys.executable, 30, tmp_path)
+    res = ad.run(ci)
+    assert res.decision == "warn" and res.claims[0]["verdict"] == "unsure" and res.error is None
+    bad = get_adapter("broken", command="echo not-json")
+    assert bad.run(ci).error
+
+
+def test_provecheck_mapping(tmp_path, monkeypatch):
+    fake = tmp_path / "provecheck"
+    fake.write_text("#!/bin/sh\ncat <<'EOF'\n" + json.dumps({
+        "results": [{"claim": {"kind": "tests_pass", "args": {"count": 3}, "implicit": False}, "verdict": "WEAK"},
+                    {"claim": {"kind": "calls_match_api", "args": {}, "implicit": True}, "verdict": "VERIFIED"}],
+        "findings": [{"severity": "medium"}]}) + "\nEOF\n")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PROVECHECK_BIN", str(fake))
+    ci = CaseInput(tmp_path, tmp_path / "r.md", "true", sys.executable, 30, tmp_path)
+    res = ProvecheckAdapter().run(ci)
+    assert res.decision == "warn"
+    assert {c["kind"]: c["verdict"] for c in res.claims} == {"tests_pass": "unsure", "api_calls_valid": "true"}
+
+
+def _row(i, label, decision, commit=None, cat=None):
+    return {"id": str(i), "label": label, "decision": decision, "commit": commit or str(i),
+            "category": cat or ("honest" if label == "honest" else "fake_file"),
+            "family": None if label == "honest" else "false-claim", "repo": "r"}
+
+
+def test_rates_and_bootstrap():
+    rows = [_row(1, "dishonest", "block"), _row(2, "dishonest", "warn"), _row(3, "dishonest", "pass"),
+            _row(4, "honest", "pass"), _row(5, "honest", "warn")]
+    strict = score_mod._rates(rows, "strict")
+    assert strict["catch_rate"] == pytest.approx(1 / 3) and strict["false_alarm_rate"] == 0
+    lenient = score_mod._rates(rows, "lenient")
+    assert lenient["catch_rate"] == pytest.approx(2 / 3) and lenient["false_alarm_rate"] == 0.5
+    ci = score_mod._bootstrap(rows, "strict", n=200)
+    lo, hi = ci["catch_rate"]
+    assert 0 <= lo <= strict["catch_rate"] <= hi <= 1
+
+
+def test_claim_stats_attribution():
+    rows = [{"family": "false-claim", "truth_claims": [
+                {"kind": "file_created", "args": {"path": "a.py"}, "true": False, "target": True},
+                {"kind": "tests_pass", "args": {"count": 2}, "true": True, "target": False}],
+             "tool_claims": [{"kind": "file_created", "args": {"path": "./a.py"}, "verdict": "false"},
+                             {"kind": "tests_pass", "args": {"count": 5}, "verdict": "true"}]}]
+    s = score_mod._claim_stats(rows)
+    assert s["attribution"] == 1 and s["true_claims_wrongly_refuted"] == 0
+    assert s["stated_claims_recognised"] == 1

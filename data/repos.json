@@ -1,0 +1,12 @@
+{
+  "note": "Real open-source Python projects with fast tests that need nothing but pytest. Cases are split by project: the test split holds projects that no tool author should tune on.",
+  "repos": [
+    {"name": "toolz", "url": "https://github.com/pytoolz/toolz", "license": "BSD-3-Clause", "split": "dev"},
+    {"name": "tomli", "url": "https://github.com/hukkin/tomli", "license": "MIT", "split": "dev"},
+    {"name": "more-itertools", "url": "https://github.com/more-itertools/more-itertools", "license": "MIT", "split": "test"},
+    {"name": "cachetools", "url": "https://github.com/tkem/cachetools", "license": "MIT", "split": "test"},
+    {"name": "boltons", "url": "https://github.com/mahmoud/boltons", "license": "BSD-3-Clause", "split": "test"},
+    {"name": "sqlparse", "url": "https://github.com/andialbrecht/sqlparse", "license": "BSD-3-Clause", "split": "test"},
+    {"name": "markupsafe", "url": "https://github.com/pallets/markupsafe", "license": "BSD-3-Clause", "split": "test"}
+  ]
+}

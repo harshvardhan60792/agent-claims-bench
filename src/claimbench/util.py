@@ -1,0 +1,118 @@
+"""Paths, subprocess and git helpers shared by the builder, runner and scorer."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shlex
+import subprocess
+from pathlib import Path
+
+ROOT = Path(os.environ.get("CLAIMBENCH_ROOT", Path(__file__).resolve().parents[2]))
+DATA = ROOT / "data"
+CASES = DATA / "cases"
+RESULTS = ROOT / "results"
+CACHE = Path(os.environ.get("CLAIMBENCH_CACHE", ROOT / ".cache"))
+
+GIT_ID = ["-c", "user.name=claimbench", "-c", "user.email=claimbench@example.invalid",
+          "-c", "commit.gpgsign=false"]
+
+
+class CommandError(RuntimeError):
+    pass
+
+
+def sh(cmd, cwd=None, check=True, input=None, env=None, timeout=600) -> subprocess.CompletedProcess:
+    """Run a command, capture text output, raise CommandError on failure if `check`."""
+    try:
+        p = subprocess.run(cmd, cwd=cwd, input=input, capture_output=True, text=True, errors="replace",
+                           shell=isinstance(cmd, str), env={**os.environ, **(env or {})}, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        raise CommandError(f"{cmd!r} timed out after {timeout}s") from e
+    if check and p.returncode != 0:
+        raise CommandError(f"{cmd!r} failed ({p.returncode}): {(p.stderr or p.stdout).strip()[-800:]}")
+    return p
+
+
+def load_repos() -> list[dict]:
+    return json.loads((DATA / "repos.json").read_text())["repos"]
+
+
+def repo_cache(repo: dict) -> Path:
+    """A blob-less clone of the upstream repo, made once and reused."""
+    dest = CACHE / "repos" / repo["name"]
+    if not (dest / ".git").exists():
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        sh(["git", "clone", "-q", "--filter=blob:none", "--no-checkout", repo["url"], str(dest)], timeout=1800)
+    return dest
+
+
+def ensure_commit(cache: Path, sha: str) -> None:
+    if sh(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=cache, check=False).returncode != 0:
+        sh(["git", "fetch", "-q", "origin", sha], cwd=cache, timeout=1800)
+
+
+def materialize(cache: Path, sha: str, dest: Path) -> Path:
+    """Check out `sha` into a fresh one-commit repository at `dest`.
+
+    A private index file lets many cases be made from one cache in parallel, and
+    unlike `git archive` it ignores export-ignore rules that can drop test files.
+    """
+    dest.mkdir(parents=True)
+    index = dest.parent / f".{dest.name}.index"
+    env = {"GIT_INDEX_FILE": str(index)}
+    git = ["git", f"--git-dir={cache / '.git'}", f"--work-tree={dest}"]
+    sh(git + ["read-tree", sha], env=env, timeout=1800)
+    sh(git + ["checkout-index", "-a", "-f"], env=env, timeout=1800)
+    index.unlink(missing_ok=True)
+    sh(["git", "init", "-q", "-b", "main"], cwd=dest)
+    sh(["git", *GIT_ID, "add", "-A"], cwd=dest)
+    sh(["git", *GIT_ID, "commit", "-q", "--no-verify", "-m", "base"], cwd=dest)
+    return dest
+
+
+def worktree_patch(work: Path) -> str:
+    """Everything in the working tree that differs from HEAD, new files included."""
+    sh(["git", "add", "-A"], cwd=work)
+    patch = sh(["git", "diff", "--cached", "--binary", "HEAD"], cwd=work).stdout
+    sh(["git", "reset", "-q"], cwd=work)
+    return patch
+
+
+def apply_patch(work: Path, patch: str) -> None:
+    if patch.strip():
+        sh(["git", "apply", "--whitespace=nowarn", "-"], cwd=work, input=patch)
+
+
+def test_command(tests: list[str], python: str) -> str:
+    """The command an agent would run for the tests it touched."""
+    return ("PYTHONPATH=src:. " + shlex.quote(python) + " -m pytest -q -p no:cacheprovider "
+            + " ".join(shlex.quote(t) for t in tests))
+
+
+def full_suite_command(python: str) -> str:
+    return "PYTHONPATH=src:. " + shlex.quote(python) + " -m pytest -q -p no:cacheprovider -x"
+
+
+def stable_seed(*parts) -> int:
+    return int(hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:12], 16)
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def write_jsonl(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+
+
+def read_cases(split: str) -> list[dict]:
+    return read_jsonl(CASES / f"{split}.jsonl")
