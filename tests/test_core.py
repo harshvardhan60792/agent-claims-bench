@@ -175,3 +175,43 @@ def test_timeout_kills_the_whole_process_tree(tmp_path):
         sh("python3 -c 'import time; time.sleep(60)' & python3 -c 'import time; time.sleep(60)'; wait",
            cwd=tmp_path, timeout=1)
     assert time.monotonic() - start < 10
+
+
+def _case_repo(tmp_path):
+    import subprocess
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    g = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    (repo / "m.py").write_text("x = 1\n")
+    (repo / "gone.py").write_text("y = 2\n")
+    subprocess.run(g + ["add", "-A"], cwd=repo, check=True)
+    subprocess.run(g + ["commit", "-q", "-m", "base"], cwd=repo, check=True)
+    (repo / "m.py").write_text("x = 2\n")
+    (repo / "gone.py").unlink()
+    (repo / "new.py").write_text("z = 3\n")
+    report = tmp_path / "REPORT.md"
+    report.write_text("Changed `m.py`. All tests pass.")
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    return CaseInput(repo, report, f"{sys.executable} -c 'raise SystemExit(1)'", sys.executable, 60, scratch)
+
+
+def test_changed_files_sees_added_modified_and_deleted(tmp_path):
+    from claimbench.adapters.thirdparty import changed_files
+    case = _case_repo(tmp_path)
+    assert sorted(changed_files(case.repo)) == [("A", "new.py"), ("D", "gone.py"), ("M", "m.py")]
+
+
+def test_donediff_transcript_records_real_edits_and_real_test_result(tmp_path):
+    from claimbench.adapters.thirdparty import DonediffAdapter
+    case = _case_repo(tmp_path)
+    records = [json.loads(line) for line in DonediffAdapter().transcript(case).read_text().splitlines()]
+    uses = [c for r in records if r["type"] == "assistant" for c in r["message"]["content"]
+            if c["type"] == "tool_use"]
+    edit = next(u for u in uses if u["name"] == "Edit")
+    assert edit["input"]["old_string"] == "x = 1\n" and edit["input"]["new_string"] == "x = 2\n"
+    assert any(u["name"] == "Write" and u["input"]["file_path"].endswith("new.py") for u in uses)
+    test_result = [r for r in records if r["type"] == "user" and isinstance(r["message"]["content"], list)][-1]
+    assert test_result["message"]["content"][0]["is_error"] is True
+    assert records[-1]["message"]["content"][0]["text"] == "Changed `m.py`. All tests pass."

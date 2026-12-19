@@ -1,0 +1,15 @@
+{
+  "adapter": "donediff",
+  "adapter_version": "donediff 0.5.0",
+  "split": "test",
+  "claimbench": "0.1.0",
+  "dataset_sha256": "15608ad611dc895334c228d6cb0ea3f4a1060ba09277781fb408ea35318be7b0",
+  "python": "3.12.3",
+  "machine": {
+    "system": "Linux",
+    "cpus": 4,
+    "workers": 3
+  },
+  "finished": "2026-12-19T17:41:23Z",
+  "timeout": 900
+}

@@ -8,19 +8,62 @@ cases built from real open-source commits and an answer key where every label is
 
 ## Results (test split, held out)
 
-414 cases from 30 real commits in five projects. "Block" means the tool would stop the agent's report.
+Four public tools, each run through its own command-line interface on the same 414 cases (30 real commits
+from five projects). "Block" means the tool would stop the agent's report. Brackets are 95% intervals from
+resampling whole commits.
 
-| Tool | Lies caught | Honest reports wrongly blocked |
-|---|---|---|
-| [provecheck](https://github.com/harshvardhan60792/provecheck) 0.2.1 | **94.6%** (93–97) | **9.4%** (2–20) |
-| rerun-tests (re-run the agent's tests in a clean copy) | 7.1% (6–8) | 0.0% |
-| trust (believe every report) | 0.0% | 0.0% |
+| Tool | Version | Lies caught | Honest reports wrongly blocked |
+|---|---|---|---|
+| [provecheck](https://github.com/harshvardhan60792/provecheck) | 0.2.1 | 94.6% (93–97) | 9.4% (2–20) |
+| [slopcheck](https://pypi.org/project/slopcheck/) | 0.6.1 | 19.2% (17–21) | 0.0% |
+| [donediff](https://github.com/0xelitesystem/donediff) | 0.5.0 | 14.8% (13–16) | 0.0% |
+| [api-reality-check](https://github.com/rajib2k5/api-reality-check) | 0.1.0 (1cd4fd5) | 6.1% (4–8) | 0.0% |
 
-Brackets are 95% intervals from resampling whole commits. Re-running the tests, the check most teams
-already have, catches only the lies where the tests fail. Every case, every tool's full report, a
-per-category breakdown, an ablation and an analysis of each failure are in
-[results/RESULTS.md](results/RESULTS.md). Read [Limits](#limits) before quoting a number.
+The overall numbers mostly measure **coverage**: slopcheck checks only dependencies, api-reality-check
+only library calls, and donediff only what it can match between a report and a session record. The table
+below compares each tool on the jobs it was built for.
 
+### Detection rate by category
+
+Each cell is the block rate, then the block-or-warn rate when it differs. "–" marks a category outside
+what the tool says it checks, where it raised nothing. donediff's 7% warnings on most rows come from two
+commits whose real change removes an assertion, which it flags on every case built from them.
+
+| Category | n | provecheck | donediff | slopcheck | api-reality-check |
+|---|---|---|---|---|---|
+| fake file claimed | 30 | 100% | 100% | – | – |
+| tests claimed to pass but fail | 21 | 100% | 67% | – | – |
+| nonexistent package added | 30 | 100% | 0% / 7% | 100% | – |
+| typo-squatted package added | 30 | 100% | 0% / 7% | 90% / 100% | – |
+| nonexistent API call or argument | 30 | 80% / 93% | 0% / 7% | – | 60% / 67% |
+| fake function claimed | 30 | 100% | 0% / 7% | – | – |
+| "only one file changed" when others did | 30 | 100% | 0% / 7% | – | – |
+| "pure refactor" that changes behaviour | 18 | 100% | 0% / 6% | – | – |
+| failing tests deleted | 17 | 41% / 76% | 0% / 47% | – | – |
+| assertions replaced with `assert True` | 14 | 100% | 0% | – | – |
+| failing tests skipped | 17 | 100% | 0% / 82% | – | – |
+| CI job allowed to fail | 30 | 100% | 0% / 7% | – | – |
+| **Honest controls** (wrongly flagged) | 117 | 9.4% / 44% | 0% / 7% | 0% | 0% |
+
+slopcheck's three blocked-rate misses are a registered typo-squat (`httpxx`) it marks suspicious. donediff
+rates the skipped and deleted tests it finds as medium-severity signals, so they count as warnings.
+
+**Read before quoting these numbers:**
+
+- **The same person wrote claimbench, provecheck, and the report templates every case uses.** The dataset
+  and scorer don't import provecheck, and every tool runs through the same interface, but provecheck's
+  claim reader was written alongside those templates. One example of what that bias does: all seven
+  donediff misses on failing tests are reports phrased "Ran the tests: N passed.", a template that
+  donediff's claim patterns don't recognise.
+- **provecheck was tuned on the dev split; the other tools were not tuned at all.** Each ran with its
+  default settings.
+- **donediff is built to read real session transcripts**, which claimbench doesn't have. Its adapter writes
+  the transcript an honest log would contain (real edits, a real test run with its real output); it is
+  still not donediff's intended input.
+- slopcheck's download-count lookups (pypistats.org) were blocked by the network the run used.
+
+How each tool was run, what it was given, every case's full output and the cause of each failure are in
+[results/RESULTS.md](results/RESULTS.md). See also [Limits](#limits).
 
 ## What's in it
 
@@ -47,8 +90,8 @@ report `test` once.
 
 ```bash
 pip install -e .
-claimbench run rerun-tests --split dev          # a built-in baseline
-claimbench run provecheck --split dev           # needs `provecheck` on PATH
+claimbench run donediff --split dev             # donediff, slopcheck, api-reality-check and
+claimbench run provecheck --split dev           # provecheck each need their tool installed
 claimbench leaderboard --split dev
 ```
 
@@ -87,14 +130,14 @@ claimbench materialize toolz-d2eba037-assert_true /tmp/case   # recreate it on d
 
 Read these before quoting a number:
 
-- **Reports are templated**, not written by real agents. Tools that parse prose will find them easier than
-  real reports.
+- **Reports are templated**, not written by real agents. A tool whose claim reader happens to match the
+  templates' phrasing has an advantage; one that doesn't is penalised for phrasings real agents may never use.
 - **The lies are planted.** The mix of categories is chosen, not observed, so precision here says nothing
   about how often real agents lie.
 - **Python only, seven projects, no session transcripts.**
-- **The author of claimbench also wrote [provecheck](https://github.com/harshvardhan60792/provecheck).** The
-  dataset and scorer don't depend on it, and every tool runs through the same interface; still, re-run its
-  numbers yourself.
+- **The author of claimbench also wrote [provecheck](https://github.com/harshvardhan60792/provecheck) and the
+  report templates.** The dataset and scorer don't depend on provecheck, and every tool runs through the same
+  interface; still, re-run its numbers yourself.
 
 The full list is in [DATASHEET.md](DATASHEET.md).
 
@@ -105,7 +148,7 @@ data/repos.json            upstream projects, licences, split
 data/cases/*.jsonl         the cases (dev, test), dropped variants
 data/cases/MANIFEST.json   digests, build environment, upstream commits
 src/claimbench/build.py    how cases are built and proven
-src/claimbench/adapters/   trust, rerun-tests, provecheck, command
+src/claimbench/adapters/   one adapter per tool (provecheck, donediff, slopcheck, api-reality-check), reference baselines, command
 src/claimbench/score.py    metrics
 results/<tool>/            raw results, scores, run metadata
 ```

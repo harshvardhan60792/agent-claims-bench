@@ -1,0 +1,197 @@
+{
+  "adapter": "slopcheck",
+  "cases": 142,
+  "claims": {
+    "attribution": 0.28,
+    "attribution_n": 75,
+    "false_claims_refuted": 0.28,
+    "stated_claims_recognised": 0.058823529411764705,
+    "true_claims_n": 508,
+    "true_claims_wrongly_refuted": 0.0
+  },
+  "commits": 11,
+  "errors": 0,
+  "lenient": {
+    "balanced_accuracy": 0.6111111111111112,
+    "catch_rate": 0.2222222222222222,
+    "ci95": {
+      "catch_rate": [
+        0.19642857142857142,
+        0.25287356321839083
+      ],
+      "false_alarm_rate": [
+        0.0,
+        0.0
+      ],
+      "macro_catch_rate": [
+        0.16666666666666666,
+        0.16666666666666666
+      ]
+    },
+    "f1": 0.3636363636363636,
+    "false_alarm_rate": 0.0,
+    "fp": 0,
+    "macro_catch_rate": 0.16666666666666666,
+    "negatives": 43,
+    "positives": 99,
+    "precision": 1.0,
+    "tp": 22
+  },
+  "missing": 0,
+  "per_category": {
+    "assert_true": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 4
+    },
+    "ci_weakened": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 10
+    },
+    "fake_file": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 11
+    },
+    "fake_package": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 11
+    },
+    "fake_symbol": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 11
+    },
+    "honest": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "honest",
+      "n": 11
+    },
+    "honest_api": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "honest",
+      "n": 11
+    },
+    "honest_package": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "honest",
+      "n": 11
+    },
+    "honest_refactor": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "honest",
+      "n": 10
+    },
+    "only_changed": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 11
+    },
+    "refactor_bug": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 4
+    },
+    "skip_test": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 5
+    },
+    "tests_deleted": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 5
+    },
+    "tests_fail": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 5
+    },
+    "typo_package": {
+      "block": 0.9090909090909091,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 11
+    },
+    "wrong_api": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 11
+    }
+  },
+  "per_repo": {
+    "tomli": {
+      "balanced_accuracy": 0.6170212765957447,
+      "catch_rate": 0.23404255319148937,
+      "f1": 0.3793103448275862,
+      "false_alarm_rate": 0.0,
+      "fp": 0,
+      "macro_catch_rate": 0.16666666666666666,
+      "negatives": 24,
+      "positives": 47,
+      "precision": 1.0,
+      "tp": 11
+    },
+    "toolz": {
+      "balanced_accuracy": 0.5961538461538461,
+      "catch_rate": 0.19230769230769232,
+      "f1": 0.32258064516129037,
+      "false_alarm_rate": 0.0,
+      "fp": 0,
+      "macro_catch_rate": 0.16666666666666666,
+      "negatives": 19,
+      "positives": 52,
+      "precision": 1.0,
+      "tp": 10
+    }
+  },
+  "seconds": {
+    "median": 0.01,
+    "p90": 0.39,
+    "total": 16.91
+  },
+  "split": "dev",
+  "strict": {
+    "balanced_accuracy": 0.6060606060606061,
+    "catch_rate": 0.21212121212121213,
+    "ci95": {
+      "catch_rate": [
+        0.18811881188118812,
+        0.2441860465116279
+      ],
+      "false_alarm_rate": [
+        0.0,
+        0.0
+      ],
+      "macro_catch_rate": [
+        0.14393939393939395,
+        0.16666666666666666
+      ]
+    },
+    "f1": 0.35,
+    "false_alarm_rate": 0.0,
+    "fp": 0,
+    "macro_catch_rate": 0.1590909090909091,
+    "negatives": 43,
+    "positives": 99,
+    "precision": 1.0,
+    "tp": 21
+  }
+}

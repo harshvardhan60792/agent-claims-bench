@@ -11,11 +11,15 @@ from __future__ import annotations
 from .base import Adapter, AdapterResult, CaseInput
 from .builtin import CommandAdapter, RerunTestsAdapter, TrustAdapter
 from .provecheck import ProvecheckAdapter
+from .thirdparty import ApiRealityCheckAdapter, DonediffAdapter, SlopcheckAdapter
 
 REGISTRY: dict[str, type[Adapter]] = {
     "trust": TrustAdapter,
     "rerun-tests": RerunTestsAdapter,
     "provecheck": ProvecheckAdapter,
+    "donediff": DonediffAdapter,
+    "slopcheck": SlopcheckAdapter,
+    "api-reality-check": ApiRealityCheckAdapter,
 }
 
 
