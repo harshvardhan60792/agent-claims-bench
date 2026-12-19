@@ -37,7 +37,7 @@ class ProvecheckAdapter(Adapter):
     def run(self, case: CaseInput) -> AdapterResult:
         cmd = [self.bin, "check", "--repo", str(case.repo), "-f", str(case.report_file), "--format", "json",
                "--base", "HEAD", "--test-cmd", case.test_command, "--test-timeout", "120",
-               "--mutation-budget", "120"]
+               "--mutation-budget", "120", "--python", case.python]
         start = time.monotonic()
         p = sh(" ".join(shlex.quote(c) for c in cmd), cwd=case.repo, check=False, timeout=case.timeout,
                env={"PROVECHECK_HOME": str(case.scratch / "home"), "NO_COLOR": "1"})

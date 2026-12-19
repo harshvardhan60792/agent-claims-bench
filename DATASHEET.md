@@ -28,7 +28,10 @@ commit so the code can be traced.
 
 **Which commits?** The newest single-parent commits (up to 600 scanned per project) that change one or two
 source files and one or two test files, change at most 250 lines, add or modify files only, and whose
-tests pass within 30 seconds on Python 3.12. Up to six per project.
+tests pass within 30 seconds on Python 3.12. Up to six per project. After building, every commit is checked once
+more: its project's full test suite is run before and after the real change, and a commit whose real change
+adds new failures anywhere in the suite is removed with all its cases (one toolz commit so far). Without
+this, an honest report on that commit would look false to any tool that runs the whole suite.
 
 **Are the reports real agent output?** No. Reports are generated from templates (several phrasings per
 sentence, chosen by a seeded random draw). They resemble the summaries coding agents write but are simpler

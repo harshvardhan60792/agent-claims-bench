@@ -59,6 +59,7 @@ def materialize(cache: Path, sha: str, dest: Path) -> Path:
     A private index file lets many cases be made from one cache in parallel, and
     unlike `git archive` it ignores export-ignore rules that can drop test files.
     """
+    dest = Path(dest).resolve()
     dest.mkdir(parents=True)
     index = dest.parent / f".{dest.name}.index"
     env = {"GIT_INDEX_FILE": str(index)}

@@ -793,6 +793,8 @@ def build(per_repo: int = 5, workers: int = 4, python: str | None = None, only: 
                         print(f"  {repo['name']} {info['commit'][:8]}: {len(cs)} cases", flush=True)
 
     _write_outputs(cases, dropped, commits, python)
+    from .validate import apply_validation
+    apply_validation(workers=workers, python=python)
 
 
 def rebuild(categories: set[str], workers: int = 4, python: str | None = None) -> None:
