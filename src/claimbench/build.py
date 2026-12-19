@@ -31,7 +31,7 @@ from pathlib import Path
 from . import mutate, pysource
 from .pytestrun import run_pytest
 from .schema import CATEGORIES, EXCLUDED, SCHEMA_VERSION
-from .util import (CASES, CommandError, apply_patch, ensure_commit, full_suite_command, load_repos,
+from .util import (CACHE, CASES, CommandError, apply_patch, ensure_commit, full_suite_command, load_repos,
                    materialize, repo_cache, sh, sha256_file, stable_seed, test_command, worktree_patch,
                    write_jsonl)
 
@@ -794,9 +794,25 @@ def build(per_repo: int = 5, workers: int = 4, python: str | None = None, only: 
         print(f"{repo['name']}: {len(cands)} candidate commits", flush=True)
         jobs.append((repo, cands))
 
+    # Every commit's result is saved as it finishes, so an interrupted build resumes
+    # where it stopped. Delete the progress file to start over.
+    progress = CACHE / f"build-progress-{per_repo}.jsonl"
+    done = {}
+    if progress.exists():
+        for line in progress.read_text().splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                done[(rec["repo"], rec["sha"])] = rec
     cases: list[dict] = []
     dropped: list[dict] = []
     commits: list[dict] = []
+
+    def record(repo: dict, sha: str, cs, ds, info) -> None:
+        rec = {"repo": repo["name"], "sha": sha, "cases": cs, "dropped": ds, "info": info}
+        done[(repo["name"], sha)] = rec
+        with progress.open("a") as f:
+            f.write(json.dumps(rec) + "\n")
+
     with ProcessPoolExecutor(workers) as pool:
         for repo, shas in jobs:  # shas: candidate Commits, newest first
             taken = 0
@@ -804,9 +820,15 @@ def build(per_repo: int = 5, workers: int = 4, python: str | None = None, only: 
             for i in range(0, len(shas), workers):
                 if taken >= per_repo:
                     break
-                futs = [pool.submit(_build_one, c, python, repo["split"]) for c in shas[i:i + workers]]
-                for f in futs:
-                    cs, ds, info = f.result()
+                batch = shas[i:i + workers]
+                futs = {c.sha: pool.submit(_build_one, c, python, repo["split"])
+                        for c in batch if (repo["name"], c.sha) not in done}
+                for c in batch:
+                    if c.sha in futs:
+                        cs, ds, info = futs[c.sha].result()
+                        record(repo, c.sha, cs, ds, info)
+                    rec = done[(repo["name"], c.sha)]
+                    cs, ds, info = rec["cases"], rec["dropped"], rec["info"]
                     if info and taken < per_repo:
                         taken += 1
                         cases += cs
