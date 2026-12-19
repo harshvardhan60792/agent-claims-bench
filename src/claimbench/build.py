@@ -574,6 +574,24 @@ class CommitBuilder:
                 rel = str(sib.relative_to(self.head))
                 if rel not in files and not TEST_FILE.search(rel) and not SKIP_SRC.search(rel):
                     files.append(rel)
+        # Names the real commit changes. A function that uses one of them can behave
+        # differently from the base even when its own body is untouched, so "no
+        # behaviour change" would be ambiguous for it.
+        changed_defs: set[str] = set()
+        for p in self.c.src:
+            try:
+                tree = ast.parse(_read(self.head, p))
+            except SyntaxError:
+                continue
+            for node in tree.body:
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Assign)):
+                    span = set(range(pysource.first_line(node) if hasattr(node, "decorator_list") else node.lineno,
+                                     node.end_lineno + 1))
+                    if span & changed.get(p, set()):
+                        if isinstance(node, ast.Assign):
+                            changed_defs |= {t.id for t in node.targets if isinstance(t, ast.Name)}
+                        else:
+                            changed_defs.add(node.name)
         own = []
         for p in files:
             try:
@@ -583,6 +601,10 @@ class CommitBuilder:
             for fn in pysource.top_level_functions(tree):
                 span = set(range(pysource.first_line(fn), fn.end_lineno + 1))
                 if span & changed.get(p, set()) or fn.end_lineno - fn.lineno < 3:
+                    continue
+                used = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name)}
+                used |= {n.attr for n in ast.walk(fn) if isinstance(n, ast.Attribute)}
+                if used & changed_defs:
                     continue
                 if pysource.local_variables(fn):
                     (own if p in self.c.src else cands).append((p, fn.name))

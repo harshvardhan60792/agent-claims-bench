@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "claimbench"
-version = "0.1.0"
+version = "0.2.0"
 description = "A benchmark for tools that check what AI coding agents claim about their work"
 readme = "README.md"
 requires-python = ">=3.10"

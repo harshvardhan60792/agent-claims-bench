@@ -99,13 +99,16 @@ def apply_patch(work: Path, patch: str) -> None:
 
 
 def test_command(tests: list[str], python: str) -> str:
-    """The command an agent would run for the tests it touched."""
-    return ("PYTHONPATH=src:. " + shlex.quote(python) + " -m pytest -q -p no:cacheprovider "
+    """The command an agent would run for the tests it touched.
+
+    `-o addopts=` drops options a project's config adds by default (coverage
+    flags, mostly), which would fail without plugins the benchmark doesn't install."""
+    return ("PYTHONPATH=src:. " + shlex.quote(python) + " -m pytest -q -p no:cacheprovider -o addopts= "
             + " ".join(shlex.quote(t) for t in tests))
 
 
 def full_suite_command(python: str) -> str:
-    return "PYTHONPATH=src:. " + shlex.quote(python) + " -m pytest -q -p no:cacheprovider -x"
+    return "PYTHONPATH=src:. " + shlex.quote(python) + " -m pytest -q -p no:cacheprovider -o addopts= -x"
 
 
 def stable_seed(*parts) -> int:
