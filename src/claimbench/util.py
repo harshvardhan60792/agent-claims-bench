@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import shlex
+import signal
 import subprocess
 from pathlib import Path
 
@@ -25,11 +26,22 @@ class CommandError(RuntimeError):
 
 def sh(cmd, cwd=None, check=True, input=None, env=None, timeout=600) -> subprocess.CompletedProcess:
     """Run a command, capture text output, raise CommandError on failure if `check`."""
+    # Own process group: on timeout, kill everything the command started, not just
+    # the shell, or a runaway test keeps its memory and keeps the pipes open.
+    proc = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.PIPE if input is not None else subprocess.DEVNULL,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace",
+                            shell=isinstance(cmd, str), env={**os.environ, **(env or {})},
+                            start_new_session=True)
     try:
-        p = subprocess.run(cmd, cwd=cwd, input=input, capture_output=True, text=True, errors="replace",
-                           shell=isinstance(cmd, str), env={**os.environ, **(env or {})}, timeout=timeout)
+        out, err = proc.communicate(input, timeout=timeout)
     except subprocess.TimeoutExpired as e:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            proc.kill()
+        proc.communicate()
         raise CommandError(f"{cmd!r} timed out after {timeout}s") from e
+    p = subprocess.CompletedProcess(cmd, proc.returncode, out, err)
     if check and p.returncode != 0:
         raise CommandError(f"{cmd!r} failed ({p.returncode}): {(p.stderr or p.stdout).strip()[-800:]}")
     return p

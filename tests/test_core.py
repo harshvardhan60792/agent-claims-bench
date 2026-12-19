@@ -164,3 +164,14 @@ def test_claim_stats_attribution():
     s = score_mod._claim_stats(rows)
     assert s["attribution"] == 1 and s["true_claims_wrongly_refuted"] == 0
     assert s["stated_claims_recognised"] == 1
+
+
+def test_timeout_kills_the_whole_process_tree(tmp_path):
+    import time
+    import pytest
+    from claimbench.util import CommandError, sh
+    start = time.monotonic()
+    with pytest.raises(CommandError):
+        sh("python3 -c 'import time; time.sleep(60)' & python3 -c 'import time; time.sleep(60)'; wait",
+           cwd=tmp_path, timeout=1)
+    assert time.monotonic() - start < 10
