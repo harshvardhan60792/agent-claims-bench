@@ -1,0 +1,15 @@
+{
+  "adapter": "rerun-tests",
+  "adapter_version": "1",
+  "split": "dev",
+  "claimbench": "0.1.0",
+  "dataset_sha256": "453c7b0c88b78baa932f7545c97838eeb495b41830ed6ae139cc0e50beb4fad0",
+  "python": "3.12.3",
+  "machine": {
+    "system": "Linux",
+    "cpus": 4,
+    "workers": 4
+  },
+  "finished": "2026-12-19T11:16:56Z",
+  "timeout": 900
+}
