@@ -620,7 +620,11 @@ class CommitBuilder:
         for p, fname in cands[:8]:
             src = _read(self.head, p)
             tree = ast.parse(src)
-            fn = next(f for f in pysource.top_level_functions(tree) if f.name == fname)
+            # A file can define the same name twice (e.g. per Python version): use one with locals.
+            fn = next((f for f in pysource.top_level_functions(tree)
+                       if f.name == fname and pysource.local_variables(f)), None)
+            if fn is None:
+                continue
             old = pysource.local_variables(fn)[0]
             new = old + "_value" if len(old) > 1 else {"i": "index", "n": "count", "x": "item"}.get(old, old + "_value")
             names = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name)} | pysource.defined_names(tree)
@@ -778,6 +782,9 @@ def _build_one(commit: Commit, python: str, split: str,
             b.build(categories)
         except CommandError as e:
             return [], [{"commit": sha, "repo": repo["name"], "category": "*", "reason": str(e)[:300]}], None
+        except Exception as e:  # a builder bug on one commit drops that commit, not the build
+            return [], [{"commit": sha, "repo": repo["name"], "category": "*",
+                         "reason": f"builder error: {type(e).__name__}: {e}"[:300]}], None
         if b.head is None:
             return [], [], None
         info = {"repo": repo["name"], "commit": sha, "subject": b.c.subject, "tests": b.c.test_count}
