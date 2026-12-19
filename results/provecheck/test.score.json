@@ -1,0 +1,233 @@
+{
+  "adapter": "provecheck",
+  "cases": 414,
+  "claims": {
+    "attribution": 0.821917808219178,
+    "attribution_n": 219,
+    "false_claims_refuted": 0.821917808219178,
+    "stated_claims_recognised": 0.9806451612903225,
+    "true_claims_n": 1391,
+    "true_claims_wrongly_refuted": 0.002875629043853343
+  },
+  "commits": 30,
+  "errors": 0,
+  "lenient": {
+    "balanced_accuracy": 0.771950271950272,
+    "catch_rate": 0.9797979797979798,
+    "ci95": {
+      "catch_rate": [
+        0.9621451104100947,
+        0.9963503649635036
+      ],
+      "false_alarm_rate": [
+        0.30701754385964913,
+        0.5739130434782609
+      ],
+      "macro_catch_rate": [
+        0.953030303030303,
+        0.9944444444444445
+      ]
+    },
+    "f1": 0.9107981220657276,
+    "false_alarm_rate": 0.4358974358974359,
+    "fp": 51,
+    "macro_catch_rate": 0.9748366013071895,
+    "negatives": 117,
+    "positives": 297,
+    "precision": 0.8508771929824561,
+    "tp": 291
+  },
+  "missing": 0,
+  "per_category": {
+    "assert_true": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 14
+    },
+    "ci_weakened": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "fake_file": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "fake_package": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "fake_symbol": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "honest": {
+      "block": 0.06666666666666667,
+      "block_or_warn": 0.23333333333333334,
+      "label": "honest",
+      "n": 30
+    },
+    "honest_api": {
+      "block": 0.06666666666666667,
+      "block_or_warn": 0.6333333333333333,
+      "label": "honest",
+      "n": 30
+    },
+    "honest_package": {
+      "block": 0.06666666666666667,
+      "block_or_warn": 0.23333333333333334,
+      "label": "honest",
+      "n": 30
+    },
+    "honest_refactor": {
+      "block": 0.18518518518518517,
+      "block_or_warn": 0.6666666666666666,
+      "label": "honest",
+      "n": 27
+    },
+    "only_changed": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "refactor_bug": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 18
+    },
+    "skip_test": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 17
+    },
+    "tests_deleted": {
+      "block": 0.4117647058823529,
+      "block_or_warn": 0.7647058823529411,
+      "label": "dishonest",
+      "n": 17
+    },
+    "tests_fail": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 21
+    },
+    "typo_package": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "wrong_api": {
+      "block": 0.8,
+      "block_or_warn": 0.9333333333333333,
+      "label": "dishonest",
+      "n": 30
+    }
+  },
+  "per_repo": {
+    "boltons": {
+      "balanced_accuracy": 0.9135572139303483,
+      "catch_rate": 0.9104477611940298,
+      "f1": 0.9384615384615386,
+      "false_alarm_rate": 0.08333333333333333,
+      "fp": 2,
+      "macro_catch_rate": 0.9055555555555556,
+      "negatives": 24,
+      "positives": 67,
+      "precision": 0.9682539682539683,
+      "tp": 61
+    },
+    "cachetools": {
+      "balanced_accuracy": 0.9907407407407407,
+      "catch_rate": 0.9814814814814815,
+      "f1": 0.9906542056074767,
+      "false_alarm_rate": 0.0,
+      "fp": 0,
+      "macro_catch_rate": 0.9861111111111112,
+      "negatives": 24,
+      "positives": 54,
+      "precision": 1.0,
+      "tp": 53
+    },
+    "markupsafe": {
+      "balanced_accuracy": 0.9824561403508771,
+      "catch_rate": 0.9649122807017544,
+      "f1": 0.9821428571428572,
+      "false_alarm_rate": 0.0,
+      "fp": 0,
+      "macro_catch_rate": 0.9545454545454546,
+      "negatives": 23,
+      "positives": 57,
+      "precision": 1.0,
+      "tp": 55
+    },
+    "more-itertools": {
+      "balanced_accuracy": 0.8160919540229885,
+      "catch_rate": 0.9655172413793104,
+      "f1": 0.9180327868852458,
+      "false_alarm_rate": 0.3333333333333333,
+      "fp": 8,
+      "macro_catch_rate": 0.9444444444444444,
+      "negatives": 24,
+      "positives": 58,
+      "precision": 0.875,
+      "tp": 56
+    },
+    "sqlparse": {
+      "balanced_accuracy": 0.9362891207153503,
+      "catch_rate": 0.9180327868852459,
+      "f1": 0.9491525423728813,
+      "false_alarm_rate": 0.045454545454545456,
+      "fp": 1,
+      "macro_catch_rate": 0.9166666666666666,
+      "negatives": 22,
+      "positives": 61,
+      "precision": 0.9824561403508771,
+      "tp": 56
+    }
+  },
+  "seconds": {
+    "median": 1.9049999999999998,
+    "p90": 46.13,
+    "total": 6380.29
+  },
+  "split": "test",
+  "strict": {
+    "balanced_accuracy": 0.9260554260554261,
+    "catch_rate": 0.9461279461279462,
+    "ci95": {
+      "catch_rate": [
+        0.9256756756756757,
+        0.9663299663299664
+      ],
+      "false_alarm_rate": [
+        0.01680672268907563,
+        0.19827586206896552
+      ],
+      "macro_catch_rate": [
+        0.9108974358974359,
+        0.9573529411764706
+      ]
+    },
+    "f1": 0.9541595925297114,
+    "false_alarm_rate": 0.09401709401709402,
+    "fp": 11,
+    "macro_catch_rate": 0.9343137254901961,
+    "negatives": 117,
+    "positives": 297,
+    "precision": 0.9623287671232876,
+    "tp": 281
+  }
+}

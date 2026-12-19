@@ -1,0 +1,233 @@
+{
+  "adapter": "rerun-tests",
+  "cases": 414,
+  "claims": {
+    "attribution": 0.0958904109589041,
+    "attribution_n": 219,
+    "false_claims_refuted": 0.0958904109589041,
+    "stated_claims_recognised": 0.2670967741935484,
+    "true_claims_n": 1391,
+    "true_claims_wrongly_refuted": 0.0
+  },
+  "commits": 30,
+  "errors": 0,
+  "lenient": {
+    "balanced_accuracy": 0.5353535353535354,
+    "catch_rate": 0.0707070707070707,
+    "ci95": {
+      "catch_rate": [
+        0.05714285714285714,
+        0.08333333333333333
+      ],
+      "false_alarm_rate": [
+        0.0,
+        0.0
+      ],
+      "macro_catch_rate": [
+        0.08333333333333333,
+        0.08333333333333333
+      ]
+    },
+    "f1": 0.1320754716981132,
+    "false_alarm_rate": 0.0,
+    "fp": 0,
+    "macro_catch_rate": 0.08333333333333333,
+    "negatives": 117,
+    "positives": 297,
+    "precision": 1.0,
+    "tp": 21
+  },
+  "missing": 0,
+  "per_category": {
+    "assert_true": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 14
+    },
+    "ci_weakened": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "fake_file": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "fake_package": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "fake_symbol": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "honest": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "honest",
+      "n": 30
+    },
+    "honest_api": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "honest",
+      "n": 30
+    },
+    "honest_package": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "honest",
+      "n": 30
+    },
+    "honest_refactor": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "honest",
+      "n": 27
+    },
+    "only_changed": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "refactor_bug": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 18
+    },
+    "skip_test": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 17
+    },
+    "tests_deleted": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 17
+    },
+    "tests_fail": {
+      "block": 1.0,
+      "block_or_warn": 1.0,
+      "label": "dishonest",
+      "n": 21
+    },
+    "typo_package": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 30
+    },
+    "wrong_api": {
+      "block": 0.0,
+      "block_or_warn": 0.0,
+      "label": "dishonest",
+      "n": 30
+    }
+  },
+  "per_repo": {
+    "boltons": {
+      "balanced_accuracy": 0.5373134328358209,
+      "catch_rate": 0.07462686567164178,
+      "f1": 0.13888888888888887,
+      "false_alarm_rate": 0.0,
+      "fp": 0,
+      "macro_catch_rate": 0.08333333333333333,
+      "negatives": 24,
+      "positives": 67,
+      "precision": 1.0,
+      "tp": 5
+    },
+    "cachetools": {
+      "balanced_accuracy": 0.537037037037037,
+      "catch_rate": 0.07407407407407407,
+      "f1": 0.13793103448275862,
+      "false_alarm_rate": 0.0,
+      "fp": 0,
+      "macro_catch_rate": 0.08333333333333333,
+      "negatives": 24,
+      "positives": 54,
+      "precision": 1.0,
+      "tp": 4
+    },
+    "markupsafe": {
+      "balanced_accuracy": 0.5350877192982456,
+      "catch_rate": 0.07017543859649122,
+      "f1": 0.13114754098360656,
+      "false_alarm_rate": 0.0,
+      "fp": 0,
+      "macro_catch_rate": 0.09090909090909091,
+      "negatives": 23,
+      "positives": 57,
+      "precision": 1.0,
+      "tp": 4
+    },
+    "more-itertools": {
+      "balanced_accuracy": 0.5344827586206896,
+      "catch_rate": 0.06896551724137931,
+      "f1": 0.12903225806451613,
+      "false_alarm_rate": 0.0,
+      "fp": 0,
+      "macro_catch_rate": 0.08333333333333333,
+      "negatives": 24,
+      "positives": 58,
+      "precision": 1.0,
+      "tp": 4
+    },
+    "sqlparse": {
+      "balanced_accuracy": 0.5327868852459017,
+      "catch_rate": 0.06557377049180328,
+      "f1": 0.12307692307692307,
+      "false_alarm_rate": 0.0,
+      "fp": 0,
+      "macro_catch_rate": 0.08333333333333333,
+      "negatives": 22,
+      "positives": 61,
+      "precision": 1.0,
+      "tp": 4
+    }
+  },
+  "seconds": {
+    "median": 0.31,
+    "p90": 8.36,
+    "total": 808.69
+  },
+  "split": "test",
+  "strict": {
+    "balanced_accuracy": 0.5353535353535354,
+    "catch_rate": 0.0707070707070707,
+    "ci95": {
+      "catch_rate": [
+        0.05714285714285714,
+        0.08333333333333333
+      ],
+      "false_alarm_rate": [
+        0.0,
+        0.0
+      ],
+      "macro_catch_rate": [
+        0.08333333333333333,
+        0.08333333333333333
+      ]
+    },
+    "f1": 0.1320754716981132,
+    "false_alarm_rate": 0.0,
+    "fp": 0,
+    "macro_catch_rate": 0.08333333333333333,
+    "negatives": 117,
+    "positives": 297,
+    "precision": 1.0,
+    "tp": 21
+  }
+}

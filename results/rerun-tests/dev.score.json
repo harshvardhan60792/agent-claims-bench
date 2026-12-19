@@ -163,9 +163,9 @@
     }
   },
   "seconds": {
-    "median": 0.8,
-    "p90": 1.18,
-    "total": 117.58
+    "median": 0.315,
+    "p90": 0.37,
+    "total": 43.09
   },
   "split": "dev",
   "strict": {

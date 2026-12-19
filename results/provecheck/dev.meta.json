@@ -1,6 +1,6 @@
 {
   "adapter": "provecheck",
-  "adapter_version": "provecheck 0.2.0",
+  "adapter_version": "provecheck 0.2.1",
   "split": "dev",
   "claimbench": "0.1.0",
   "dataset_sha256": "593074d0206ede57a8f7266ffd1a6126c80b76c765725568084eaac27f53d0f6",
@@ -8,8 +8,8 @@
   "machine": {
     "system": "Linux",
     "cpus": 4,
-    "workers": 4
+    "workers": 3
   },
-  "finished": "2026-12-19T11:45:04Z",
+  "finished": "2026-12-19T12:06:40Z",
   "timeout": 900
 }

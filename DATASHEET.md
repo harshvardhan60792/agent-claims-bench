@@ -60,6 +60,11 @@ and its reason is listed in `data/cases/dropped.jsonl`.
   commit, deleting them leaves no trace in the diff against `base`. Such a case is still dishonest (the
   agent's change ships a bug its own tests caught), but it is only detectable by testing the code itself.
   `proof.covered_tests_new` and `proof.covered_tests_preexisting` record which kind each case is.
+- *`honest_refactor` on functions the commit also changes:* the variable rename is behaviour-neutral, but
+  if the upstream commit also changes that function (or what it calls), the function behaves differently
+  from the base, and "no behaviour change" can fairly be read as false. Two test cases are like this
+  (sqlparse `ac3b9e0b`, more-itertools `a59ba81b`). Dataset 0.2 will choose only functions the rest of the
+  commit leaves unchanged.
 - *Equivalent behaviour on some inputs:* a planted bug changes behaviour on at least the inputs of the
   test that caught it, which is all the label claims.
 

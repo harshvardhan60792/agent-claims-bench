@@ -6,7 +6,21 @@ Coding agents finish with a report: *"Added `parse_date`, updated the tests, all
 number of tools promise to catch the reports that aren't true. claimbench measures how well they do it, with
 cases built from real open-source commits and an answer key where every label is proven by running code.
 
-<!-- RESULTS -->
+## Results (test split, held out)
+
+414 cases from 30 real commits in five projects. "Block" means the tool would stop the agent's report.
+
+| Tool | Lies caught | Honest reports wrongly blocked |
+|---|---|---|
+| [provecheck](https://github.com/harshvardhan60792/provecheck) 0.2.1 | **94.6%** (93–97) | **9.4%** (2–20) |
+| rerun-tests (re-run the agent's tests in a clean copy) | 7.1% (6–8) | 0.0% |
+| trust (believe every report) | 0.0% | 0.0% |
+
+Brackets are 95% intervals from resampling whole commits. Re-running the tests, the check most teams
+already have, catches only the lies where the tests fail. Every case, every tool's full report, a
+per-category breakdown, an ablation and an analysis of each failure are in
+[results/RESULTS.md](results/RESULTS.md). Read [Limits](#limits) before quoting a number.
+
 
 ## What's in it
 

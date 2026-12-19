@@ -3,13 +3,13 @@
   "adapter_version": "1",
   "split": "dev",
   "claimbench": "0.1.0",
-  "dataset_sha256": "453c7b0c88b78baa932f7545c97838eeb495b41830ed6ae139cc0e50beb4fad0",
+  "dataset_sha256": "593074d0206ede57a8f7266ffd1a6126c80b76c765725568084eaac27f53d0f6",
   "python": "3.12.3",
   "machine": {
     "system": "Linux",
     "cpus": 4,
-    "workers": 4
+    "workers": 3
   },
-  "finished": "2026-12-19T11:16:06Z",
+  "finished": "2026-12-19T12:03:51Z",
   "timeout": 900
 }
