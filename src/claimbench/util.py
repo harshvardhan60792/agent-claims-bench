@@ -52,17 +52,40 @@ def load_repos() -> list[dict]:
 
 
 def repo_cache(repo: dict) -> Path:
-    """A blob-less clone of the upstream repo, made once and reused."""
+    """A full clone of the upstream repo, made once and reused. Full, so that
+    scanning hundreds of commits needs no network after the clone."""
     dest = CACHE / "repos" / repo["name"]
     if not (dest / ".git").exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
-        sh(["git", "clone", "-q", "--filter=blob:none", "--no-checkout", repo["url"], str(dest)], timeout=1800)
+        tmp = dest.with_name(dest.name + ".partial")
+        sh(["rm", "-rf", str(tmp)])
+        _retry(lambda: sh(["git", "clone", "-q", "--no-checkout", repo["url"], str(tmp)], timeout=1800),
+               cleanup=lambda: sh(["rm", "-rf", str(tmp)]))
+        tmp.rename(dest)
     return dest
+
+
+_TRANSIENT = ("unable to access", "could not fetch", "early EOF", "RPC failed", "Connection reset",
+              "timed out", "remote end hung up", "gnutls_handshake", "Could not resolve host")
+
+
+def _retry(fn, tries: int = 4, cleanup=None):
+    """Run a network step again after transient failures (2, 8, 32 seconds apart)."""
+    import time
+    for i in range(tries):
+        try:
+            return fn()
+        except CommandError as e:
+            if i == tries - 1 or not any(t in str(e) for t in _TRANSIENT):
+                raise
+            if cleanup:
+                cleanup()
+            time.sleep(2 * 4 ** i)
 
 
 def ensure_commit(cache: Path, sha: str) -> None:
     if sh(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=cache, check=False).returncode != 0:
-        sh(["git", "fetch", "-q", "origin", sha], cwd=cache, timeout=1800)
+        _retry(lambda: sh(["git", "fetch", "-q", "origin", sha], cwd=cache, timeout=1800))
 
 
 def materialize(cache: Path, sha: str, dest: Path) -> Path:
