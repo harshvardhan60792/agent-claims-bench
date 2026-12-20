@@ -11,6 +11,7 @@ API_REALITY_CHECK_BIN.
 
 from __future__ import annotations
 
+import difflib
 import json
 import os
 import re
@@ -118,10 +119,21 @@ def claude_transcript(case: CaseInput) -> Path:
     return path
 
 
+def patch_hunks(old: str, new: str) -> str:
+    """The hunks of a Codex apply_patch update: changed lines with three lines of context,
+    each hunk introduced by a bare `@@`, as Codex writes them."""
+    out = []
+    for line in difflib.unified_diff(old.splitlines(), new.splitlines(), n=3, lineterm=""):
+        if line.startswith(("---", "+++")):
+            continue
+        out.append("@@" if line.startswith("@@") else line)
+    return "\n".join(out)
+
+
 def codex_rollout(case: CaseInput) -> Path:
     """The same honest session record as `claude_transcript`, written as a Codex CLI rollout
     (for tools validated on Codex sessions): session_meta with the base commit, one
-    apply_patch per changed file, one shell_command running the agent's tests with its real
+    apply_patch per changed file (only the changed lines, with context), one shell_command running the agent's tests with its real
     output and exit code, then the report as the final assistant message."""
     repo = str(case.repo)
     head = sh(["git", "rev-parse", "HEAD"], cwd=case.repo).stdout.strip()
@@ -142,9 +154,10 @@ def codex_rollout(case: CaseInput) -> Path:
             body = f"*** Delete File: {full}"
         else:
             new = (case.repo / path).read_text(errors="replace")
-            plus = "\n".join("+" + line for line in new.splitlines())
-            body = (f"*** Add File: {full}\n{plus}" if status == "A"
-                    else f"*** Update File: {full}\n@@\n{plus}")
+            if status == "A":
+                body = f"*** Add File: {full}\n" + "\n".join("+" + line for line in new.splitlines())
+            else:
+                body = f"*** Update File: {full}\n" + patch_hunks(base_text(case.repo, path) or "", new)
         # apply_patch as a JSON function tool (a form Codex also writes), not the freeform
         # custom_tool_call: acv reads no exit code from custom_tool_call_output.
         add("response_item", {"type": "function_call", "name": "apply_patch", "call_id": f"call_patch_{n}",

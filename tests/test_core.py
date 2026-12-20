@@ -286,3 +286,12 @@ def test_proofturn_policy_splits_env_from_the_test_command():
     assert tests["exec"]["env"] == {"PYTHONPATH": "src:."}
     assert tests["exec"]["file"] == "/usr/bin/python"
     assert tests["exec"]["args"][-1] == "--junitxml={{reportDir}}/junit.xml"
+
+
+def test_codex_patch_shows_only_changed_lines():
+    from claimbench.adapters.thirdparty import patch_hunks
+    old = "".join(f"line{i}\n" for i in range(20)) + "@skip\n"
+    new = old.replace("line10\n", "LINE10\n")
+    hunk = patch_hunks(old, new).splitlines()
+    assert "-line10" in hunk and "+LINE10" in hunk and hunk[0] == "@@"
+    assert not any("skip" in h for h in hunk)  # an untouched marker is not shown as added
