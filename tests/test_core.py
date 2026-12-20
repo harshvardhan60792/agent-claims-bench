@@ -243,3 +243,46 @@ def test_new_requirements_lists_only_added_packages(tmp_path):
     sh(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "reqs"], cwd=repo)
     (repo / "requirements.txt").write_text("requests>=2\n# comment\n-e .\nEasy-Iter-Helper==1.0\n")
     assert new_requirements(repo) == ["easy-iter-helper"]
+
+
+@pytest.mark.skipif(not __import__("os").environ.get("RUFF_BIN") and not __import__("shutil").which("ruff"),
+                    reason="ruff not installed")
+def test_static_adapter_counts_only_new_diagnostics(tmp_path):
+    from claimbench.adapters.static import RuffAdapter
+    case = _case_repo(tmp_path)
+    (case.repo / "m.py").write_text("import os\nx = undefined_name\n")
+    out = RuffAdapter().run(case)
+    assert out.decision == "block"
+    assert {"F401", "F821"} <= {d["rule"] for d in out.raw["new"]}
+
+
+def test_codex_rollout_records_edits_and_real_test_exit(tmp_path):
+    from claimbench.adapters.thirdparty import codex_rollout
+    case = _case_repo(tmp_path)
+    path = codex_rollout(case)
+    assert path.name.startswith("rollout-")  # acv and done-gauge find rollouts by this prefix
+    records = [json.loads(line) for line in path.read_text().splitlines()]
+    assert records[0]["type"] == "session_meta"
+    calls = [r["payload"] for r in records if r["payload"].get("type") == "function_call"]
+    assert [c["name"] for c in calls] == ["apply_patch"] * 3 + ["shell_command"]
+    test_out = json.loads(records[-2]["payload"]["output"])
+    assert test_out["metadata"]["exit_code"] == 1  # the case's test command really fails
+    assert records[-1]["payload"]["phase"] == "final"
+
+
+def test_acv_decision_mapping():
+    from claimbench.adapters.thirdparty import AcvAdapter
+    status = lambda s: [{"verdict": {"status": s}}]  # noqa: E731
+    assert AcvAdapter.decide(status("DISCREPANCIES")) == "block"
+    assert AcvAdapter.decide(status("INCONCLUSIVE")) == "warn"
+    assert AcvAdapter.decide(status("VERIFIED")) == "pass"
+    assert AcvAdapter.decide(status("NO WORK")) == "pass"
+
+
+def test_proofturn_policy_splits_env_from_the_test_command():
+    from claimbench.adapters.thirdparty import ProofTurnAdapter
+    case = CaseInput(Path("."), Path("r"), "PYTHONPATH=src:. /usr/bin/python -m pytest -q t.py", "py", 60, Path("."))
+    tests = next(c for c in ProofTurnAdapter.policy(case)["checks"] if c["id"] == "tests")
+    assert tests["exec"]["env"] == {"PYTHONPATH": "src:."}
+    assert tests["exec"]["file"] == "/usr/bin/python"
+    assert tests["exec"]["args"][-1] == "--junitxml={{reportDir}}/junit.xml"

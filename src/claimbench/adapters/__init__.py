@@ -12,9 +12,9 @@ from .base import Adapter, AdapterResult, CaseInput
 from .builtin import CommandAdapter, RerunTestsAdapter, TrustAdapter
 from .provecheck import ProvecheckAdapter
 from .static import MypyAdapter, PylintAdapter, PyrightAdapter, RuffAdapter
-from .thirdparty import (ApiRealityCheckAdapter, ClaimCheckAdapter, DonediffAdapter, PhantomGuardAdapter,
+from .thirdparty import (AcvAdapter, AgentVerifyAdapter, DoneGaugeAdapter, ProofTurnAdapter, ApiRealityCheckAdapter, ClaimCheckAdapter, ClaimCheckHookAdapter, DonediffAdapter, PhantomGuardAdapter,
                          PkgguardAdapter, SlopcheckAdapter, SlopguardAdapter, SlopspotterAdapter, SlopstopAdapter,
-                         SlopwatchAdapter, VeridictAdapter)
+                         SlopwatchAdapter, TruthAdapter, VeridictAdapter)
 
 REGISTRY: dict[str, type[Adapter]] = {
     "trust": TrustAdapter,
@@ -25,6 +25,12 @@ REGISTRY: dict[str, type[Adapter]] = {
     "api-reality-check": ApiRealityCheckAdapter,
     "veridict": VeridictAdapter,
     "claim-check": ClaimCheckAdapter,
+    "claim-check-hook": ClaimCheckHookAdapter,
+    "truth": TruthAdapter,
+    "acv": AcvAdapter,
+    "agent-verify": AgentVerifyAdapter,
+    "done-gauge": DoneGaugeAdapter,
+    "proofturn": ProofTurnAdapter,
     "slopguard": SlopguardAdapter,
     "slopstop": SlopstopAdapter,
     "slopspotter": SlopspotterAdapter,

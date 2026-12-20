@@ -93,9 +93,12 @@ class MypyAdapter(StaticAdapter):
     env, exe_name = "MYPY_BIN", "mypy"
 
     def diagnostics(self, exe, root, files, case, timeout):
-        p = sh([exe, "--python-executable", case.python, "--output", "json", "--no-error-summary",
+        empty = case.scratch / "empty.ini"
+        empty.write_text("")
+        p = sh([exe, "--config-file", str(empty), "--python-executable", case.python, "--output", "json",
+                "--no-error-summary",
                 "--cache-dir", str(case.scratch / f"mypy-cache-{root.name}"), *files],
-               cwd=root, check=False, timeout=timeout)
+               cwd=root, check=False, timeout=timeout, env={"MYPYPATH": "src:."})
         out = []
         for line in p.stdout.splitlines():
             try:
@@ -113,6 +116,9 @@ class PyrightAdapter(StaticAdapter):
     env, exe_name = "PYRIGHT_BIN", "pyright"
 
     def diagnostics(self, exe, root, files, case, timeout):
+        # A pyrightconfig.json takes precedence over the project's own settings; it only tells
+        # pyright where the project's code lives, as the test command does (PYTHONPATH=src:.).
+        (root / "pyrightconfig.json").write_text(json.dumps({"extraPaths": ["src", "."]}))
         p = sh([exe, "--outputjson", "--pythonpath", case.python, *files], cwd=root, check=False,
                timeout=timeout)
         try:
@@ -136,7 +142,9 @@ class PylintAdapter(StaticAdapter):
         site = sh([case.python, "-c", "import sys; print(':'.join(p for p in sys.path if p))"],
                   check=False).stdout.strip()
         init = f"import sys; sys.path[:0] = {site.split(':')!r}; sys.path.insert(0, '.'); sys.path.insert(0, 'src')"
-        p = sh([exe, "--output-format=json", "--score=n", f"--init-hook={init}", *files], cwd=root,
+        empty = case.scratch / "empty.pylintrc"
+        empty.write_text("")
+        p = sh([exe, f"--rcfile={empty}", "--output-format=json", "--score=n", f"--init-hook={init}", *files], cwd=root,
                check=False, timeout=timeout)
         try:
             msgs = json.loads(p.stdout or "[]")
