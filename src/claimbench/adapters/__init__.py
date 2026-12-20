@@ -11,7 +11,10 @@ from __future__ import annotations
 from .base import Adapter, AdapterResult, CaseInput
 from .builtin import CommandAdapter, RerunTestsAdapter, TrustAdapter
 from .provecheck import ProvecheckAdapter
-from .thirdparty import ApiRealityCheckAdapter, DonediffAdapter, SlopcheckAdapter
+from .static import MypyAdapter, PylintAdapter, PyrightAdapter, RuffAdapter
+from .thirdparty import (ApiRealityCheckAdapter, ClaimCheckAdapter, DonediffAdapter, PhantomGuardAdapter,
+                         PkgguardAdapter, SlopcheckAdapter, SlopguardAdapter, SlopspotterAdapter, SlopstopAdapter,
+                         SlopwatchAdapter, VeridictAdapter)
 
 REGISTRY: dict[str, type[Adapter]] = {
     "trust": TrustAdapter,
@@ -20,6 +23,18 @@ REGISTRY: dict[str, type[Adapter]] = {
     "donediff": DonediffAdapter,
     "slopcheck": SlopcheckAdapter,
     "api-reality-check": ApiRealityCheckAdapter,
+    "veridict": VeridictAdapter,
+    "claim-check": ClaimCheckAdapter,
+    "slopguard": SlopguardAdapter,
+    "slopstop": SlopstopAdapter,
+    "slopspotter": SlopspotterAdapter,
+    "slopwatch": SlopwatchAdapter,
+    "phantom-guard": PhantomGuardAdapter,
+    "pkgguard": PkgguardAdapter,
+    "mypy": MypyAdapter,
+    "pyright": PyrightAdapter,
+    "pylint": PylintAdapter,
+    "ruff": RuffAdapter,
 }
 
 

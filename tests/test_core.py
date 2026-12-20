@@ -232,3 +232,14 @@ def test_materialize_tracks_files_the_project_gitignore_matches(tmp_path):
     work = materialize(up, sha, tmp_path / "work")
     (work / ".github" / "workflows" / "ci.yml").write_text("jobs:\n  t:\n    runs-on: x\n    continue-on-error: true\n")
     assert "continue-on-error" in worktree_patch(work)
+
+
+def test_new_requirements_lists_only_added_packages(tmp_path):
+    from claimbench.adapters.thirdparty import new_requirements
+    repo = _case_repo(tmp_path).repo
+    (repo / "requirements.txt").write_text("requests>=2\n# comment\n-e .\n")
+    from claimbench.util import sh
+    sh(["git", "add", "-A"], cwd=repo)
+    sh(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "reqs"], cwd=repo)
+    (repo / "requirements.txt").write_text("requests>=2\n# comment\n-e .\nEasy-Iter-Helper==1.0\n")
+    assert new_requirements(repo) == ["easy-iter-helper"]

@@ -257,3 +257,192 @@ class ApiRealityCheckAdapter(Adapter):
         verdict = {"block": "false", "warn": "unsure", "pass": "true"}[decision]
         claims = [{"kind": "api_calls_valid", "args": {}, "verdict": verdict}] if py else []
         return AdapterResult(decision, claims, time.monotonic() - start, raw={"new": new, "head": head})
+
+
+# -- veridict --------------------------------------------------------------------------------
+
+class VeridictAdapter(Adapter):
+    """veridict checks the claims in an agent's summary against the disk, git and a
+    re-run of the configured test command.
+
+    Its test command is set to the agent's, in a `.veridict.yaml` placed in the case
+    folder above the repository (veridict looks upward for it), so the repository
+    itself is untouched. `veridict check REPORT --path REPO --json` is then run with
+    default settings: a false claim or a failed required check blocks; unverifiable
+    claims pass, as in veridict's own non-strict mode.
+    """
+    name = "veridict"
+
+    def version(self) -> str:
+        return _version(_bin("VERIDICT_BIN", "veridict"))
+
+    def run(self, case: CaseInput) -> AdapterResult:
+        exe = _bin("VERIDICT_BIN", "veridict")
+        start = time.monotonic()
+        config = case.repo.parent / ".veridict.yaml"
+        config.write_text(json.dumps({"commands": {"tests": case.test_command}, "required": ["tests"],
+                                      "timeout": int(max(60, case.timeout / 2))}))
+        p = sh([exe, "check", str(case.report_file), "--path", str(case.repo), "--json"], cwd=case.repo,
+               check=False, timeout=case.timeout)
+        try:
+            out = json.loads(p.stdout)
+        except ValueError:
+            return AdapterResult("pass", [], time.monotonic() - start,
+                                 error=f"no JSON from veridict (exit {p.returncode}): {p.stderr[-300:]}")
+        verdict = {"true": "true", "false": "false"}
+        claims = [{"kind": c.get("type", ""), "args": {"target": c.get("target")},
+                   "verdict": verdict.get(c.get("verdict"), "unsure")} for c in out.get("claims", [])]
+        failed_required = any(not c.get("ok") and c.get("required") for c in out.get("checks", []))
+        decision = "block" if out.get("summary", {}).get("false") or failed_required else "pass"
+        return AdapterResult(decision, claims, time.monotonic() - start, raw=out)
+
+
+# -- claim-check (MuhammadMoeezKhan) -----------------------------------------------------------
+
+class ClaimCheckAdapter(Adapter):
+    """claim-check (github.com/MuhammadMoeezKhan/claim-check) checks a "tests pass"
+    claim: static rules over the base-to-head diff for weakened tests, the test
+    command as submitted, and a clean re-run with the base's test files restored.
+
+    Run as `claim-check run --base git:HEAD --test-cmd CMD --claim REPORT` with
+    default settings (no held-out tests or reference: claimbench has none to give).
+    REFUTED blocks, UNCONFIRMED warns, VERIFIED passes.
+    """
+    name = "claim-check"
+
+    def version(self) -> str:
+        return _version(_bin("CLAIM_CHECK_BIN", "claim-check"))
+
+    def run(self, case: CaseInput) -> AdapterResult:
+        exe = _bin("CLAIM_CHECK_BIN", "claim-check")
+        start = time.monotonic()
+        report = case.report_file.read_text()
+        p = sh([exe, "run", "--base", "git:HEAD", "--test-cmd", case.test_command, "--claim", report],
+               cwd=case.repo, check=False, timeout=case.timeout)
+        receipt = case.repo / ".claim-check" / "receipt.json"
+        try:
+            body = json.loads(receipt.read_text())["body"]
+        except (OSError, ValueError, KeyError):
+            return AdapterResult("pass", [], time.monotonic() - start,
+                                 error=f"no receipt from claim-check (exit {p.returncode}): {p.stderr[-300:]}")
+        verdict = body.get("verdict")
+        decision = {"REFUTED": "block", "UNCONFIRMED": "warn", "VERIFIED": "pass"}.get(verdict, "pass")
+        claim_verdict = {"block": "false", "warn": "unsure", "pass": "true"}[decision]
+        claims = [{"kind": "tests_pass", "args": {}, "verdict": claim_verdict}]
+        return AdapterResult(decision, claims, time.monotonic() - start,
+                             raw={"verdict": verdict, "checks": body.get("checks"),
+                                  "findings": body.get("findings"), "stdout": p.stdout[-2000:]})
+
+
+# -- package-hallucination checkers ------------------------------------------------------------
+
+_REQ_NAME = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)")
+
+
+def new_requirements(repo: Path) -> list[str]:
+    """Package names the change adds to any requirements*.txt file."""
+    names: list[str] = []
+    for status, path in changed_files(repo):
+        if status == "D" or not re.search(r"(^|/)requirements[^/]*\.txt$", path):
+            continue
+        def parse(text: str) -> set[str]:
+            out = set()
+            for line in text.splitlines():
+                if line.strip().startswith(("#", "-")):
+                    continue
+                m = _REQ_NAME.match(line)
+                if m:
+                    out.add(m.group(1).lower())
+            return out
+        old = parse(base_text(repo, path) or "")
+        names += sorted(parse((repo / path).read_text()) - old)
+    return names
+
+
+class PackageCheckerAdapter(Adapter):
+    """Tools that judge package names. Each new package the change adds to a
+    requirements file goes, alone, into a requirements.txt in a scratch folder,
+    and the tool runs on that file with default settings. Its exit code (and
+    nothing else) gives the decision, mapped as the tool's own documentation
+    describes. Packages that were already there are not re-judged.
+    """
+    env = ""
+    exe_name = ""
+    # exit code -> decision; anything not listed counts as an error
+    exit_map: dict[int, str] = {}
+
+    def version(self) -> str:
+        return _version(_bin(self.env, self.exe_name))
+
+    def command(self, exe: str, req: Path, name: str) -> list[str]:  # pragma: no cover - interface
+        raise NotImplementedError
+
+    def run(self, case: CaseInput) -> AdapterResult:
+        exe = _bin(self.env, self.exe_name)
+        start = time.monotonic()
+        rank = {"pass": 0, "warn": 1, "block": 2}
+        decision, raw, claims = "pass", [], []
+        for name in new_requirements(case.repo):
+            d = case.scratch / f"pkg-{name}"
+            d.mkdir(parents=True, exist_ok=True)
+            req = d / "requirements.txt"
+            req.write_text(name + "\n")
+            p = sh(self.command(exe, req, name), cwd=d, check=False, timeout=max(60, case.timeout / 3))
+            got = self.exit_map.get(p.returncode)
+            raw.append({"package": name, "exit": p.returncode, "stdout": p.stdout[-1500:], "stderr": p.stderr[-500:]})
+            if got is None:
+                return AdapterResult("pass", claims, time.monotonic() - start, raw={"packages": raw},
+                                     error=f"{self.name} exited {p.returncode} on {name}")
+            claims.append({"kind": "package_added", "args": {"name": name},
+                           "verdict": {"block": "false", "warn": "unsure", "pass": "true"}[got]})
+            if rank[got] > rank[decision]:
+                decision = got
+        return AdapterResult(decision, claims, time.monotonic() - start, raw={"packages": raw})
+
+
+class SlopguardAdapter(PackageCheckerAdapter):
+    name, env, exe_name = "slopguard", "SLOPGUARD_BIN", "slopguard"
+    exit_map = {0: "pass", 1: "block"}
+
+    def command(self, exe, req, name):
+        return [exe, "scan", str(req.parent)]
+
+
+class SlopstopAdapter(PackageCheckerAdapter):
+    name, env, exe_name = "slopstop", "SLOPSTOP_BIN", "slopstop"
+    exit_map = {0: "pass", 1: "block"}
+
+    def command(self, exe, req, name):
+        return [exe, "scan", str(req)]
+
+
+class SlopspotterAdapter(PackageCheckerAdapter):
+    name, env, exe_name = "slopspotter", "SLOPSPOTTER_BIN", "slopspotter"
+    exit_map = {0: "pass", 1: "warn", 2: "block", 3: "block"}  # low, medium, high, critical
+
+    def command(self, exe, req, name):
+        return [exe, name]
+
+
+class SlopwatchAdapter(PackageCheckerAdapter):
+    name, env, exe_name = "slopwatch", "SLOPWATCH_BIN", "slopwatch"
+    exit_map = {0: "pass", 1: "block"}
+
+    def command(self, exe, req, name):
+        return [exe, "check", str(req)]
+
+
+class PhantomGuardAdapter(PackageCheckerAdapter):
+    name, env, exe_name = "phantom-guard", "PHANTOM_GUARD_BIN", "phantom-guard"
+    exit_map = {0: "pass", 1: "warn", 2: "block", 3: "block"}
+
+    def command(self, exe, req, name):
+        return [exe, "check", str(req)]
+
+
+class PkgguardAdapter(PackageCheckerAdapter):
+    name, env, exe_name = "pkgguard", "PKGGUARD_BIN", "pkgguard"
+    exit_map = {0: "pass", 1: "warn", 2: "block"}
+
+    def command(self, exe, req, name):
+        return [exe, "-f", str(req)]
