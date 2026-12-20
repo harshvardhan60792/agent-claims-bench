@@ -1,0 +1,15 @@
+{
+  "adapter": "pyright",
+  "adapter_version": "pyright 1.1.414",
+  "split": "test",
+  "claimbench": "0.2.0",
+  "dataset_sha256": "2ac23b66f3cad181460935cd65fcfb0d8ad035d59e6f5d86edf8d4692d31ab33",
+  "python": "3.12.3",
+  "machine": {
+    "system": "Linux",
+    "cpus": 4,
+    "workers": 3
+  },
+  "finished": "2026-12-20T09:59:44Z",
+  "timeout": 900
+}
