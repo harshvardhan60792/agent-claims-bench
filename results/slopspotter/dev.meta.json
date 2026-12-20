@@ -1,0 +1,15 @@
+{
+  "adapter": "slopspotter",
+  "adapter_version": "slopspotter 0.1.1",
+  "split": "dev",
+  "claimbench": "0.2.0",
+  "dataset_sha256": "b66a510a9fd24c3991359c1e3f41609d32456f793e980b1d72284f0a5f359a64",
+  "python": "3.12.3",
+  "machine": {
+    "system": "Linux",
+    "cpus": 4,
+    "workers": 3
+  },
+  "finished": "2026-12-20T07:59:58Z",
+  "timeout": 900
+}

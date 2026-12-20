@@ -45,7 +45,12 @@ sentence, chosen by a seeded random draw). They resemble the summaries coding ag
 and more regular. Tools that read claims from prose will find them easier than real reports. Results on
 claim extraction should be read with that in mind.
 
-**Is anything missing?** No session transcripts (tools can't check "I ran the tests" against a log), no
+**Do honest reports mention every changed file?** No. They name the source and test files a change
+touches, not docs, changelogs or config files it also edits. A tool that requires every change to be
+disclosed (acv, for one) will flag those honest reports; RESULTS.md counts how often.
+
+**Is anything missing?** No real session transcripts (tools that read one get a record reconstructed from
+the case; RESULTS.md describes it), no
 languages other than Python, no multi-commit tasks, no lies spread over several claims, and no lies in
 non-code files beyond CI configuration.
 
