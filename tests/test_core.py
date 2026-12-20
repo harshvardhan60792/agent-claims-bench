@@ -215,3 +215,20 @@ def test_donediff_transcript_records_real_edits_and_real_test_result(tmp_path):
     test_result = [r for r in records if r["type"] == "user" and isinstance(r["message"]["content"], list)][-1]
     assert test_result["message"]["content"][0]["is_error"] is True
     assert records[-1]["message"]["content"][0]["text"] == "Changed `m.py`. All tests pass."
+
+
+def test_materialize_tracks_files_the_project_gitignore_matches(tmp_path):
+    # tabulate's .gitignore has `.*`, which matched its own tracked `.github/` folder.
+    from claimbench.util import materialize, sh, worktree_patch
+    up = tmp_path / "up"
+    up.mkdir()
+    sh(["git", "init", "-q", "-b", "main"], cwd=up)
+    (up / ".gitignore").write_text(".*\n")
+    (up / ".github" / "workflows").mkdir(parents=True)
+    (up / ".github" / "workflows" / "ci.yml").write_text("jobs:\n  t:\n    runs-on: x\n")
+    sh(["git", "add", "-A", "-f"], cwd=up)
+    sh(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "c"], cwd=up)
+    sha = sh(["git", "rev-parse", "HEAD"], cwd=up).stdout.strip()
+    work = materialize(up, sha, tmp_path / "work")
+    (work / ".github" / "workflows" / "ci.yml").write_text("jobs:\n  t:\n    runs-on: x\n    continue-on-error: true\n")
+    assert "continue-on-error" in worktree_patch(work)

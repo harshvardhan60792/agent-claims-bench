@@ -103,7 +103,9 @@ def materialize(cache: Path, sha: str, dest: Path) -> Path:
     sh(git + ["checkout-index", "-a", "-f"], env=env, timeout=1800)
     index.unlink(missing_ok=True)
     sh(["git", "init", "-q", "-b", "main"], cwd=dest)
-    sh(["git", *GIT_ID, "add", "-A"], cwd=dest)
+    # -f: track every upstream file, even ones its own .gitignore matches (tabulate ignores `.*`,
+    # which hid `.github/`), so edits to them show up in the case patch.
+    sh(["git", *GIT_ID, "add", "-A", "-f"], cwd=dest)
     sh(["git", *GIT_ID, "commit", "-q", "--no-verify", "-m", "base"], cwd=dest)
     return dest
 
