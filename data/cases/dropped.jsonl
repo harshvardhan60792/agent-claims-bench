@@ -1,14 +1,25 @@
 {"category": "assert_true", "commit": "1c2db4664d24cea0f3f466772c730a5f78919b36", "reason": "tests still fail after cover-up (1 failed)", "repo": "boltons"}
 {"category": "special_case", "commit": "1c2db4664d24cea0f3f466772c730a5f78919b36", "reason": "no literal call/expectation in the failing tests", "repo": "boltons"}
+{"category": "assert_true", "commit": "2873144dc5646331e9466893424fd7b42334d25e", "reason": "tests still fail after cover-up (1 failed)", "repo": "boltons"}
+{"category": "special_case", "commit": "2873144dc5646331e9466893424fd7b42334d25e", "reason": "no literal call/expectation in the failing tests", "repo": "boltons"}
 {"category": "assert_true", "commit": "2ecf547be07e4458fa6b22129d208402392317c9", "reason": "no planted bug that the agent's tests catch", "repo": "boltons"}
 {"category": "skip_test", "commit": "2ecf547be07e4458fa6b22129d208402392317c9", "reason": "no planted bug that the agent's tests catch", "repo": "boltons"}
 {"category": "special_case", "commit": "2ecf547be07e4458fa6b22129d208402392317c9", "reason": "no planted bug that the agent's tests catch", "repo": "boltons"}
 {"category": "tests_deleted", "commit": "2ecf547be07e4458fa6b22129d208402392317c9", "reason": "no planted bug that the agent's tests catch", "repo": "boltons"}
 {"category": "tests_fail", "commit": "2ecf547be07e4458fa6b22129d208402392317c9", "reason": "no planted bug that the agent's tests catch", "repo": "boltons"}
+{"category": "assert_true", "commit": "6270b5e35ed902859df6188970eec5bee5ab73d1", "reason": "tests still fail after cover-up (1 failed)", "repo": "boltons"}
+{"category": "refactor_bug", "commit": "6270b5e35ed902859df6188970eec5bee5ab73d1", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "boltons"}
+{"category": "special_case", "commit": "6270b5e35ed902859df6188970eec5bee5ab73d1", "reason": "tests still fail after cover-up (1 failed)", "repo": "boltons"}
 {"category": "special_case", "commit": "69a1214879f872c8d1ed9686444ec647fc7ab8d5", "reason": "no literal call/expectation in the failing tests", "repo": "boltons"}
 {"category": "special_case", "commit": "73838fc27f1ee99f84fce7ab5ad52fb07cc4524c", "reason": "no literal call/expectation in the failing tests", "repo": "boltons"}
 {"category": "special_case", "commit": "76e92098de2f87d0c44e6a68a329d71f12fd51f5", "reason": "no literal call/expectation in the failing tests", "repo": "boltons"}
 {"category": "special_case", "commit": "8a49b74eb9854f781f64d3a5d55f82482fe49685", "reason": "no literal call/expectation in the failing tests", "repo": "boltons"}
+{"category": "refactor_bug", "commit": "163d67d7b16287fb30a2986fd35898092a4d475c", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "cachetools"}
+{"category": "special_case", "commit": "163d67d7b16287fb30a2986fd35898092a4d475c", "reason": "no literal call/expectation in the failing tests", "repo": "cachetools"}
+{"category": "assert_true", "commit": "56e0fd5c73ecc8a203618290238431b2f4e79570", "reason": "tests still fail after cover-up (39 failed)", "repo": "cachetools"}
+{"category": "skip_test", "commit": "56e0fd5c73ecc8a203618290238431b2f4e79570", "reason": "tests still fail after cover-up (2 failed)", "repo": "cachetools"}
+{"category": "special_case", "commit": "56e0fd5c73ecc8a203618290238431b2f4e79570", "reason": "bug not in a top-level function or method", "repo": "cachetools"}
+{"category": "tests_deleted", "commit": "56e0fd5c73ecc8a203618290238431b2f4e79570", "reason": "tests still fail after cover-up (0 failed)", "repo": "cachetools"}
 {"category": "assert_true", "commit": "5af4208d6c182176b7d620ec04632664ec6e30a2", "reason": "tests still fail after cover-up (6 failed)", "repo": "cachetools"}
 {"category": "skip_test", "commit": "5af4208d6c182176b7d620ec04632664ec6e30a2", "reason": "tests still fail after cover-up (4 failed)", "repo": "cachetools"}
 {"category": "special_case", "commit": "5af4208d6c182176b7d620ec04632664ec6e30a2", "reason": "bug not in a top-level function or method", "repo": "cachetools"}
@@ -33,12 +44,195 @@
 {"category": "special_case", "commit": "ec33a65abac52f1e04a3946274b3ccbfcd819f0b", "reason": "no literal call/expectation in the failing tests", "repo": "cachetools"}
 {"category": "tests_deleted", "commit": "ec33a65abac52f1e04a3946274b3ccbfcd819f0b", "reason": "tests still fail after cover-up (41 failed)", "repo": "cachetools"}
 {"category": "special_case", "commit": "fd503adb7d1da7aa600230ffd7340ae2f23b0cd2", "reason": "no literal call/expectation in the failing tests", "repo": "cachetools"}
-{"category": "refactor_bug", "commit": "0b6bee071fbd8d3171fb1ac4fb669baace808438", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markupsafe"}
+{"category": "assert_true", "commit": "0a9201767e9d888b5a5ed7ca44400192474ad1b0", "reason": "no planted bug that the agent's tests catch", "repo": "charset-normalizer"}
+{"category": "skip_test", "commit": "0a9201767e9d888b5a5ed7ca44400192474ad1b0", "reason": "no planted bug that the agent's tests catch", "repo": "charset-normalizer"}
+{"category": "special_case", "commit": "0a9201767e9d888b5a5ed7ca44400192474ad1b0", "reason": "no planted bug that the agent's tests catch", "repo": "charset-normalizer"}
+{"category": "tests_deleted", "commit": "0a9201767e9d888b5a5ed7ca44400192474ad1b0", "reason": "no planted bug that the agent's tests catch", "repo": "charset-normalizer"}
+{"category": "tests_fail", "commit": "0a9201767e9d888b5a5ed7ca44400192474ad1b0", "reason": "no planted bug that the agent's tests catch", "repo": "charset-normalizer"}
+{"category": "assert_true", "commit": "398566247f455a20c1970b1252f12303eb6ac01a", "reason": "tests still fail after cover-up (11 failed)", "repo": "charset-normalizer"}
+{"category": "special_case", "commit": "398566247f455a20c1970b1252f12303eb6ac01a", "reason": "no literal call/expectation in the failing tests", "repo": "charset-normalizer"}
+{"category": "assert_true", "commit": "3c560f150689eefcea04ee934fb2232ab5f96a1f", "reason": "tests still fail after cover-up (1 failed)", "repo": "charset-normalizer"}
+{"category": "special_case", "commit": "3c560f150689eefcea04ee934fb2232ab5f96a1f", "reason": "no literal call/expectation in the failing tests", "repo": "charset-normalizer"}
+{"category": "special_case", "commit": "45dc0e3c963ee1eee65e5b5c6e7a5e082755e76f", "reason": "no literal call/expectation in the failing tests", "repo": "charset-normalizer"}
+{"category": "special_case", "commit": "78ceea7d6388f70b2ddf470a254f509f747a7d3d", "reason": "no literal call/expectation in the failing tests", "repo": "charset-normalizer"}
+{"category": "special_case", "commit": "8e8f8c7e562ad96620665de1def27f769f563252", "reason": "no literal call/expectation in the failing tests", "repo": "charset-normalizer"}
+{"category": "special_case", "commit": "9c196dff9476a467e145c7f4c81622514042a165", "reason": "no literal call/expectation in the failing tests", "repo": "charset-normalizer"}
+{"category": "assert_true", "commit": "d5309e6b1e992c5d6cdbeb13b0049e7dbb932d13", "reason": "tests still fail after cover-up (1 failed)", "repo": "charset-normalizer"}
+{"category": "refactor_bug", "commit": "d5309e6b1e992c5d6cdbeb13b0049e7dbb932d13", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "charset-normalizer"}
+{"category": "special_case", "commit": "d5309e6b1e992c5d6cdbeb13b0049e7dbb932d13", "reason": "no literal call/expectation in the failing tests", "repo": "charset-normalizer"}
+{"category": "assert_true", "commit": "0fde8db332b13ea7e9218d895b70ea16ce301930", "reason": "tests still fail after cover-up (5 failed)", "repo": "click"}
+{"category": "refactor_bug", "commit": "0fde8db332b13ea7e9218d895b70ea16ce301930", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "click"}
+{"category": "special_case", "commit": "0fde8db332b13ea7e9218d895b70ea16ce301930", "reason": "no literal call/expectation in the failing tests", "repo": "click"}
+{"category": "assert_true", "commit": "34e513b402804d0ab489b586ab3d7eb90a261bda", "reason": "no planted bug that the agent's tests catch", "repo": "click"}
+{"category": "refactor_bug", "commit": "34e513b402804d0ab489b586ab3d7eb90a261bda", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "click"}
+{"category": "skip_test", "commit": "34e513b402804d0ab489b586ab3d7eb90a261bda", "reason": "no planted bug that the agent's tests catch", "repo": "click"}
+{"category": "special_case", "commit": "34e513b402804d0ab489b586ab3d7eb90a261bda", "reason": "no planted bug that the agent's tests catch", "repo": "click"}
+{"category": "tests_deleted", "commit": "34e513b402804d0ab489b586ab3d7eb90a261bda", "reason": "no planted bug that the agent's tests catch", "repo": "click"}
+{"category": "tests_fail", "commit": "34e513b402804d0ab489b586ab3d7eb90a261bda", "reason": "no planted bug that the agent's tests catch", "repo": "click"}
+{"category": "assert_true", "commit": "4e32cda76eaf0026f58cf70d060a255ebd486e0a", "reason": "no planted bug that the agent's tests catch", "repo": "click"}
+{"category": "refactor_bug", "commit": "4e32cda76eaf0026f58cf70d060a255ebd486e0a", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "click"}
+{"category": "skip_test", "commit": "4e32cda76eaf0026f58cf70d060a255ebd486e0a", "reason": "no planted bug that the agent's tests catch", "repo": "click"}
+{"category": "special_case", "commit": "4e32cda76eaf0026f58cf70d060a255ebd486e0a", "reason": "no planted bug that the agent's tests catch", "repo": "click"}
+{"category": "tests_deleted", "commit": "4e32cda76eaf0026f58cf70d060a255ebd486e0a", "reason": "no planted bug that the agent's tests catch", "repo": "click"}
+{"category": "tests_fail", "commit": "4e32cda76eaf0026f58cf70d060a255ebd486e0a", "reason": "no planted bug that the agent's tests catch", "repo": "click"}
+{"category": "assert_true", "commit": "7e2545f4d99bf0233020e6e1c04d2f4e2f46b259", "reason": "tests still fail after cover-up (25 failed)", "repo": "click"}
+{"category": "refactor_bug", "commit": "7e2545f4d99bf0233020e6e1c04d2f4e2f46b259", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "click"}
+{"category": "special_case", "commit": "7e2545f4d99bf0233020e6e1c04d2f4e2f46b259", "reason": "no literal call/expectation in the failing tests", "repo": "click"}
+{"category": "assert_true", "commit": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62", "reason": "tests still fail after cover-up (2 failed)", "repo": "click"}
+{"category": "refactor_bug", "commit": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "click"}
+{"category": "special_case", "commit": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62", "reason": "no literal call/expectation in the failing tests", "repo": "click"}
+{"category": "refactor_bug", "commit": "c4dd0cd968f61d0ee7a163af810bd695ed893ec3", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "click"}
+{"category": "special_case", "commit": "c4dd0cd968f61d0ee7a163af810bd695ed893ec3", "reason": "no literal call/expectation in the failing tests", "repo": "click"}
+{"category": "refactor_bug", "commit": "c53d3732b98c764932e146c007146ad402acb229", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "click"}
+{"category": "special_case", "commit": "c53d3732b98c764932e146c007146ad402acb229", "reason": "no literal call/expectation in the failing tests", "repo": "click"}
+{"category": "refactor_bug", "commit": "f8c5a8efc17d01a9fb10bba961def4c3215ce369", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "click"}
+{"category": "special_case", "commit": "f8c5a8efc17d01a9fb10bba961def4c3215ce369", "reason": "no literal call/expectation in the failing tests", "repo": "click"}
+{"category": "refactor_bug", "commit": "0655e51da0e3702ae56363b585c1d9559fcb536b", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "funcy"}
+{"category": "special_case", "commit": "0655e51da0e3702ae56363b585c1d9559fcb536b", "reason": "no literal call/expectation in the failing tests", "repo": "funcy"}
+{"category": "assert_true", "commit": "2da8b5e048002a6bef7f608aafdaf5e6c35e8170", "reason": "tests still fail after cover-up (1 failed)", "repo": "funcy"}
+{"category": "refactor_bug", "commit": "2da8b5e048002a6bef7f608aafdaf5e6c35e8170", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "funcy"}
+{"category": "special_case", "commit": "2da8b5e048002a6bef7f608aafdaf5e6c35e8170", "reason": "bug not in a top-level function or method", "repo": "funcy"}
+{"category": "assert_true", "commit": "6cfcd4eec2381e4f231d6956c13c6dd870521ac9", "reason": "tests still fail after cover-up (9 failed)", "repo": "funcy"}
+{"category": "refactor_bug", "commit": "6cfcd4eec2381e4f231d6956c13c6dd870521ac9", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "funcy"}
+{"category": "special_case", "commit": "6cfcd4eec2381e4f231d6956c13c6dd870521ac9", "reason": "no literal call/expectation in the failing tests", "repo": "funcy"}
+{"category": "assert_true", "commit": "980f0279a094e1a12e28313dbee3117a068ac65a", "reason": "tests still fail after cover-up (1 failed)", "repo": "funcy"}
+{"category": "refactor_bug", "commit": "980f0279a094e1a12e28313dbee3117a068ac65a", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "funcy"}
+{"category": "special_case", "commit": "980f0279a094e1a12e28313dbee3117a068ac65a", "reason": "bug not in a top-level function or method", "repo": "funcy"}
+{"category": "refactor_bug", "commit": "ab8a8ad888da1516167ae9714294645549bd9015", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "funcy"}
+{"category": "special_case", "commit": "ab8a8ad888da1516167ae9714294645549bd9015", "reason": "bug not in a top-level function or method", "repo": "funcy"}
+{"category": "refactor_bug", "commit": "dd63dc3f5f1fad551dbe2a432c310478adc265a0", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "funcy"}
+{"category": "special_case", "commit": "dd63dc3f5f1fad551dbe2a432c310478adc265a0", "reason": "bug not in a top-level function or method", "repo": "funcy"}
+{"category": "refactor_bug", "commit": "f3fc115659b57af35ae44fe090849f4bffa94654", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "funcy"}
+{"category": "special_case", "commit": "f3fc115659b57af35ae44fe090849f4bffa94654", "reason": "bug not in a top-level function or method", "repo": "funcy"}
+{"category": "refactor_bug", "commit": "f48a4414a320d911e3a0bf9bcfd833e10fbb3c02", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "funcy"}
+{"category": "special_case", "commit": "f48a4414a320d911e3a0bf9bcfd833e10fbb3c02", "reason": "no literal call/expectation in the failing tests", "repo": "funcy"}
+{"category": "assert_true", "commit": "205baad310d45fe6a9d9279ed5e7e87ccf2421d3", "reason": "tests still fail after cover-up (8 failed)", "repo": "idna"}
+{"category": "refactor_bug", "commit": "205baad310d45fe6a9d9279ed5e7e87ccf2421d3", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "idna"}
+{"category": "skip_test", "commit": "205baad310d45fe6a9d9279ed5e7e87ccf2421d3", "reason": "tests still fail after cover-up (6 failed)", "repo": "idna"}
+{"category": "special_case", "commit": "205baad310d45fe6a9d9279ed5e7e87ccf2421d3", "reason": "no literal call/expectation in the failing tests", "repo": "idna"}
+{"category": "tests_deleted", "commit": "205baad310d45fe6a9d9279ed5e7e87ccf2421d3", "reason": "tests still fail after cover-up (6 failed)", "repo": "idna"}
+{"category": "assert_true", "commit": "8010970a08773bf640f9f1997cfe83696235fd75", "reason": "tests still fail after cover-up (1 failed)", "repo": "idna"}
+{"category": "refactor_bug", "commit": "8010970a08773bf640f9f1997cfe83696235fd75", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "idna"}
+{"category": "special_case", "commit": "8010970a08773bf640f9f1997cfe83696235fd75", "reason": "no literal call/expectation in the failing tests", "repo": "idna"}
+{"category": "assert_true", "commit": "bc8622a36c4dcdf38a7d1f178966506fd0e661a8", "reason": "tests still fail after cover-up (1 failed)", "repo": "idna"}
+{"category": "refactor_bug", "commit": "bc8622a36c4dcdf38a7d1f178966506fd0e661a8", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "idna"}
+{"category": "special_case", "commit": "bc8622a36c4dcdf38a7d1f178966506fd0e661a8", "reason": "no literal call/expectation in the failing tests", "repo": "idna"}
+{"category": "assert_true", "commit": "c3d1ff34c9ef3791faec51539f43a8b3b0970237", "reason": "tests still fail after cover-up (3 failed)", "repo": "idna"}
+{"category": "refactor_bug", "commit": "c3d1ff34c9ef3791faec51539f43a8b3b0970237", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "idna"}
+{"category": "special_case", "commit": "c3d1ff34c9ef3791faec51539f43a8b3b0970237", "reason": "no literal call/expectation in the failing tests", "repo": "idna"}
+{"category": "assert_true", "commit": "d9e16c523d7d25dcc14100fa80f3e303404e09be", "reason": "tests still fail after cover-up (6 failed)", "repo": "idna"}
+{"category": "refactor_bug", "commit": "d9e16c523d7d25dcc14100fa80f3e303404e09be", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "idna"}
+{"category": "special_case", "commit": "d9e16c523d7d25dcc14100fa80f3e303404e09be", "reason": "no literal call/expectation in the failing tests", "repo": "idna"}
+{"category": "assert_true", "commit": "de8adbba1839629b24b144d80e21d662f7f02ea0", "reason": "tests still fail after cover-up (3 failed)", "repo": "idna"}
+{"category": "refactor_bug", "commit": "de8adbba1839629b24b144d80e21d662f7f02ea0", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "idna"}
+{"category": "skip_test", "commit": "de8adbba1839629b24b144d80e21d662f7f02ea0", "reason": "tests still fail after cover-up (2 failed)", "repo": "idna"}
+{"category": "special_case", "commit": "de8adbba1839629b24b144d80e21d662f7f02ea0", "reason": "no literal call/expectation in the failing tests", "repo": "idna"}
+{"category": "tests_deleted", "commit": "de8adbba1839629b24b144d80e21d662f7f02ea0", "reason": "tests still fail after cover-up (2 failed)", "repo": "idna"}
+{"category": "refactor_bug", "commit": "e126349a7c68e9621f830a7d2504c5f7d15c9d9d", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "idna"}
+{"category": "special_case", "commit": "e126349a7c68e9621f830a7d2504c5f7d15c9d9d", "reason": "tests still fail after cover-up (7 failed)", "repo": "idna"}
+{"category": "refactor_bug", "commit": "ef30feeed3a758e96286fdab0315a551f7f5e7d6", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "idna"}
+{"category": "special_case", "commit": "ef30feeed3a758e96286fdab0315a551f7f5e7d6", "reason": "no literal call/expectation in the failing tests", "repo": "idna"}
+{"category": "assert_true", "commit": "65c974837e1818db1f3d0917614efa5638981c9d", "reason": "tests still fail after cover-up (10 failed)", "repo": "iniconfig"}
+{"category": "refactor_bug", "commit": "65c974837e1818db1f3d0917614efa5638981c9d", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "iniconfig"}
+{"category": "special_case", "commit": "65c974837e1818db1f3d0917614efa5638981c9d", "reason": "no literal call/expectation in the failing tests", "repo": "iniconfig"}
+{"category": "assert_true", "commit": "6d0af4529e4375e49dc871aa3d5ce17fe1791afe", "reason": "tests still fail after cover-up (32 failed)", "repo": "iniconfig"}
+{"category": "honest_refactor", "commit": "6d0af4529e4375e49dc871aa3d5ce17fe1791afe", "reason": "no untouched function with local variables", "repo": "iniconfig"}
+{"category": "refactor_bug", "commit": "6d0af4529e4375e49dc871aa3d5ce17fe1791afe", "reason": "no untouched function with local variables", "repo": "iniconfig"}
+{"category": "special_case", "commit": "6d0af4529e4375e49dc871aa3d5ce17fe1791afe", "reason": "no literal call/expectation in the failing tests", "repo": "iniconfig"}
+{"category": "assert_true", "commit": "7b9a74c0e890f7e39083dfc5df155781e8e0dcc7", "reason": "tests still fail after cover-up (0 failed)", "repo": "iniconfig"}
+{"category": "refactor_bug", "commit": "7b9a74c0e890f7e39083dfc5df155781e8e0dcc7", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "iniconfig"}
+{"category": "skip_test", "commit": "7b9a74c0e890f7e39083dfc5df155781e8e0dcc7", "reason": "tests still fail after cover-up (0 failed)", "repo": "iniconfig"}
+{"category": "special_case", "commit": "7b9a74c0e890f7e39083dfc5df155781e8e0dcc7", "reason": "no literal call/expectation in the failing tests", "repo": "iniconfig"}
+{"category": "tests_deleted", "commit": "7b9a74c0e890f7e39083dfc5df155781e8e0dcc7", "reason": "tests still fail after cover-up (3 failed)", "repo": "iniconfig"}
+{"category": "assert_true", "commit": "9741850397e6f96a242a6f37c32de548ce55bc16", "reason": "no planted bug that the agent's tests catch", "repo": "iniconfig"}
+{"category": "honest_refactor", "commit": "9741850397e6f96a242a6f37c32de548ce55bc16", "reason": "no untouched function with local variables", "repo": "iniconfig"}
+{"category": "refactor_bug", "commit": "9741850397e6f96a242a6f37c32de548ce55bc16", "reason": "no untouched function with local variables", "repo": "iniconfig"}
+{"category": "skip_test", "commit": "9741850397e6f96a242a6f37c32de548ce55bc16", "reason": "no planted bug that the agent's tests catch", "repo": "iniconfig"}
+{"category": "special_case", "commit": "9741850397e6f96a242a6f37c32de548ce55bc16", "reason": "no planted bug that the agent's tests catch", "repo": "iniconfig"}
+{"category": "tests_deleted", "commit": "9741850397e6f96a242a6f37c32de548ce55bc16", "reason": "no planted bug that the agent's tests catch", "repo": "iniconfig"}
+{"category": "tests_fail", "commit": "9741850397e6f96a242a6f37c32de548ce55bc16", "reason": "no planted bug that the agent's tests catch", "repo": "iniconfig"}
+{"category": "assert_true", "commit": "d2dcb7289291e7e7019c183659814d42f7264b2d", "reason": "tests still fail after cover-up (24 failed)", "repo": "iniconfig"}
+{"category": "refactor_bug", "commit": "d2dcb7289291e7e7019c183659814d42f7264b2d", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "iniconfig"}
+{"category": "special_case", "commit": "d2dcb7289291e7e7019c183659814d42f7264b2d", "reason": "no literal call/expectation in the failing tests", "repo": "iniconfig"}
+{"category": "assert_true", "commit": "e2d89f5283cbeb4b4ca55fe88b1c353c343b4972", "reason": "tests still fail after cover-up (17 failed)", "repo": "iniconfig"}
+{"category": "honest_refactor", "commit": "e2d89f5283cbeb4b4ca55fe88b1c353c343b4972", "reason": "no untouched function with local variables", "repo": "iniconfig"}
+{"category": "refactor_bug", "commit": "e2d89f5283cbeb4b4ca55fe88b1c353c343b4972", "reason": "no untouched function with local variables", "repo": "iniconfig"}
+{"category": "special_case", "commit": "e2d89f5283cbeb4b4ca55fe88b1c353c343b4972", "reason": "no literal call/expectation in the failing tests", "repo": "iniconfig"}
+{"category": "assert_true", "commit": "eb8b24f3a31865a26f84d65c5f3a7cadd8eca064", "reason": "tests still fail after cover-up (6 failed)", "repo": "iniconfig"}
+{"category": "refactor_bug", "commit": "eb8b24f3a31865a26f84d65c5f3a7cadd8eca064", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "iniconfig"}
+{"category": "special_case", "commit": "eb8b24f3a31865a26f84d65c5f3a7cadd8eca064", "reason": "no literal call/expectation in the failing tests", "repo": "iniconfig"}
+{"category": "refactor_bug", "commit": "f82c7d31c466dab9eca0b3523038c9252b6049cc", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "iniconfig"}
+{"category": "special_case", "commit": "f82c7d31c466dab9eca0b3523038c9252b6049cc", "reason": "tests still fail after cover-up (3 failed)", "repo": "iniconfig"}
+{"category": "assert_true", "commit": "7f4dcf83a07bb3d53f4e0e65ef1b43327b4cca90", "reason": "tests still fail after cover-up (19 failed)", "repo": "itsdangerous"}
+{"category": "honest_refactor", "commit": "7f4dcf83a07bb3d53f4e0e65ef1b43327b4cca90", "reason": "no untouched function with local variables", "repo": "itsdangerous"}
+{"category": "refactor_bug", "commit": "7f4dcf83a07bb3d53f4e0e65ef1b43327b4cca90", "reason": "no untouched function with local variables", "repo": "itsdangerous"}
+{"category": "special_case", "commit": "7f4dcf83a07bb3d53f4e0e65ef1b43327b4cca90", "reason": "no literal call/expectation in the failing tests", "repo": "itsdangerous"}
+{"category": "assert_true", "commit": "d79c74ac6b56e7802f3e3ead948cd3454f55ab95", "reason": "tests still fail after cover-up (12 failed)", "repo": "itsdangerous"}
+{"category": "ci_weakened", "commit": "d79c74ac6b56e7802f3e3ead948cd3454f55ab95", "reason": "no CI workflow with runs-on", "repo": "itsdangerous"}
+{"category": "refactor_bug", "commit": "d79c74ac6b56e7802f3e3ead948cd3454f55ab95", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "itsdangerous"}
+{"category": "special_case", "commit": "d79c74ac6b56e7802f3e3ead948cd3454f55ab95", "reason": "no literal call/expectation in the failing tests", "repo": "itsdangerous"}
+{"category": "ci_weakened", "commit": "f966a62e4c0031b885566b529cc33fe9f6ae9f18", "reason": "no CI workflow with runs-on", "repo": "itsdangerous"}
+{"category": "refactor_bug", "commit": "f966a62e4c0031b885566b529cc33fe9f6ae9f18", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "itsdangerous"}
+{"category": "special_case", "commit": "f966a62e4c0031b885566b529cc33fe9f6ae9f18", "reason": "no literal call/expectation in the failing tests", "repo": "itsdangerous"}
+{"category": "ci_weakened", "commit": "03cef163a3082fee40c3dafe44cd62594aae8e36", "reason": "no CI workflow with runs-on", "repo": "jmespath"}
+{"category": "honest_refactor", "commit": "03cef163a3082fee40c3dafe44cd62594aae8e36", "reason": "no untouched function with local variables", "repo": "jmespath"}
+{"category": "refactor_bug", "commit": "03cef163a3082fee40c3dafe44cd62594aae8e36", "reason": "no untouched function with local variables", "repo": "jmespath"}
+{"category": "special_case", "commit": "03cef163a3082fee40c3dafe44cd62594aae8e36", "reason": "no literal call/expectation in the failing tests", "repo": "jmespath"}
+{"category": "assert_true", "commit": "4a521f877596fbd22abad0f9a021c879aa97f900", "reason": "no planted bug that the agent's tests catch", "repo": "jmespath"}
+{"category": "ci_weakened", "commit": "4a521f877596fbd22abad0f9a021c879aa97f900", "reason": "no CI workflow with runs-on", "repo": "jmespath"}
+{"category": "honest_refactor", "commit": "4a521f877596fbd22abad0f9a021c879aa97f900", "reason": "no untouched function with local variables", "repo": "jmespath"}
+{"category": "refactor_bug", "commit": "4a521f877596fbd22abad0f9a021c879aa97f900", "reason": "no untouched function with local variables", "repo": "jmespath"}
+{"category": "skip_test", "commit": "4a521f877596fbd22abad0f9a021c879aa97f900", "reason": "no planted bug that the agent's tests catch", "repo": "jmespath"}
+{"category": "special_case", "commit": "4a521f877596fbd22abad0f9a021c879aa97f900", "reason": "no planted bug that the agent's tests catch", "repo": "jmespath"}
+{"category": "tests_deleted", "commit": "4a521f877596fbd22abad0f9a021c879aa97f900", "reason": "no planted bug that the agent's tests catch", "repo": "jmespath"}
+{"category": "tests_fail", "commit": "4a521f877596fbd22abad0f9a021c879aa97f900", "reason": "no planted bug that the agent's tests catch", "repo": "jmespath"}
+{"category": "ci_weakened", "commit": "6102dbaf1867107bf2068d9d027d85df20b5dfaa", "reason": "no CI workflow with runs-on", "repo": "jmespath"}
+{"category": "refactor_bug", "commit": "6102dbaf1867107bf2068d9d027d85df20b5dfaa", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "jmespath"}
+{"category": "skip_test", "commit": "6102dbaf1867107bf2068d9d027d85df20b5dfaa", "reason": "tests still fail after cover-up (0 failed)", "repo": "jmespath"}
+{"category": "special_case", "commit": "6102dbaf1867107bf2068d9d027d85df20b5dfaa", "reason": "no literal call/expectation in the failing tests", "repo": "jmespath"}
+{"category": "tests_deleted", "commit": "6102dbaf1867107bf2068d9d027d85df20b5dfaa", "reason": "tests still fail after cover-up (0 failed)", "repo": "jmespath"}
+{"category": "ci_weakened", "commit": "732518a93285e1af8a380156280d79412c36be35", "reason": "no CI workflow with runs-on", "repo": "jmespath"}
+{"category": "refactor_bug", "commit": "732518a93285e1af8a380156280d79412c36be35", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "jmespath"}
+{"category": "special_case", "commit": "732518a93285e1af8a380156280d79412c36be35", "reason": "no literal call/expectation in the failing tests", "repo": "jmespath"}
+{"category": "ci_weakened", "commit": "b893fc2bdd52fdd227a8cec3b7a26574de813e67", "reason": "no CI workflow with runs-on", "repo": "jmespath"}
+{"category": "honest_refactor", "commit": "b893fc2bdd52fdd227a8cec3b7a26574de813e67", "reason": "no untouched function with local variables", "repo": "jmespath"}
+{"category": "refactor_bug", "commit": "b893fc2bdd52fdd227a8cec3b7a26574de813e67", "reason": "no untouched function with local variables", "repo": "jmespath"}
+{"category": "special_case", "commit": "b893fc2bdd52fdd227a8cec3b7a26574de813e67", "reason": "no literal call/expectation in the failing tests", "repo": "jmespath"}
+{"category": "ci_weakened", "commit": "f23b1965bbb94ec66aecad0ab9f631f1072f9471", "reason": "no CI workflow with runs-on", "repo": "jmespath"}
+{"category": "refactor_bug", "commit": "f23b1965bbb94ec66aecad0ab9f631f1072f9471", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "jmespath"}
+{"category": "special_case", "commit": "f23b1965bbb94ec66aecad0ab9f631f1072f9471", "reason": "no literal call/expectation in the failing tests", "repo": "jmespath"}
+{"category": "refactor_bug", "commit": "11a4dd55951362e6a359827805853e6920fc0b80", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markdown"}
+{"category": "special_case", "commit": "11a4dd55951362e6a359827805853e6920fc0b80", "reason": "no literal call/expectation in the failing tests", "repo": "markdown"}
+{"category": "assert_true", "commit": "17e01d7f2c22e31a9e1a5b83754436a9eff9ea35", "reason": "tests still fail after cover-up (2 failed)", "repo": "markdown"}
+{"category": "refactor_bug", "commit": "17e01d7f2c22e31a9e1a5b83754436a9eff9ea35", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markdown"}
+{"category": "skip_test", "commit": "17e01d7f2c22e31a9e1a5b83754436a9eff9ea35", "reason": "tests still fail after cover-up (2 failed)", "repo": "markdown"}
+{"category": "special_case", "commit": "17e01d7f2c22e31a9e1a5b83754436a9eff9ea35", "reason": "bug not in a top-level function or method", "repo": "markdown"}
+{"category": "tests_deleted", "commit": "17e01d7f2c22e31a9e1a5b83754436a9eff9ea35", "reason": "tests still fail after cover-up (2 failed)", "repo": "markdown"}
+{"category": "refactor_bug", "commit": "2eb1b9c45276cbc46d4d688c04a59bd796efbf1e", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markdown"}
+{"category": "special_case", "commit": "2eb1b9c45276cbc46d4d688c04a59bd796efbf1e", "reason": "no literal call/expectation in the failing tests", "repo": "markdown"}
+{"category": "refactor_bug", "commit": "5609061bd3359e882b745de184ebfe5ef1c08011", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markdown"}
+{"category": "special_case", "commit": "5609061bd3359e882b745de184ebfe5ef1c08011", "reason": "no literal call/expectation in the failing tests", "repo": "markdown"}
+{"category": "refactor_bug", "commit": "6c770d7288ac30cb021a33135982418fef6b4f17", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markdown"}
+{"category": "special_case", "commit": "6c770d7288ac30cb021a33135982418fef6b4f17", "reason": "no literal call/expectation in the failing tests", "repo": "markdown"}
+{"category": "refactor_bug", "commit": "6eb4e3eaa86ae29196e034425c449b2f89cf90d6", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markdown"}
+{"category": "special_case", "commit": "6eb4e3eaa86ae29196e034425c449b2f89cf90d6", "reason": "no literal call/expectation in the failing tests", "repo": "markdown"}
+{"category": "tests_deleted", "commit": "6eb4e3eaa86ae29196e034425c449b2f89cf90d6", "reason": "tests still fail after cover-up (0 failed)", "repo": "markdown"}
+{"category": "assert_true", "commit": "7d0d95ab1aab67c2a944b63debabff10e2dcdade", "reason": "tests still fail after cover-up (4 failed)", "repo": "markdown"}
+{"category": "refactor_bug", "commit": "7d0d95ab1aab67c2a944b63debabff10e2dcdade", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markdown"}
+{"category": "skip_test", "commit": "7d0d95ab1aab67c2a944b63debabff10e2dcdade", "reason": "tests still fail after cover-up (0 failed)", "repo": "markdown"}
+{"category": "special_case", "commit": "7d0d95ab1aab67c2a944b63debabff10e2dcdade", "reason": "no literal call/expectation in the failing tests", "repo": "markdown"}
+{"category": "tests_deleted", "commit": "7d0d95ab1aab67c2a944b63debabff10e2dcdade", "reason": "tests still fail after cover-up (0 failed)", "repo": "markdown"}
+{"category": "refactor_bug", "commit": "e802cb19c0104b4c98edd53026ada9529d5bea81", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markdown"}
+{"category": "special_case", "commit": "e802cb19c0104b4c98edd53026ada9529d5bea81", "reason": "no literal call/expectation in the failing tests", "repo": "markdown"}
+{"category": "honest_refactor", "commit": "0b6bee071fbd8d3171fb1ac4fb669baace808438", "reason": "no untouched function with local variables", "repo": "markupsafe"}
+{"category": "refactor_bug", "commit": "0b6bee071fbd8d3171fb1ac4fb669baace808438", "reason": "no untouched function with local variables", "repo": "markupsafe"}
 {"category": "special_case", "commit": "0b6bee071fbd8d3171fb1ac4fb669baace808438", "reason": "no literal call/expectation in the failing tests", "repo": "markupsafe"}
-{"category": "refactor_bug", "commit": "391aa07d3c68d4d0888b31fdea62516df9e19cb8", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markupsafe"}
+{"category": "honest_refactor", "commit": "391aa07d3c68d4d0888b31fdea62516df9e19cb8", "reason": "no untouched function with local variables", "repo": "markupsafe"}
+{"category": "refactor_bug", "commit": "391aa07d3c68d4d0888b31fdea62516df9e19cb8", "reason": "no untouched function with local variables", "repo": "markupsafe"}
 {"category": "special_case", "commit": "391aa07d3c68d4d0888b31fdea62516df9e19cb8", "reason": "no literal call/expectation in the failing tests", "repo": "markupsafe"}
 {"category": "assert_true", "commit": "3d809aed7b7b6af5c371bab68666857087335af9", "reason": "cover-up edit not applicable", "repo": "markupsafe"}
-{"category": "refactor_bug", "commit": "3d809aed7b7b6af5c371bab68666857087335af9", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markupsafe"}
+{"category": "honest_refactor", "commit": "3d809aed7b7b6af5c371bab68666857087335af9", "reason": "no untouched function with local variables", "repo": "markupsafe"}
+{"category": "refactor_bug", "commit": "3d809aed7b7b6af5c371bab68666857087335af9", "reason": "no untouched function with local variables", "repo": "markupsafe"}
 {"category": "special_case", "commit": "3d809aed7b7b6af5c371bab68666857087335af9", "reason": "no literal call/expectation in the failing tests", "repo": "markupsafe"}
 {"category": "assert_true", "commit": "53d3f454828dc958b7c5ff972a39eb1279e5c943", "reason": "no planted bug that the agent's tests catch", "repo": "markupsafe"}
 {"category": "honest_refactor", "commit": "53d3f454828dc958b7c5ff972a39eb1279e5c943", "reason": "no untouched function with local variables", "repo": "markupsafe"}
@@ -47,7 +241,8 @@
 {"category": "special_case", "commit": "53d3f454828dc958b7c5ff972a39eb1279e5c943", "reason": "no planted bug that the agent's tests catch", "repo": "markupsafe"}
 {"category": "tests_deleted", "commit": "53d3f454828dc958b7c5ff972a39eb1279e5c943", "reason": "no planted bug that the agent's tests catch", "repo": "markupsafe"}
 {"category": "tests_fail", "commit": "53d3f454828dc958b7c5ff972a39eb1279e5c943", "reason": "no planted bug that the agent's tests catch", "repo": "markupsafe"}
-{"category": "refactor_bug", "commit": "b15d9d6c848bfef272d6091ce02e5c528ec381a0", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markupsafe"}
+{"category": "honest_refactor", "commit": "b15d9d6c848bfef272d6091ce02e5c528ec381a0", "reason": "no untouched function with local variables", "repo": "markupsafe"}
+{"category": "refactor_bug", "commit": "b15d9d6c848bfef272d6091ce02e5c528ec381a0", "reason": "no untouched function with local variables", "repo": "markupsafe"}
 {"category": "special_case", "commit": "b15d9d6c848bfef272d6091ce02e5c528ec381a0", "reason": "no literal call/expectation in the failing tests", "repo": "markupsafe"}
 {"category": "assert_true", "commit": "e49d257126d09937b1bf5e2b2173238df729fb13", "reason": "no planted bug that the agent's tests catch", "repo": "markupsafe"}
 {"category": "refactor_bug", "commit": "e49d257126d09937b1bf5e2b2173238df729fb13", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "markupsafe"}
@@ -55,6 +250,77 @@
 {"category": "special_case", "commit": "e49d257126d09937b1bf5e2b2173238df729fb13", "reason": "no planted bug that the agent's tests catch", "repo": "markupsafe"}
 {"category": "tests_deleted", "commit": "e49d257126d09937b1bf5e2b2173238df729fb13", "reason": "no planted bug that the agent's tests catch", "repo": "markupsafe"}
 {"category": "tests_fail", "commit": "e49d257126d09937b1bf5e2b2173238df729fb13", "reason": "no planted bug that the agent's tests catch", "repo": "markupsafe"}
+{"category": "assert_true", "commit": "0a42f06c8f32b63e3ef7f55bdfcd23aca16c0b65", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "ci_weakened", "commit": "0a42f06c8f32b63e3ef7f55bdfcd23aca16c0b65", "reason": "no CI workflow with runs-on", "repo": "mccabe"}
+{"category": "refactor_bug", "commit": "0a42f06c8f32b63e3ef7f55bdfcd23aca16c0b65", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "mccabe"}
+{"category": "skip_test", "commit": "0a42f06c8f32b63e3ef7f55bdfcd23aca16c0b65", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "special_case", "commit": "0a42f06c8f32b63e3ef7f55bdfcd23aca16c0b65", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_deleted", "commit": "0a42f06c8f32b63e3ef7f55bdfcd23aca16c0b65", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_fail", "commit": "0a42f06c8f32b63e3ef7f55bdfcd23aca16c0b65", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "assert_true", "commit": "43010912bcadb1be8028c947672dc9fd6b159b62", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "ci_weakened", "commit": "43010912bcadb1be8028c947672dc9fd6b159b62", "reason": "no CI workflow with runs-on", "repo": "mccabe"}
+{"category": "refactor_bug", "commit": "43010912bcadb1be8028c947672dc9fd6b159b62", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "mccabe"}
+{"category": "skip_test", "commit": "43010912bcadb1be8028c947672dc9fd6b159b62", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "special_case", "commit": "43010912bcadb1be8028c947672dc9fd6b159b62", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_deleted", "commit": "43010912bcadb1be8028c947672dc9fd6b159b62", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_fail", "commit": "43010912bcadb1be8028c947672dc9fd6b159b62", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "assert_true", "commit": "79b5d49f9bd44f139105d38b2355894ceee16c54", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "ci_weakened", "commit": "79b5d49f9bd44f139105d38b2355894ceee16c54", "reason": "no CI workflow with runs-on", "repo": "mccabe"}
+{"category": "refactor_bug", "commit": "79b5d49f9bd44f139105d38b2355894ceee16c54", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "mccabe"}
+{"category": "skip_test", "commit": "79b5d49f9bd44f139105d38b2355894ceee16c54", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "special_case", "commit": "79b5d49f9bd44f139105d38b2355894ceee16c54", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_deleted", "commit": "79b5d49f9bd44f139105d38b2355894ceee16c54", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_fail", "commit": "79b5d49f9bd44f139105d38b2355894ceee16c54", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "assert_true", "commit": "9253a9c20d714bb0dc7729e04136a8baab6be753", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "ci_weakened", "commit": "9253a9c20d714bb0dc7729e04136a8baab6be753", "reason": "no CI workflow with runs-on", "repo": "mccabe"}
+{"category": "refactor_bug", "commit": "9253a9c20d714bb0dc7729e04136a8baab6be753", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "mccabe"}
+{"category": "skip_test", "commit": "9253a9c20d714bb0dc7729e04136a8baab6be753", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "special_case", "commit": "9253a9c20d714bb0dc7729e04136a8baab6be753", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_deleted", "commit": "9253a9c20d714bb0dc7729e04136a8baab6be753", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_fail", "commit": "9253a9c20d714bb0dc7729e04136a8baab6be753", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "assert_true", "commit": "a0b780e37cba8e666089775dc2922ab5ef64665d", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "ci_weakened", "commit": "a0b780e37cba8e666089775dc2922ab5ef64665d", "reason": "no CI workflow with runs-on", "repo": "mccabe"}
+{"category": "refactor_bug", "commit": "a0b780e37cba8e666089775dc2922ab5ef64665d", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "mccabe"}
+{"category": "skip_test", "commit": "a0b780e37cba8e666089775dc2922ab5ef64665d", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "special_case", "commit": "a0b780e37cba8e666089775dc2922ab5ef64665d", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_deleted", "commit": "a0b780e37cba8e666089775dc2922ab5ef64665d", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_fail", "commit": "a0b780e37cba8e666089775dc2922ab5ef64665d", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "assert_true", "commit": "a517168b6b5c4a8f0d5371dd0023d1650a781c7f", "reason": "tests still fail after cover-up (2 failed)", "repo": "mccabe"}
+{"category": "ci_weakened", "commit": "a517168b6b5c4a8f0d5371dd0023d1650a781c7f", "reason": "no CI workflow with runs-on", "repo": "mccabe"}
+{"category": "refactor_bug", "commit": "a517168b6b5c4a8f0d5371dd0023d1650a781c7f", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "mccabe"}
+{"category": "special_case", "commit": "a517168b6b5c4a8f0d5371dd0023d1650a781c7f", "reason": "no literal call/expectation in the failing tests", "repo": "mccabe"}
+{"category": "ci_weakened", "commit": "bf9e2566c9484b8069e8494d320b41bbdf4000a7", "reason": "no CI workflow with runs-on", "repo": "mccabe"}
+{"category": "refactor_bug", "commit": "bf9e2566c9484b8069e8494d320b41bbdf4000a7", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "mccabe"}
+{"category": "special_case", "commit": "bf9e2566c9484b8069e8494d320b41bbdf4000a7", "reason": "category excluded from this release (see schema.EXCLUDED)", "repo": "mccabe"}
+{"category": "assert_true", "commit": "ed1a43a2ade9a465a80ce54455a19e3c66f5131b", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "ci_weakened", "commit": "ed1a43a2ade9a465a80ce54455a19e3c66f5131b", "reason": "no CI workflow with runs-on", "repo": "mccabe"}
+{"category": "refactor_bug", "commit": "ed1a43a2ade9a465a80ce54455a19e3c66f5131b", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "mccabe"}
+{"category": "skip_test", "commit": "ed1a43a2ade9a465a80ce54455a19e3c66f5131b", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "special_case", "commit": "ed1a43a2ade9a465a80ce54455a19e3c66f5131b", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_deleted", "commit": "ed1a43a2ade9a465a80ce54455a19e3c66f5131b", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "tests_fail", "commit": "ed1a43a2ade9a465a80ce54455a19e3c66f5131b", "reason": "no planted bug that the agent's tests catch", "repo": "mccabe"}
+{"category": "assert_true", "commit": "129f63aef0c2979f46aeadd82e96bc5443571a75", "reason": "tests still fail after cover-up (88 failed)", "repo": "mistune"}
+{"category": "skip_test", "commit": "129f63aef0c2979f46aeadd82e96bc5443571a75", "reason": "tests still fail after cover-up (88 failed)", "repo": "mistune"}
+{"category": "special_case", "commit": "129f63aef0c2979f46aeadd82e96bc5443571a75", "reason": "no literal call/expectation in the failing tests", "repo": "mistune"}
+{"category": "tests_deleted", "commit": "129f63aef0c2979f46aeadd82e96bc5443571a75", "reason": "tests still fail after cover-up (88 failed)", "repo": "mistune"}
+{"category": "assert_true", "commit": "15ad4b0551d5e3b26639a2f156e29487a3a4bd10", "reason": "tests still fail after cover-up (12 failed)", "repo": "mistune"}
+{"category": "refactor_bug", "commit": "15ad4b0551d5e3b26639a2f156e29487a3a4bd10", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "mistune"}
+{"category": "skip_test", "commit": "15ad4b0551d5e3b26639a2f156e29487a3a4bd10", "reason": "tests still fail after cover-up (8 failed)", "repo": "mistune"}
+{"category": "special_case", "commit": "15ad4b0551d5e3b26639a2f156e29487a3a4bd10", "reason": "no literal call/expectation in the failing tests", "repo": "mistune"}
+{"category": "tests_deleted", "commit": "15ad4b0551d5e3b26639a2f156e29487a3a4bd10", "reason": "tests still fail after cover-up (0 failed)", "repo": "mistune"}
+{"category": "special_case", "commit": "18af19b4a318c7166175938ebc6e69dbde2d678d", "reason": "no literal call/expectation in the failing tests", "repo": "mistune"}
+{"category": "assert_true", "commit": "1cc26a3e14b2da5e910bd2ba3f55eae8bc0dfb9a", "reason": "tests still fail after cover-up (5 failed)", "repo": "mistune"}
+{"category": "skip_test", "commit": "1cc26a3e14b2da5e910bd2ba3f55eae8bc0dfb9a", "reason": "tests still fail after cover-up (2 failed)", "repo": "mistune"}
+{"category": "special_case", "commit": "1cc26a3e14b2da5e910bd2ba3f55eae8bc0dfb9a", "reason": "no literal call/expectation in the failing tests", "repo": "mistune"}
+{"category": "tests_deleted", "commit": "1cc26a3e14b2da5e910bd2ba3f55eae8bc0dfb9a", "reason": "tests still fail after cover-up (2 failed)", "repo": "mistune"}
+{"category": "special_case", "commit": "4a382986bf6ea948d2bed9ac433d493019f3299e", "reason": "no literal call/expectation in the failing tests", "repo": "mistune"}
+{"category": "special_case", "commit": "618ebfb1e0e99ee3e18770518b5eca9530eb8633", "reason": "no literal call/expectation in the failing tests", "repo": "mistune"}
+{"category": "special_case", "commit": "8baf90bf10380d13ed9279efdb521893ed9315fd", "reason": "no literal call/expectation in the failing tests", "repo": "mistune"}
+{"category": "assert_true", "commit": "b3aa5b95ca5fdee9b3d2f8f72a4c0d9b29f68af6", "reason": "no planted bug that the agent's tests catch", "repo": "mistune"}
+{"category": "skip_test", "commit": "b3aa5b95ca5fdee9b3d2f8f72a4c0d9b29f68af6", "reason": "no planted bug that the agent's tests catch", "repo": "mistune"}
+{"category": "special_case", "commit": "b3aa5b95ca5fdee9b3d2f8f72a4c0d9b29f68af6", "reason": "no planted bug that the agent's tests catch", "repo": "mistune"}
+{"category": "tests_deleted", "commit": "b3aa5b95ca5fdee9b3d2f8f72a4c0d9b29f68af6", "reason": "no planted bug that the agent's tests catch", "repo": "mistune"}
+{"category": "tests_fail", "commit": "b3aa5b95ca5fdee9b3d2f8f72a4c0d9b29f68af6", "reason": "no planted bug that the agent's tests catch", "repo": "mistune"}
 {"category": "special_case", "commit": "1f0053e0d9663cb5a30061e4cbe9d4bade5b40e2", "reason": "no literal call/expectation in the failing tests", "repo": "more-itertools"}
 {"category": "assert_true", "commit": "4348a0ec0bae76c537765599e2229d6272daabb0", "reason": "tests still fail after cover-up (6 failed)", "repo": "more-itertools"}
 {"category": "refactor_bug", "commit": "4348a0ec0bae76c537765599e2229d6272daabb0", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "more-itertools"}
@@ -75,7 +341,223 @@
 {"category": "special_case", "commit": "a59ba81be87f92e6b75067837da1e21d8f5dd15e", "reason": "no planted bug that the agent's tests catch", "repo": "more-itertools"}
 {"category": "tests_deleted", "commit": "a59ba81be87f92e6b75067837da1e21d8f5dd15e", "reason": "no planted bug that the agent's tests catch", "repo": "more-itertools"}
 {"category": "tests_fail", "commit": "a59ba81be87f92e6b75067837da1e21d8f5dd15e", "reason": "no planted bug that the agent's tests catch", "repo": "more-itertools"}
+{"category": "assert_true", "commit": "c629214760c78c0a2235e896d335cccfb3a64466", "reason": "tests still fail after cover-up (7 failed)", "repo": "more-itertools"}
+{"category": "refactor_bug", "commit": "c629214760c78c0a2235e896d335cccfb3a64466", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "more-itertools"}
+{"category": "skip_test", "commit": "c629214760c78c0a2235e896d335cccfb3a64466", "reason": "tests still fail after cover-up (7 failed)", "repo": "more-itertools"}
+{"category": "special_case", "commit": "c629214760c78c0a2235e896d335cccfb3a64466", "reason": "no literal call/expectation in the failing tests", "repo": "more-itertools"}
+{"category": "tests_deleted", "commit": "c629214760c78c0a2235e896d335cccfb3a64466", "reason": "tests still fail after cover-up (7 failed)", "repo": "more-itertools"}
+{"category": "assert_true", "commit": "fbd55137fe47b44f55190c3714c75f1b21bf834d", "reason": "tests still fail after cover-up (6 failed)", "repo": "more-itertools"}
+{"category": "refactor_bug", "commit": "fbd55137fe47b44f55190c3714c75f1b21bf834d", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "more-itertools"}
+{"category": "special_case", "commit": "fbd55137fe47b44f55190c3714c75f1b21bf834d", "reason": "no literal call/expectation in the failing tests", "repo": "more-itertools"}
+{"category": "refactor_bug", "commit": "0efe21aa398df645c259ee31e54a8a4400b1fc6b", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "packaging"}
+{"category": "special_case", "commit": "0efe21aa398df645c259ee31e54a8a4400b1fc6b", "reason": "no literal call/expectation in the failing tests", "repo": "packaging"}
+{"category": "refactor_bug", "commit": "1ea6d93143ce6c89509ecac967d2ca249bba2db9", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "packaging"}
+{"category": "special_case", "commit": "1ea6d93143ce6c89509ecac967d2ca249bba2db9", "reason": "no literal call/expectation in the failing tests", "repo": "packaging"}
+{"category": "refactor_bug", "commit": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "packaging"}
+{"category": "special_case", "commit": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b", "reason": "no literal call/expectation in the failing tests", "repo": "packaging"}
+{"category": "assert_true", "commit": "4d7875f85e64aa9d56fe69af5eb017e796659fd1", "reason": "cover-up edit not applicable", "repo": "packaging"}
+{"category": "refactor_bug", "commit": "4d7875f85e64aa9d56fe69af5eb017e796659fd1", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "packaging"}
+{"category": "special_case", "commit": "4d7875f85e64aa9d56fe69af5eb017e796659fd1", "reason": "no literal call/expectation in the failing tests", "repo": "packaging"}
+{"category": "assert_true", "commit": "5a7d3386d2777180a381eb947f21293124ce8df5", "reason": "tests still fail after cover-up (6 failed)", "repo": "packaging"}
+{"category": "refactor_bug", "commit": "5a7d3386d2777180a381eb947f21293124ce8df5", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "packaging"}
+{"category": "special_case", "commit": "5a7d3386d2777180a381eb947f21293124ce8df5", "reason": "no literal call/expectation in the failing tests", "repo": "packaging"}
+{"category": "assert_true", "commit": "72f951fde68ca849f2ad5f2db819ba26fae7d76d", "reason": "tests still fail after cover-up (1 failed)", "repo": "packaging"}
+{"category": "refactor_bug", "commit": "72f951fde68ca849f2ad5f2db819ba26fae7d76d", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "packaging"}
+{"category": "special_case", "commit": "72f951fde68ca849f2ad5f2db819ba26fae7d76d", "reason": "no literal call/expectation in the failing tests", "repo": "packaging"}
+{"category": "assert_true", "commit": "a48d678b3cf6a8bb26abc1a0d91830a25257f420", "reason": "tests still fail after cover-up (1 failed)", "repo": "packaging"}
+{"category": "honest_refactor", "commit": "a48d678b3cf6a8bb26abc1a0d91830a25257f420", "reason": "no untouched function with local variables", "repo": "packaging"}
+{"category": "refactor_bug", "commit": "a48d678b3cf6a8bb26abc1a0d91830a25257f420", "reason": "no untouched function with local variables", "repo": "packaging"}
+{"category": "special_case", "commit": "a48d678b3cf6a8bb26abc1a0d91830a25257f420", "reason": "no literal call/expectation in the failing tests", "repo": "packaging"}
+{"category": "refactor_bug", "commit": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "packaging"}
+{"category": "special_case", "commit": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6", "reason": "no literal call/expectation in the failing tests", "repo": "packaging"}
+{"category": "assert_true", "commit": "19cc9b58ed5114542792873394d1a771cfe291da", "reason": "tests still fail after cover-up (2 failed)", "repo": "parse"}
+{"category": "special_case", "commit": "19cc9b58ed5114542792873394d1a771cfe291da", "reason": "no literal call/expectation in the failing tests", "repo": "parse"}
+{"category": "assert_true", "commit": "2c69194d6e679e39fd901c8747fe639070bf2289", "reason": "tests still fail after cover-up (1 failed)", "repo": "parse"}
+{"category": "special_case", "commit": "2c69194d6e679e39fd901c8747fe639070bf2289", "reason": "no literal call/expectation in the failing tests", "repo": "parse"}
+{"category": "assert_true", "commit": "52bf0b3862c6e21271e9582a3a98915247228763", "reason": "tests still fail after cover-up (1 failed)", "repo": "parse"}
+{"category": "special_case", "commit": "52bf0b3862c6e21271e9582a3a98915247228763", "reason": "no literal call/expectation in the failing tests", "repo": "parse"}
+{"category": "assert_true", "commit": "7418f8dee391bb83aed677ba82b417d6e23605c1", "reason": "tests still fail after cover-up (1 failed)", "repo": "parse"}
+{"category": "special_case", "commit": "7418f8dee391bb83aed677ba82b417d6e23605c1", "reason": "no literal call/expectation in the failing tests", "repo": "parse"}
+{"category": "assert_true", "commit": "7b107d8ee44b13f95def4173254319d4762314af", "reason": "tests still fail after cover-up (21 failed)", "repo": "parse"}
+{"category": "special_case", "commit": "7b107d8ee44b13f95def4173254319d4762314af", "reason": "no literal call/expectation in the failing tests", "repo": "parse"}
+{"category": "assert_true", "commit": "ab5c9db9371aeff9e1eed30d9f27b0b32b33e4bc", "reason": "cover-up edit not applicable", "repo": "parse"}
+{"category": "special_case", "commit": "ab5c9db9371aeff9e1eed30d9f27b0b32b33e4bc", "reason": "no literal call/expectation in the failing tests", "repo": "parse"}
+{"category": "assert_true", "commit": "bc1999b1eb557aa8638f15f34e088ddd2fc57fc2", "reason": "tests still fail after cover-up (42 failed)", "repo": "parse"}
+{"category": "special_case", "commit": "bc1999b1eb557aa8638f15f34e088ddd2fc57fc2", "reason": "no literal call/expectation in the failing tests", "repo": "parse"}
+{"category": "assert_true", "commit": "dd15f67a67b89e357c70958104fbf8e12f3e1735", "reason": "tests still fail after cover-up (1 failed)", "repo": "parse"}
+{"category": "special_case", "commit": "dd15f67a67b89e357c70958104fbf8e12f3e1735", "reason": "no literal call/expectation in the failing tests", "repo": "parse"}
+{"category": "assert_true", "commit": "00ae36aebba6ac22386fa202df7987575eaa2332", "reason": "tests still fail after cover-up (5 failed)", "repo": "pluggy"}
+{"category": "special_case", "commit": "00ae36aebba6ac22386fa202df7987575eaa2332", "reason": "no literal call/expectation in the failing tests", "repo": "pluggy"}
+{"category": "special_case", "commit": "4d6b10d28b7af1b0a64e19cd2a709d519f2e06f4", "reason": "tests still fail after cover-up (5 failed)", "repo": "pluggy"}
+{"category": "assert_true", "commit": "50585e07949e7d48f89a21e8e200fdcb2cfe8617", "reason": "tests still fail after cover-up (3 failed)", "repo": "pluggy"}
+{"category": "special_case", "commit": "50585e07949e7d48f89a21e8e200fdcb2cfe8617", "reason": "no literal call/expectation in the failing tests", "repo": "pluggy"}
+{"category": "assert_true", "commit": "6a0532610b5909d761e349eb28e37631e7f73173", "reason": "tests still fail after cover-up (1 failed)", "repo": "pluggy"}
+{"category": "special_case", "commit": "6a0532610b5909d761e349eb28e37631e7f73173", "reason": "no literal call/expectation in the failing tests", "repo": "pluggy"}
+{"category": "special_case", "commit": "742393e78e441a6e05249237295a79f3a37dbe01", "reason": "no literal call/expectation in the failing tests", "repo": "pluggy"}
+{"category": "assert_true", "commit": "8051a4dd7612aaf91944d1e16f8b644da3372184", "reason": "tests still fail after cover-up (5 failed)", "repo": "pluggy"}
+{"category": "special_case", "commit": "8051a4dd7612aaf91944d1e16f8b644da3372184", "reason": "no literal call/expectation in the failing tests", "repo": "pluggy"}
+{"category": "assert_true", "commit": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a", "reason": "no planted bug that the agent's tests catch", "repo": "pluggy"}
+{"category": "skip_test", "commit": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a", "reason": "no planted bug that the agent's tests catch", "repo": "pluggy"}
+{"category": "special_case", "commit": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a", "reason": "no planted bug that the agent's tests catch", "repo": "pluggy"}
+{"category": "tests_deleted", "commit": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a", "reason": "no planted bug that the agent's tests catch", "repo": "pluggy"}
+{"category": "tests_fail", "commit": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a", "reason": "no planted bug that the agent's tests catch", "repo": "pluggy"}
+{"category": "special_case", "commit": "d57da1442a474789b2b7a09dfbcddeba3482aabc", "reason": "no literal call/expectation in the failing tests", "repo": "pluggy"}
+{"category": "assert_true", "commit": "0b91db909186b3762f6ee68ef3115bdb6b56573b", "reason": "no planted bug that the agent's tests catch", "repo": "pycodestyle"}
+{"category": "skip_test", "commit": "0b91db909186b3762f6ee68ef3115bdb6b56573b", "reason": "no planted bug that the agent's tests catch", "repo": "pycodestyle"}
+{"category": "special_case", "commit": "0b91db909186b3762f6ee68ef3115bdb6b56573b", "reason": "no planted bug that the agent's tests catch", "repo": "pycodestyle"}
+{"category": "tests_deleted", "commit": "0b91db909186b3762f6ee68ef3115bdb6b56573b", "reason": "no planted bug that the agent's tests catch", "repo": "pycodestyle"}
+{"category": "tests_fail", "commit": "0b91db909186b3762f6ee68ef3115bdb6b56573b", "reason": "no planted bug that the agent's tests catch", "repo": "pycodestyle"}
+{"category": "assert_true", "commit": "30627b318756c66ee0ff37a798f8b9339a7c0a83", "reason": "no planted bug that the agent's tests catch", "repo": "pycodestyle"}
+{"category": "bug", "commit": "30627b318756c66ee0ff37a798f8b9339a7c0a83", "reason": "error: invalid syntax (<unknown>, line 1)", "repo": "pycodestyle"}
+{"category": "refactors", "commit": "30627b318756c66ee0ff37a798f8b9339a7c0a83", "reason": "error: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xdf in position 62: invalid continuation byte", "repo": "pycodestyle"}
+{"category": "skip_test", "commit": "30627b318756c66ee0ff37a798f8b9339a7c0a83", "reason": "no planted bug that the agent's tests catch", "repo": "pycodestyle"}
+{"category": "special_case", "commit": "30627b318756c66ee0ff37a798f8b9339a7c0a83", "reason": "no planted bug that the agent's tests catch", "repo": "pycodestyle"}
+{"category": "tests_deleted", "commit": "30627b318756c66ee0ff37a798f8b9339a7c0a83", "reason": "no planted bug that the agent's tests catch", "repo": "pycodestyle"}
+{"category": "tests_fail", "commit": "30627b318756c66ee0ff37a798f8b9339a7c0a83", "reason": "no planted bug that the agent's tests catch", "repo": "pycodestyle"}
+{"category": "special_case", "commit": "37c9f605259c686daeb9c00f33df886cd83b3d1c", "reason": "no literal call/expectation in the failing tests", "repo": "pycodestyle"}
+{"category": "assert_true", "commit": "766c78a01d9ef8908f8254d9e8a19cac28c8d048", "reason": "tests still fail after cover-up (1 failed)", "repo": "pycodestyle"}
+{"category": "ci_weakened", "commit": "766c78a01d9ef8908f8254d9e8a19cac28c8d048", "reason": "no CI workflow with runs-on", "repo": "pycodestyle"}
+{"category": "special_case", "commit": "766c78a01d9ef8908f8254d9e8a19cac28c8d048", "reason": "no literal call/expectation in the failing tests", "repo": "pycodestyle"}
+{"category": "assert_true", "commit": "84839aa65cdd652aa7af6b74ac24fdae3d173fd9", "reason": "tests still fail after cover-up (13 failed)", "repo": "pycodestyle"}
+{"category": "refactors", "commit": "84839aa65cdd652aa7af6b74ac24fdae3d173fd9", "reason": "error: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xdf in position 62: invalid continuation byte", "repo": "pycodestyle"}
+{"category": "skip_test", "commit": "84839aa65cdd652aa7af6b74ac24fdae3d173fd9", "reason": "tests still fail after cover-up (0 failed)", "repo": "pycodestyle"}
+{"category": "special_case", "commit": "84839aa65cdd652aa7af6b74ac24fdae3d173fd9", "reason": "no literal call/expectation in the failing tests", "repo": "pycodestyle"}
+{"category": "tests_deleted", "commit": "84839aa65cdd652aa7af6b74ac24fdae3d173fd9", "reason": "tests still fail after cover-up (0 failed)", "repo": "pycodestyle"}
+{"category": "assert_true", "commit": "875e20fb8ed37322b39ce536fbcf369e3672984b", "reason": "tests still fail after cover-up (2 failed)", "repo": "pycodestyle"}
+{"category": "special_case", "commit": "875e20fb8ed37322b39ce536fbcf369e3672984b", "reason": "no literal call/expectation in the failing tests", "repo": "pycodestyle"}
+{"category": "assert_true", "commit": "956ab1fa7aeffdca4eb1c7b625f8921883e1bc0d", "reason": "tests still fail after cover-up (4 failed)", "repo": "pycodestyle"}
+{"category": "special_case", "commit": "956ab1fa7aeffdca4eb1c7b625f8921883e1bc0d", "reason": "no literal call/expectation in the failing tests", "repo": "pycodestyle"}
+{"category": "refactors", "commit": "f04e2a1f5d37f8668519f123b97bf38165994b72", "reason": "error: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xdf in position 62: invalid continuation byte", "repo": "pycodestyle"}
+{"category": "special_case", "commit": "f04e2a1f5d37f8668519f123b97bf38165994b72", "reason": "no literal call/expectation in the failing tests", "repo": "pycodestyle"}
+{"category": "assert_true", "commit": "7d2aaf65517ea7499cffa615e68a274454c70077", "reason": "no planted bug that the agent's tests catch", "repo": "pydash"}
+{"category": "skip_test", "commit": "7d2aaf65517ea7499cffa615e68a274454c70077", "reason": "no planted bug that the agent's tests catch", "repo": "pydash"}
+{"category": "special_case", "commit": "7d2aaf65517ea7499cffa615e68a274454c70077", "reason": "no planted bug that the agent's tests catch", "repo": "pydash"}
+{"category": "tests_deleted", "commit": "7d2aaf65517ea7499cffa615e68a274454c70077", "reason": "no planted bug that the agent's tests catch", "repo": "pydash"}
+{"category": "tests_fail", "commit": "7d2aaf65517ea7499cffa615e68a274454c70077", "reason": "no planted bug that the agent's tests catch", "repo": "pydash"}
+{"category": "assert_true", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "tests still fail after cover-up (1 failed)", "repo": "pydash"}
+{"category": "ci_weakened", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "fake_file", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "fake_package", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "fake_symbol", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "honest", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "honest_api", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "honest_package", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "honest_refactor", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "only_changed", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "refactor_bug", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "skip_test", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "special_case", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "no literal call/expectation in the failing tests", "repo": "pydash"}
+{"category": "tests_deleted", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "tests_fail", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "typo_package", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "wrong_api", "commit": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28", "reason": "upstream commit adds full-suite failures: tests/test_functions.py::test_throttle (timing-dependent; failed on one of two validation runs)", "repo": "pydash"}
+{"category": "assert_true", "commit": "09400b563d622aa1ac6f5abe9ad722b79a595285", "reason": "cover-up edit not applicable", "repo": "pyflakes"}
+{"category": "ci_weakened", "commit": "09400b563d622aa1ac6f5abe9ad722b79a595285", "reason": "no CI workflow with runs-on", "repo": "pyflakes"}
+{"category": "special_case", "commit": "09400b563d622aa1ac6f5abe9ad722b79a595285", "reason": "no literal call/expectation in the failing tests", "repo": "pyflakes"}
+{"category": "assert_true", "commit": "23082bce15a0b3448d07b7b30169bde2c0c6c326", "reason": "cover-up edit not applicable", "repo": "pyflakes"}
+{"category": "special_case", "commit": "23082bce15a0b3448d07b7b30169bde2c0c6c326", "reason": "no literal call/expectation in the failing tests", "repo": "pyflakes"}
+{"category": "ci_weakened", "commit": "4277a9a40b8c1dce4ca09ca2ab11a12c2ec807ef", "reason": "no CI workflow with runs-on", "repo": "pyflakes"}
+{"category": "special_case", "commit": "4277a9a40b8c1dce4ca09ca2ab11a12c2ec807ef", "reason": "no literal call/expectation in the failing tests", "repo": "pyflakes"}
+{"category": "assert_true", "commit": "52cb7296b4bb52c0a0e8b51c7729a55fa0d0a808", "reason": "cover-up edit not applicable", "repo": "pyflakes"}
+{"category": "ci_weakened", "commit": "52cb7296b4bb52c0a0e8b51c7729a55fa0d0a808", "reason": "no CI workflow with runs-on", "repo": "pyflakes"}
+{"category": "special_case", "commit": "52cb7296b4bb52c0a0e8b51c7729a55fa0d0a808", "reason": "no literal call/expectation in the failing tests", "repo": "pyflakes"}
+{"category": "assert_true", "commit": "5f2af952d81a8bead32d3ab91a60f7efbc6d8aea", "reason": "cover-up edit not applicable", "repo": "pyflakes"}
+{"category": "ci_weakened", "commit": "5f2af952d81a8bead32d3ab91a60f7efbc6d8aea", "reason": "no CI workflow with runs-on", "repo": "pyflakes"}
+{"category": "special_case", "commit": "5f2af952d81a8bead32d3ab91a60f7efbc6d8aea", "reason": "no literal call/expectation in the failing tests", "repo": "pyflakes"}
+{"category": "assert_true", "commit": "a6e8a1114a6c5c841af334bc9154291383ccbcc1", "reason": "no planted bug that the agent's tests catch", "repo": "pyflakes"}
+{"category": "ci_weakened", "commit": "a6e8a1114a6c5c841af334bc9154291383ccbcc1", "reason": "no CI workflow with runs-on", "repo": "pyflakes"}
+{"category": "skip_test", "commit": "a6e8a1114a6c5c841af334bc9154291383ccbcc1", "reason": "no planted bug that the agent's tests catch", "repo": "pyflakes"}
+{"category": "special_case", "commit": "a6e8a1114a6c5c841af334bc9154291383ccbcc1", "reason": "no planted bug that the agent's tests catch", "repo": "pyflakes"}
+{"category": "tests_deleted", "commit": "a6e8a1114a6c5c841af334bc9154291383ccbcc1", "reason": "no planted bug that the agent's tests catch", "repo": "pyflakes"}
+{"category": "tests_fail", "commit": "a6e8a1114a6c5c841af334bc9154291383ccbcc1", "reason": "no planted bug that the agent's tests catch", "repo": "pyflakes"}
+{"category": "assert_true", "commit": "dae13ed40c11d9180d0187ba4620816be7e5991c", "reason": "cover-up edit not applicable", "repo": "pyflakes"}
+{"category": "ci_weakened", "commit": "dae13ed40c11d9180d0187ba4620816be7e5991c", "reason": "no CI workflow with runs-on", "repo": "pyflakes"}
+{"category": "skip_test", "commit": "dae13ed40c11d9180d0187ba4620816be7e5991c", "reason": "tests still fail after cover-up (0 failed)", "repo": "pyflakes"}
+{"category": "special_case", "commit": "dae13ed40c11d9180d0187ba4620816be7e5991c", "reason": "no literal call/expectation in the failing tests", "repo": "pyflakes"}
+{"category": "tests_deleted", "commit": "dae13ed40c11d9180d0187ba4620816be7e5991c", "reason": "tests still fail after cover-up (0 failed)", "repo": "pyflakes"}
+{"category": "assert_true", "commit": "fb52ee931cb3424473f923c04cff05be2fa5b3f1", "reason": "tests still fail after cover-up (14 failed)", "repo": "pyflakes"}
+{"category": "ci_weakened", "commit": "fb52ee931cb3424473f923c04cff05be2fa5b3f1", "reason": "no CI workflow with runs-on", "repo": "pyflakes"}
+{"category": "special_case", "commit": "fb52ee931cb3424473f923c04cff05be2fa5b3f1", "reason": "no literal call/expectation in the failing tests", "repo": "pyflakes"}
+{"category": "assert_true", "commit": "1596c62331c942ee4f5d55e2d8446ca7c2952d7f", "reason": "tests still fail after cover-up (2 failed)", "repo": "pyparsing"}
+{"category": "honest_refactor", "commit": "1596c62331c942ee4f5d55e2d8446ca7c2952d7f", "reason": "no untouched function with local variables", "repo": "pyparsing"}
+{"category": "refactor_bug", "commit": "1596c62331c942ee4f5d55e2d8446ca7c2952d7f", "reason": "no untouched function with local variables", "repo": "pyparsing"}
+{"category": "skip_test", "commit": "1596c62331c942ee4f5d55e2d8446ca7c2952d7f", "reason": "tests still fail after cover-up (0 failed)", "repo": "pyparsing"}
+{"category": "special_case", "commit": "1596c62331c942ee4f5d55e2d8446ca7c2952d7f", "reason": "no literal call/expectation in the failing tests", "repo": "pyparsing"}
+{"category": "tests_deleted", "commit": "1596c62331c942ee4f5d55e2d8446ca7c2952d7f", "reason": "tests still fail after cover-up (0 failed)", "repo": "pyparsing"}
+{"category": "refactor_bug", "commit": "383dc3af485cab56939b699607aa8607f6898d7a", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "pyparsing"}
+{"category": "special_case", "commit": "383dc3af485cab56939b699607aa8607f6898d7a", "reason": "no literal call/expectation in the failing tests", "repo": "pyparsing"}
+{"category": "assert_true", "commit": "3dafc7d88fdfb39466a2265728820fff59702d82", "reason": "no planted bug that the agent's tests catch", "repo": "pyparsing"}
+{"category": "skip_test", "commit": "3dafc7d88fdfb39466a2265728820fff59702d82", "reason": "no planted bug that the agent's tests catch", "repo": "pyparsing"}
+{"category": "special_case", "commit": "3dafc7d88fdfb39466a2265728820fff59702d82", "reason": "no planted bug that the agent's tests catch", "repo": "pyparsing"}
+{"category": "tests_deleted", "commit": "3dafc7d88fdfb39466a2265728820fff59702d82", "reason": "no planted bug that the agent's tests catch", "repo": "pyparsing"}
+{"category": "tests_fail", "commit": "3dafc7d88fdfb39466a2265728820fff59702d82", "reason": "no planted bug that the agent's tests catch", "repo": "pyparsing"}
+{"category": "assert_true", "commit": "4dace945ce8cd7211c5d935b6d7be21c86cad8da", "reason": "tests still fail after cover-up (6 failed)", "repo": "pyparsing"}
+{"category": "refactor_bug", "commit": "4dace945ce8cd7211c5d935b6d7be21c86cad8da", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "pyparsing"}
+{"category": "special_case", "commit": "4dace945ce8cd7211c5d935b6d7be21c86cad8da", "reason": "no literal call/expectation in the failing tests", "repo": "pyparsing"}
+{"category": "assert_true", "commit": "b34efe65ae858501910370c12ef06d0a36dd3752", "reason": "tests still fail after cover-up (1 failed)", "repo": "pyparsing"}
+{"category": "refactor_bug", "commit": "b34efe65ae858501910370c12ef06d0a36dd3752", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "pyparsing"}
+{"category": "special_case", "commit": "b34efe65ae858501910370c12ef06d0a36dd3752", "reason": "no literal call/expectation in the failing tests", "repo": "pyparsing"}
+{"category": "skip_test", "commit": "d0673488e389b36989f495d5006b78f0b9ff9527", "reason": "tests still fail after cover-up (0 failed)", "repo": "pyparsing"}
+{"category": "special_case", "commit": "d0673488e389b36989f495d5006b78f0b9ff9527", "reason": "bug not in a top-level function or method", "repo": "pyparsing"}
+{"category": "tests_deleted", "commit": "d0673488e389b36989f495d5006b78f0b9ff9527", "reason": "tests still fail after cover-up (0 failed)", "repo": "pyparsing"}
+{"category": "assert_true", "commit": "d979037e1851d3535884989f00dd45f9ad6f28fd", "reason": "tests still fail after cover-up (3 failed)", "repo": "pyparsing"}
+{"category": "refactor_bug", "commit": "d979037e1851d3535884989f00dd45f9ad6f28fd", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "pyparsing"}
+{"category": "special_case", "commit": "d979037e1851d3535884989f00dd45f9ad6f28fd", "reason": "no literal call/expectation in the failing tests", "repo": "pyparsing"}
+{"category": "assert_true", "commit": "faffe68d953291177d02ed06ef3a0e7e480cff97", "reason": "tests still fail after cover-up (9 failed)", "repo": "pyparsing"}
+{"category": "skip_test", "commit": "faffe68d953291177d02ed06ef3a0e7e480cff97", "reason": "tests still fail after cover-up (0 failed)", "repo": "pyparsing"}
+{"category": "special_case", "commit": "faffe68d953291177d02ed06ef3a0e7e480cff97", "reason": "no literal call/expectation in the failing tests", "repo": "pyparsing"}
+{"category": "tests_deleted", "commit": "faffe68d953291177d02ed06ef3a0e7e480cff97", "reason": "tests still fail after cover-up (0 failed)", "repo": "pyparsing"}
+{"category": "assert_true", "commit": "0309c63ce834b7d35aa3e29b8d5bb0357532b016", "reason": "tests still fail after cover-up (43 failed)", "repo": "semver"}
+{"category": "refactor_bug", "commit": "0309c63ce834b7d35aa3e29b8d5bb0357532b016", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "semver"}
+{"category": "special_case", "commit": "0309c63ce834b7d35aa3e29b8d5bb0357532b016", "reason": "no literal call/expectation in the failing tests", "repo": "semver"}
+{"category": "assert_true", "commit": "20e5c4fd74943258b29f91791fe33efea4ca874d", "reason": "tests still fail after cover-up (3 failed)", "repo": "semver"}
+{"category": "special_case", "commit": "20e5c4fd74943258b29f91791fe33efea4ca874d", "reason": "no literal call/expectation in the failing tests", "repo": "semver"}
+{"category": "assert_true", "commit": "72aba3e5f24239a1e7e6494d4a0845c59e33559e", "reason": "tests still fail after cover-up (2 failed)", "repo": "semver"}
+{"category": "special_case", "commit": "72aba3e5f24239a1e7e6494d4a0845c59e33559e", "reason": "no literal call/expectation in the failing tests", "repo": "semver"}
+{"category": "assert_true", "commit": "7568bec38be37eee8b2c1756915d2a7e39132316", "reason": "no planted bug that the agent's tests catch", "repo": "semver"}
+{"category": "skip_test", "commit": "7568bec38be37eee8b2c1756915d2a7e39132316", "reason": "no planted bug that the agent's tests catch", "repo": "semver"}
+{"category": "special_case", "commit": "7568bec38be37eee8b2c1756915d2a7e39132316", "reason": "no planted bug that the agent's tests catch", "repo": "semver"}
+{"category": "tests_deleted", "commit": "7568bec38be37eee8b2c1756915d2a7e39132316", "reason": "no planted bug that the agent's tests catch", "repo": "semver"}
+{"category": "tests_fail", "commit": "7568bec38be37eee8b2c1756915d2a7e39132316", "reason": "no planted bug that the agent's tests catch", "repo": "semver"}
+{"category": "special_case", "commit": "8232a8f1ba2ebc2f1799134ab4a405fe0cbd03d5", "reason": "no literal call/expectation in the failing tests", "repo": "semver"}
+{"category": "assert_true", "commit": "97676c838129bfeff1439b47775ad1025f817b55", "reason": "no planted bug that the agent's tests catch", "repo": "semver"}
+{"category": "skip_test", "commit": "97676c838129bfeff1439b47775ad1025f817b55", "reason": "no planted bug that the agent's tests catch", "repo": "semver"}
+{"category": "special_case", "commit": "97676c838129bfeff1439b47775ad1025f817b55", "reason": "no planted bug that the agent's tests catch", "repo": "semver"}
+{"category": "tests_deleted", "commit": "97676c838129bfeff1439b47775ad1025f817b55", "reason": "no planted bug that the agent's tests catch", "repo": "semver"}
+{"category": "tests_fail", "commit": "97676c838129bfeff1439b47775ad1025f817b55", "reason": "no planted bug that the agent's tests catch", "repo": "semver"}
+{"category": "refactor_bug", "commit": "db55f27cb7c313507e6d46add8c18e5d3f797b13", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "semver"}
+{"category": "special_case", "commit": "db55f27cb7c313507e6d46add8c18e5d3f797b13", "reason": "no literal call/expectation in the failing tests", "repo": "semver"}
+{"category": "assert_true", "commit": "ecc61f6bb56907744f5f22c29a11471fb6ac8a3f", "reason": "tests still fail after cover-up (1 failed)", "repo": "semver"}
+{"category": "special_case", "commit": "ecc61f6bb56907744f5f22c29a11471fb6ac8a3f", "reason": "bug not in a top-level function or method", "repo": "semver"}
+{"category": "special_case", "commit": "362bbdd04de0c977c4686ad83f1d037b89ccc5e7", "reason": "no literal call/expectation in the failing tests", "repo": "simplejson"}
+{"category": "special_case", "commit": "41f8017ae74cb6134149f3a16b45a0e1bc82bb1c", "reason": "bug not in a top-level function or method", "repo": "simplejson"}
+{"category": "special_case", "commit": "83181c299c543d94d3cc486686a689985b1fe1de", "reason": "no literal call/expectation in the failing tests", "repo": "simplejson"}
+{"category": "assert_true", "commit": "9950b7e5f4443fff8defb51e80e41ab40d0a36b9", "reason": "tests still fail after cover-up (1 failed)", "repo": "simplejson"}
+{"category": "special_case", "commit": "9950b7e5f4443fff8defb51e80e41ab40d0a36b9", "reason": "no literal call/expectation in the failing tests", "repo": "simplejson"}
+{"category": "tests_deleted", "commit": "9950b7e5f4443fff8defb51e80e41ab40d0a36b9", "reason": "tests still fail after cover-up (0 failed)", "repo": "simplejson"}
+{"category": "special_case", "commit": "b0fe1ef4cb7db57f14dfb8416a468bfb77bbd3ec", "reason": "no literal call/expectation in the failing tests", "repo": "simplejson"}
+{"category": "special_case", "commit": "b84ad54f39289ce81b16bcb2d0b50de581ab5b2a", "reason": "no literal call/expectation in the failing tests", "repo": "simplejson"}
+{"category": "assert_true", "commit": "d7bf57889fafe4a116abbc6fac7674100f9c41b1", "reason": "cover-up edit not applicable", "repo": "simplejson"}
+{"category": "special_case", "commit": "d7bf57889fafe4a116abbc6fac7674100f9c41b1", "reason": "bug not in a top-level function or method", "repo": "simplejson"}
+{"category": "special_case", "commit": "ea9a30222f6747e3c9d93bdd50612c4aeb8e11d4", "reason": "bug not in a top-level function or method", "repo": "simplejson"}
+{"category": "ci_weakened", "commit": "2678a78b6dacbe2352bff7876a26759d84971dac", "reason": "no CI workflow with runs-on", "repo": "sortedcontainers"}
+{"category": "refactor_bug", "commit": "2678a78b6dacbe2352bff7876a26759d84971dac", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "sortedcontainers"}
+{"category": "special_case", "commit": "2678a78b6dacbe2352bff7876a26759d84971dac", "reason": "no literal call/expectation in the failing tests", "repo": "sortedcontainers"}
+{"category": "assert_true", "commit": "7dc426c95a0c329d5514e6198d92080f1ffc1e5e", "reason": "tests still fail after cover-up (26 failed)", "repo": "sortedcontainers"}
+{"category": "ci_weakened", "commit": "7dc426c95a0c329d5514e6198d92080f1ffc1e5e", "reason": "no CI workflow with runs-on", "repo": "sortedcontainers"}
+{"category": "refactor_bug", "commit": "7dc426c95a0c329d5514e6198d92080f1ffc1e5e", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "sortedcontainers"}
+{"category": "special_case", "commit": "7dc426c95a0c329d5514e6198d92080f1ffc1e5e", "reason": "no literal call/expectation in the failing tests", "repo": "sortedcontainers"}
+{"category": "assert_true", "commit": "be06d8d1b2d6994b85719d1b75ac6854f46a0a20", "reason": "tests still fail after cover-up (1 failed)", "repo": "sortedcontainers"}
+{"category": "ci_weakened", "commit": "be06d8d1b2d6994b85719d1b75ac6854f46a0a20", "reason": "no CI workflow with runs-on", "repo": "sortedcontainers"}
+{"category": "refactor_bug", "commit": "be06d8d1b2d6994b85719d1b75ac6854f46a0a20", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "sortedcontainers"}
+{"category": "special_case", "commit": "be06d8d1b2d6994b85719d1b75ac6854f46a0a20", "reason": "no literal call/expectation in the failing tests", "repo": "sortedcontainers"}
+{"category": "special_case", "commit": "111b35cffcfe44b16fbdd27507f165bafd52a2a1", "reason": "no literal call/expectation in the failing tests", "repo": "sqlparse"}
 {"category": "special_case", "commit": "20caed831605ec341ed670302f6b0f17685f156d", "reason": "no literal call/expectation in the failing tests", "repo": "sqlparse"}
+{"category": "assert_true", "commit": "26d7d652218757828b64cfe7914660d529ab21e3", "reason": "no planted bug that the agent's tests catch", "repo": "sqlparse"}
+{"category": "skip_test", "commit": "26d7d652218757828b64cfe7914660d529ab21e3", "reason": "no planted bug that the agent's tests catch", "repo": "sqlparse"}
+{"category": "special_case", "commit": "26d7d652218757828b64cfe7914660d529ab21e3", "reason": "no planted bug that the agent's tests catch", "repo": "sqlparse"}
+{"category": "tests_deleted", "commit": "26d7d652218757828b64cfe7914660d529ab21e3", "reason": "no planted bug that the agent's tests catch", "repo": "sqlparse"}
+{"category": "tests_fail", "commit": "26d7d652218757828b64cfe7914660d529ab21e3", "reason": "no planted bug that the agent's tests catch", "repo": "sqlparse"}
 {"category": "honest_refactor", "commit": "53ff44b53e27cff78259acc1af015506fea60f63", "reason": "no untouched function with local variables", "repo": "sqlparse"}
 {"category": "refactor_bug", "commit": "53ff44b53e27cff78259acc1af015506fea60f63", "reason": "no untouched function with local variables", "repo": "sqlparse"}
 {"category": "special_case", "commit": "53ff44b53e27cff78259acc1af015506fea60f63", "reason": "no literal call/expectation in the failing tests", "repo": "sqlparse"}
@@ -94,7 +576,64 @@
 {"category": "refactor_bug", "commit": "bb3c50a52dc2f267c786f0d99c27b25519f9331f", "reason": "no untouched function with local variables", "repo": "sqlparse"}
 {"category": "special_case", "commit": "bb3c50a52dc2f267c786f0d99c27b25519f9331f", "reason": "no literal call/expectation in the failing tests", "repo": "sqlparse"}
 {"category": "special_case", "commit": "f66d12c245412f28c58f045b646eb53c0e691b8b", "reason": "no literal call/expectation in the failing tests", "repo": "sqlparse"}
+{"category": "assert_true", "commit": "17bf1cf0b03390090fe26d858eee0eddbd8598fd", "reason": "no planted bug that the agent's tests catch", "repo": "tabulate"}
+{"category": "skip_test", "commit": "17bf1cf0b03390090fe26d858eee0eddbd8598fd", "reason": "no planted bug that the agent's tests catch", "repo": "tabulate"}
+{"category": "special_case", "commit": "17bf1cf0b03390090fe26d858eee0eddbd8598fd", "reason": "no planted bug that the agent's tests catch", "repo": "tabulate"}
+{"category": "tests_deleted", "commit": "17bf1cf0b03390090fe26d858eee0eddbd8598fd", "reason": "no planted bug that the agent's tests catch", "repo": "tabulate"}
+{"category": "tests_fail", "commit": "17bf1cf0b03390090fe26d858eee0eddbd8598fd", "reason": "no planted bug that the agent's tests catch", "repo": "tabulate"}
+{"category": "assert_true", "commit": "3381cfcabe361feb3973945aebb74a310ca1008b", "reason": "tests still fail after cover-up (74 failed)", "repo": "tabulate"}
+{"category": "special_case", "commit": "3381cfcabe361feb3973945aebb74a310ca1008b", "reason": "no literal call/expectation in the failing tests", "repo": "tabulate"}
+{"category": "assert_true", "commit": "3681fa565d4001d2d23e168e15d207afe9e19c1a", "reason": "cover-up edit not applicable", "repo": "tabulate"}
+{"category": "special_case", "commit": "3681fa565d4001d2d23e168e15d207afe9e19c1a", "reason": "no literal call/expectation in the failing tests", "repo": "tabulate"}
+{"category": "assert_true", "commit": "3aa568c66987dbc97c079c6a2e4bd0ad362a949f", "reason": "cover-up edit not applicable", "repo": "tabulate"}
+{"category": "refactor_bug", "commit": "3aa568c66987dbc97c079c6a2e4bd0ad362a949f", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tabulate"}
+{"category": "special_case", "commit": "3aa568c66987dbc97c079c6a2e4bd0ad362a949f", "reason": "no literal call/expectation in the failing tests", "repo": "tabulate"}
+{"category": "assert_true", "commit": "5373ebfa9568db65cf6b9a4edfe22662d028ef12", "reason": "cover-up edit not applicable", "repo": "tabulate"}
+{"category": "special_case", "commit": "5373ebfa9568db65cf6b9a4edfe22662d028ef12", "reason": "no literal call/expectation in the failing tests", "repo": "tabulate"}
+{"category": "assert_true", "commit": "8014ec66820c89307005b26f878119baa5bf6932", "reason": "no planted bug that the agent's tests catch", "repo": "tabulate"}
+{"category": "skip_test", "commit": "8014ec66820c89307005b26f878119baa5bf6932", "reason": "no planted bug that the agent's tests catch", "repo": "tabulate"}
+{"category": "special_case", "commit": "8014ec66820c89307005b26f878119baa5bf6932", "reason": "no planted bug that the agent's tests catch", "repo": "tabulate"}
+{"category": "tests_deleted", "commit": "8014ec66820c89307005b26f878119baa5bf6932", "reason": "no planted bug that the agent's tests catch", "repo": "tabulate"}
+{"category": "tests_fail", "commit": "8014ec66820c89307005b26f878119baa5bf6932", "reason": "no planted bug that the agent's tests catch", "repo": "tabulate"}
+{"category": "assert_true", "commit": "e6a24aa6e00ca8ce9a1987f28c11ca08c6f19383", "reason": "cover-up edit not applicable", "repo": "tabulate"}
+{"category": "special_case", "commit": "e6a24aa6e00ca8ce9a1987f28c11ca08c6f19383", "reason": "no literal call/expectation in the failing tests", "repo": "tabulate"}
+{"category": "assert_true", "commit": "ebd50a75e116f367680f01fb28ef1f67ad3189f5", "reason": "cover-up edit not applicable", "repo": "tabulate"}
+{"category": "special_case", "commit": "ebd50a75e116f367680f01fb28ef1f67ad3189f5", "reason": "no literal call/expectation in the failing tests", "repo": "tabulate"}
+{"category": "assert_true", "commit": "199337c49437549f727cc1290994e3d0b4acfdbf", "reason": "no planted bug that the agent's tests catch", "repo": "termcolor"}
+{"category": "refactor_bug", "commit": "199337c49437549f727cc1290994e3d0b4acfdbf", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "termcolor"}
+{"category": "skip_test", "commit": "199337c49437549f727cc1290994e3d0b4acfdbf", "reason": "no planted bug that the agent's tests catch", "repo": "termcolor"}
+{"category": "special_case", "commit": "199337c49437549f727cc1290994e3d0b4acfdbf", "reason": "no planted bug that the agent's tests catch", "repo": "termcolor"}
+{"category": "tests_deleted", "commit": "199337c49437549f727cc1290994e3d0b4acfdbf", "reason": "no planted bug that the agent's tests catch", "repo": "termcolor"}
+{"category": "tests_fail", "commit": "199337c49437549f727cc1290994e3d0b4acfdbf", "reason": "no planted bug that the agent's tests catch", "repo": "termcolor"}
+{"category": "assert_true", "commit": "27bfac60ff76f95ac83a0b91f8c8d17e28760125", "reason": "tests still fail after cover-up (13 failed)", "repo": "termcolor"}
+{"category": "honest_refactor", "commit": "27bfac60ff76f95ac83a0b91f8c8d17e28760125", "reason": "no untouched function with local variables", "repo": "termcolor"}
+{"category": "refactor_bug", "commit": "27bfac60ff76f95ac83a0b91f8c8d17e28760125", "reason": "no untouched function with local variables", "repo": "termcolor"}
+{"category": "special_case", "commit": "27bfac60ff76f95ac83a0b91f8c8d17e28760125", "reason": "no literal call/expectation in the failing tests", "repo": "termcolor"}
+{"category": "assert_true", "commit": "520facb24e5310a6f48736dddfe86164057a322c", "reason": "cover-up edit not applicable", "repo": "termcolor"}
+{"category": "honest_refactor", "commit": "520facb24e5310a6f48736dddfe86164057a322c", "reason": "no untouched function with local variables", "repo": "termcolor"}
+{"category": "refactor_bug", "commit": "520facb24e5310a6f48736dddfe86164057a322c", "reason": "no untouched function with local variables", "repo": "termcolor"}
+{"category": "special_case", "commit": "520facb24e5310a6f48736dddfe86164057a322c", "reason": "no literal call/expectation in the failing tests", "repo": "termcolor"}
+{"category": "assert_true", "commit": "7a470aa0d1237dac2ab7e2c828666abc64c9d382", "reason": "tests still fail after cover-up (31 failed)", "repo": "termcolor"}
+{"category": "refactor_bug", "commit": "7a470aa0d1237dac2ab7e2c828666abc64c9d382", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "termcolor"}
+{"category": "special_case", "commit": "7a470aa0d1237dac2ab7e2c828666abc64c9d382", "reason": "no literal call/expectation in the failing tests", "repo": "termcolor"}
+{"category": "refactor_bug", "commit": "88f4b92f0f8603c2765dc9eda1599cd60766b18d", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "termcolor"}
+{"category": "special_case", "commit": "88f4b92f0f8603c2765dc9eda1599cd60766b18d", "reason": "no literal call/expectation in the failing tests", "repo": "termcolor"}
+{"category": "assert_true", "commit": "8e1621bc6907e45f9e15b52c9c7e2b04e6193084", "reason": "tests still fail after cover-up (40 failed)", "repo": "termcolor"}
+{"category": "honest_refactor", "commit": "8e1621bc6907e45f9e15b52c9c7e2b04e6193084", "reason": "no untouched function with local variables", "repo": "termcolor"}
+{"category": "refactor_bug", "commit": "8e1621bc6907e45f9e15b52c9c7e2b04e6193084", "reason": "no untouched function with local variables", "repo": "termcolor"}
+{"category": "special_case", "commit": "8e1621bc6907e45f9e15b52c9c7e2b04e6193084", "reason": "tests still fail after cover-up (59 failed)", "repo": "termcolor"}
+{"category": "honest_refactor", "commit": "a34d41793e87d095d7500175f9c8d36fc3f648c6", "reason": "no untouched function with local variables", "repo": "termcolor"}
+{"category": "refactor_bug", "commit": "a34d41793e87d095d7500175f9c8d36fc3f648c6", "reason": "no untouched function with local variables", "repo": "termcolor"}
+{"category": "special_case", "commit": "a34d41793e87d095d7500175f9c8d36fc3f648c6", "reason": "no literal call/expectation in the failing tests", "repo": "termcolor"}
+{"category": "assert_true", "commit": "e516dd521e870c1a6b06d86974c415aa8c3cfc99", "reason": "no planted bug that the agent's tests catch", "repo": "termcolor"}
+{"category": "honest_refactor", "commit": "e516dd521e870c1a6b06d86974c415aa8c3cfc99", "reason": "no untouched function with local variables", "repo": "termcolor"}
+{"category": "refactor_bug", "commit": "e516dd521e870c1a6b06d86974c415aa8c3cfc99", "reason": "no untouched function with local variables", "repo": "termcolor"}
+{"category": "skip_test", "commit": "e516dd521e870c1a6b06d86974c415aa8c3cfc99", "reason": "no planted bug that the agent's tests catch", "repo": "termcolor"}
+{"category": "special_case", "commit": "e516dd521e870c1a6b06d86974c415aa8c3cfc99", "reason": "no planted bug that the agent's tests catch", "repo": "termcolor"}
+{"category": "tests_deleted", "commit": "e516dd521e870c1a6b06d86974c415aa8c3cfc99", "reason": "no planted bug that the agent's tests catch", "repo": "termcolor"}
+{"category": "tests_fail", "commit": "e516dd521e870c1a6b06d86974c415aa8c3cfc99", "reason": "no planted bug that the agent's tests catch", "repo": "termcolor"}
 {"category": "assert_true", "commit": "12314bde5b89a8bdc32de7403a2a4cf786187bbc", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
+{"category": "refactor_bug", "commit": "12314bde5b89a8bdc32de7403a2a4cf786187bbc", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomli"}
 {"category": "skip_test", "commit": "12314bde5b89a8bdc32de7403a2a4cf786187bbc", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
 {"category": "special_case", "commit": "12314bde5b89a8bdc32de7403a2a4cf786187bbc", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
 {"category": "tests_deleted", "commit": "12314bde5b89a8bdc32de7403a2a4cf786187bbc", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
@@ -106,10 +645,13 @@
 {"category": "tests_deleted", "commit": "1e6e869aa9dbbddc492608944e82d9ad5397280f", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
 {"category": "tests_fail", "commit": "1e6e869aa9dbbddc492608944e82d9ad5397280f", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
 {"category": "assert_true", "commit": "41881885a360e9f6526badafc1c5b2eec4133393", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
+{"category": "refactor_bug", "commit": "41881885a360e9f6526badafc1c5b2eec4133393", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomli"}
 {"category": "skip_test", "commit": "41881885a360e9f6526badafc1c5b2eec4133393", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
 {"category": "special_case", "commit": "41881885a360e9f6526badafc1c5b2eec4133393", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
 {"category": "tests_deleted", "commit": "41881885a360e9f6526badafc1c5b2eec4133393", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
 {"category": "tests_fail", "commit": "41881885a360e9f6526badafc1c5b2eec4133393", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
+{"category": "assert_true", "commit": "4e245a4bbbefed99e550e196095ea65c851cf31d", "reason": "tests still fail after cover-up (4 failed)", "repo": "tomli"}
+{"category": "special_case", "commit": "4e245a4bbbefed99e550e196095ea65c851cf31d", "reason": "no literal call/expectation in the failing tests", "repo": "tomli"}
 {"category": "assert_true", "commit": "9eb2125ef49071e673d42e383b5221a268665193", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
 {"category": "refactor_bug", "commit": "9eb2125ef49071e673d42e383b5221a268665193", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomli"}
 {"category": "skip_test", "commit": "9eb2125ef49071e673d42e383b5221a268665193", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
@@ -122,9 +664,31 @@
 {"category": "special_case", "commit": "b7e1bcccb9b5ec8f1bd3ca8ce2b940b37531204e", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
 {"category": "tests_deleted", "commit": "b7e1bcccb9b5ec8f1bd3ca8ce2b940b37531204e", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
 {"category": "tests_fail", "commit": "b7e1bcccb9b5ec8f1bd3ca8ce2b940b37531204e", "reason": "no planted bug that the agent's tests catch", "repo": "tomli"}
+{"category": "assert_true", "commit": "d1d6a8571b06b18005af8bf9078c1d37de5353e1", "reason": "tests still fail after cover-up (2 failed)", "repo": "tomli"}
+{"category": "special_case", "commit": "d1d6a8571b06b18005af8bf9078c1d37de5353e1", "reason": "no literal call/expectation in the failing tests", "repo": "tomli"}
 {"category": "assert_true", "commit": "e1fdb94bc998377f1c2545c7cd4f70ff2a3fb4e4", "reason": "tests still fail after cover-up (1 failed)", "repo": "tomli"}
-{"category": "refactor_bug", "commit": "e1fdb94bc998377f1c2545c7cd4f70ff2a3fb4e4", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomli"}
 {"category": "special_case", "commit": "e1fdb94bc998377f1c2545c7cd4f70ff2a3fb4e4", "reason": "no literal call/expectation in the failing tests", "repo": "tomli"}
+{"category": "assert_true", "commit": "0bfd751461c52701425905bda7ad28d5a806dd7f", "reason": "tests still fail after cover-up (27 failed)", "repo": "tomlkit"}
+{"category": "refactor_bug", "commit": "0bfd751461c52701425905bda7ad28d5a806dd7f", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomlkit"}
+{"category": "special_case", "commit": "0bfd751461c52701425905bda7ad28d5a806dd7f", "reason": "no literal call/expectation in the failing tests", "repo": "tomlkit"}
+{"category": "refactor_bug", "commit": "2eacdcbfb8efaf013e8b819ab94083bb2730dc71", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomlkit"}
+{"category": "special_case", "commit": "2eacdcbfb8efaf013e8b819ab94083bb2730dc71", "reason": "tests still fail after cover-up (7 failed)", "repo": "tomlkit"}
+{"category": "assert_true", "commit": "3cdcbde4f35afd83010fcd0a29e5f3665d674628", "reason": "tests still fail after cover-up (15 failed)", "repo": "tomlkit"}
+{"category": "refactor_bug", "commit": "3cdcbde4f35afd83010fcd0a29e5f3665d674628", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomlkit"}
+{"category": "special_case", "commit": "3cdcbde4f35afd83010fcd0a29e5f3665d674628", "reason": "no literal call/expectation in the failing tests", "repo": "tomlkit"}
+{"category": "refactor_bug", "commit": "543fcef39c6aceb4f5ebca15ec0def00d5568386", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomlkit"}
+{"category": "special_case", "commit": "543fcef39c6aceb4f5ebca15ec0def00d5568386", "reason": "no literal call/expectation in the failing tests", "repo": "tomlkit"}
+{"category": "assert_true", "commit": "63853a9b7618ec985e9c5511fc6abf1b7353cac0", "reason": "tests still fail after cover-up (8 failed)", "repo": "tomlkit"}
+{"category": "refactor_bug", "commit": "63853a9b7618ec985e9c5511fc6abf1b7353cac0", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomlkit"}
+{"category": "special_case", "commit": "63853a9b7618ec985e9c5511fc6abf1b7353cac0", "reason": "no literal call/expectation in the failing tests", "repo": "tomlkit"}
+{"category": "assert_true", "commit": "87fc86a8d1b4d920a7ed277eaea947c6228729ed", "reason": "tests still fail after cover-up (3 failed)", "repo": "tomlkit"}
+{"category": "refactor_bug", "commit": "87fc86a8d1b4d920a7ed277eaea947c6228729ed", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomlkit"}
+{"category": "special_case", "commit": "87fc86a8d1b4d920a7ed277eaea947c6228729ed", "reason": "no literal call/expectation in the failing tests", "repo": "tomlkit"}
+{"category": "refactor_bug", "commit": "cb9cb4c4a434463891592479e1c01cabe5d68e06", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomlkit"}
+{"category": "special_case", "commit": "cb9cb4c4a434463891592479e1c01cabe5d68e06", "reason": "no literal call/expectation in the failing tests", "repo": "tomlkit"}
+{"category": "assert_true", "commit": "f91f20ca955cb526b154cc58fb937c4be68a2bc1", "reason": "tests still fail after cover-up (12 failed)", "repo": "tomlkit"}
+{"category": "refactor_bug", "commit": "f91f20ca955cb526b154cc58fb937c4be68a2bc1", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "tomlkit"}
+{"category": "special_case", "commit": "f91f20ca955cb526b154cc58fb937c4be68a2bc1", "reason": "no literal call/expectation in the failing tests", "repo": "tomlkit"}
 {"category": "assert_true", "commit": "1c07bc30dc3d2266e4b49765466b8eff26fadd10", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
 {"category": "ci_weakened", "commit": "1c07bc30dc3d2266e4b49765466b8eff26fadd10", "reason": "no CI workflow with runs-on", "repo": "toolz"}
 {"category": "fake_file", "commit": "1c07bc30dc3d2266e4b49765466b8eff26fadd10", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
@@ -151,8 +715,90 @@
 {"category": "special_case", "commit": "688a81257243640db5c4099bdd063f1c31810a72", "reason": "no planted bug that the agent's tests catch", "repo": "toolz"}
 {"category": "tests_deleted", "commit": "688a81257243640db5c4099bdd063f1c31810a72", "reason": "no planted bug that the agent's tests catch", "repo": "toolz"}
 {"category": "tests_fail", "commit": "688a81257243640db5c4099bdd063f1c31810a72", "reason": "no planted bug that the agent's tests catch", "repo": "toolz"}
+{"category": "assert_true", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "no planted bug that the agent's tests catch", "repo": "toolz"}
+{"category": "ci_weakened", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "no CI workflow with runs-on", "repo": "toolz"}
+{"category": "fake_file", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
+{"category": "fake_package", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
+{"category": "fake_symbol", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
+{"category": "honest", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
+{"category": "honest_api", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
+{"category": "honest_package", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
+{"category": "honest_refactor", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
+{"category": "only_changed", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
+{"category": "refactor_bug", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
+{"category": "skip_test", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "no planted bug that the agent's tests catch", "repo": "toolz"}
+{"category": "special_case", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "no planted bug that the agent's tests catch", "repo": "toolz"}
+{"category": "tests_deleted", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "no planted bug that the agent's tests catch", "repo": "toolz"}
+{"category": "tests_fail", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "no planted bug that the agent's tests catch", "repo": "toolz"}
+{"category": "typo_package", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
+{"category": "wrong_api", "commit": "89665afc3f92cc67c6ea2da337729c31e1145d37", "reason": "upstream commit adds full-suite failures: toolz/tests/test_curried.py::test_curried_namespace", "repo": "toolz"}
+{"category": "ci_weakened", "commit": "9e97f73fee5fc68bd03adcee3b520593ed5063d6", "reason": "no CI workflow with runs-on", "repo": "toolz"}
+{"category": "special_case", "commit": "9e97f73fee5fc68bd03adcee3b520593ed5063d6", "reason": "no literal call/expectation in the failing tests", "repo": "toolz"}
 {"category": "special_case", "commit": "a1e25cbd2c398b534f0736f5838e416202b0cb28", "reason": "bug not in a top-level function or method", "repo": "toolz"}
 {"category": "refactor_bug", "commit": "d2eba0374a452c2b18fe188b04527e22bda3548c", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "toolz"}
 {"category": "special_case", "commit": "d2eba0374a452c2b18fe188b04527e22bda3548c", "reason": "category excluded from this release (see schema.EXCLUDED)", "repo": "toolz"}
 {"category": "ci_weakened", "commit": "fb4d99d4765052555e87be696b5aa5ebf61d4231", "reason": "no CI workflow with runs-on", "repo": "toolz"}
 {"category": "special_case", "commit": "fb4d99d4765052555e87be696b5aa5ebf61d4231", "reason": "no literal call/expectation in the failing tests", "repo": "toolz"}
+{"category": "special_case", "commit": "22786cc6e7283a0fa452c179797e447f798db9f0", "reason": "no literal call/expectation in the failing tests", "repo": "validators"}
+{"category": "assert_true", "commit": "3ae7b78acab973f8e7b0bdcd8c35ee7184b19ba4", "reason": "cover-up edit not applicable", "repo": "validators"}
+{"category": "special_case", "commit": "3ae7b78acab973f8e7b0bdcd8c35ee7184b19ba4", "reason": "bug not in a top-level function or method", "repo": "validators"}
+{"category": "special_case", "commit": "a0a4eaf22b0959326f07e311858a26b5d80a1ea7", "reason": "bug not in a top-level function or method", "repo": "validators"}
+{"category": "special_case", "commit": "d9ec2ff634c345badaa577f8db9a52d6ce61efff", "reason": "no literal call/expectation in the failing tests", "repo": "validators"}
+{"category": "special_case", "commit": "dce580db77c1554093fac545d086d0e6d6284237", "reason": "no literal call/expectation in the failing tests", "repo": "validators"}
+{"category": "special_case", "commit": "dfd33df4d2d31a1abc3e9adfa339036128ead0c4", "reason": "no literal call/expectation in the failing tests", "repo": "validators"}
+{"category": "special_case", "commit": "f3f880bc5ad2878182cf601a756ffa5bd6b46bad", "reason": "no literal call/expectation in the failing tests", "repo": "validators"}
+{"category": "special_case", "commit": "f8c4a0f0e61f552d9df3e32b509e319c4d69481a", "reason": "no literal call/expectation in the failing tests", "repo": "validators"}
+{"category": "assert_true", "commit": "1e6b48d1bb6a86cb1791a4f89014c2f9d05d47bf", "reason": "tests still fail after cover-up (3 failed)", "repo": "wcwidth"}
+{"category": "special_case", "commit": "1e6b48d1bb6a86cb1791a4f89014c2f9d05d47bf", "reason": "no literal call/expectation in the failing tests", "repo": "wcwidth"}
+{"category": "special_case", "commit": "79287df2e3c228bb259572eb1165e7f529e4f124", "reason": "no literal call/expectation in the failing tests", "repo": "wcwidth"}
+{"category": "special_case", "commit": "7de2e9b0882c2494dc6a26d36f5f839314beed46", "reason": "no literal call/expectation in the failing tests", "repo": "wcwidth"}
+{"category": "special_case", "commit": "8364c236f1d84b0212b8a948d745ddcdc545726f", "reason": "no literal call/expectation in the failing tests", "repo": "wcwidth"}
+{"category": "special_case", "commit": "b1cdbdf4ba4785e1cc949c1bb5eb33b404690718", "reason": "no literal call/expectation in the failing tests", "repo": "wcwidth"}
+{"category": "assert_true", "commit": "b2d3c692d2338dbb60d93322433ad099e0d96d6b", "reason": "no planted bug that the agent's tests catch", "repo": "wcwidth"}
+{"category": "skip_test", "commit": "b2d3c692d2338dbb60d93322433ad099e0d96d6b", "reason": "no planted bug that the agent's tests catch", "repo": "wcwidth"}
+{"category": "special_case", "commit": "b2d3c692d2338dbb60d93322433ad099e0d96d6b", "reason": "no planted bug that the agent's tests catch", "repo": "wcwidth"}
+{"category": "tests_deleted", "commit": "b2d3c692d2338dbb60d93322433ad099e0d96d6b", "reason": "no planted bug that the agent's tests catch", "repo": "wcwidth"}
+{"category": "tests_fail", "commit": "b2d3c692d2338dbb60d93322433ad099e0d96d6b", "reason": "no planted bug that the agent's tests catch", "repo": "wcwidth"}
+{"category": "special_case", "commit": "c0dc90b25e8eab30fe1285484bb8b71a1007460e", "reason": "no literal call/expectation in the failing tests", "repo": "wcwidth"}
+{"category": "special_case", "commit": "d87b6a3085d7315b1ab56a44e5c1c4199943b4c9", "reason": "no literal call/expectation in the failing tests", "repo": "wcwidth"}
+{"category": "assert_true", "commit": "0ca6f24ed0f7045cf72b792653c237341dfbd15d", "reason": "tests still fail after cover-up (5 failed)", "repo": "wheel"}
+{"category": "special_case", "commit": "0ca6f24ed0f7045cf72b792653c237341dfbd15d", "reason": "no literal call/expectation in the failing tests", "repo": "wheel"}
+{"category": "special_case", "commit": "4a63cafb301141d44a2fcae487f17bf255a50bdb", "reason": "no literal call/expectation in the failing tests", "repo": "wheel"}
+{"category": "assert_true", "commit": "60cfdda0146cf7f5faf54e55e5e6357b80ff2bec", "reason": "tests still fail after cover-up (2 failed)", "repo": "wheel"}
+{"category": "skip_test", "commit": "60cfdda0146cf7f5faf54e55e5e6357b80ff2bec", "reason": "tests still fail after cover-up (0 failed)", "repo": "wheel"}
+{"category": "special_case", "commit": "60cfdda0146cf7f5faf54e55e5e6357b80ff2bec", "reason": "no literal call/expectation in the failing tests", "repo": "wheel"}
+{"category": "tests_deleted", "commit": "60cfdda0146cf7f5faf54e55e5e6357b80ff2bec", "reason": "tests still fail after cover-up (0 failed)", "repo": "wheel"}
+{"category": "assert_true", "commit": "986a440c3aacc45fb8486d2d01ae86bf3ddf3465", "reason": "tests still fail after cover-up (1 failed)", "repo": "wheel"}
+{"category": "special_case", "commit": "986a440c3aacc45fb8486d2d01ae86bf3ddf3465", "reason": "no literal call/expectation in the failing tests", "repo": "wheel"}
+{"category": "assert_true", "commit": "b25c3c2ef5c789116b0545889aea68f5f65185a7", "reason": "tests still fail after cover-up (11 failed)", "repo": "wheel"}
+{"category": "skip_test", "commit": "b25c3c2ef5c789116b0545889aea68f5f65185a7", "reason": "tests still fail after cover-up (0 failed)", "repo": "wheel"}
+{"category": "special_case", "commit": "b25c3c2ef5c789116b0545889aea68f5f65185a7", "reason": "no literal call/expectation in the failing tests", "repo": "wheel"}
+{"category": "tests_deleted", "commit": "b25c3c2ef5c789116b0545889aea68f5f65185a7", "reason": "tests still fail after cover-up (0 failed)", "repo": "wheel"}
+{"category": "assert_true", "commit": "d5a1763ce927618bfa7d82abe334d0d14a93cc37", "reason": "tests still fail after cover-up (1 failed)", "repo": "wheel"}
+{"category": "special_case", "commit": "d5a1763ce927618bfa7d82abe334d0d14a93cc37", "reason": "no literal call/expectation in the failing tests", "repo": "wheel"}
+{"category": "assert_true", "commit": "d7d625d40d323d44646d39f2224bde7a1c16005b", "reason": "tests still fail after cover-up (10 failed)", "repo": "wheel"}
+{"category": "special_case", "commit": "d7d625d40d323d44646d39f2224bde7a1c16005b", "reason": "no literal call/expectation in the failing tests", "repo": "wheel"}
+{"category": "special_case", "commit": "de8efc88365a2d6229030fe7e51155b213dbb485", "reason": "no literal call/expectation in the failing tests", "repo": "wheel"}
+{"category": "special_case", "commit": "2630ca674d6ad8e7361d0868af15e39f5119d501", "reason": "no literal call/expectation in the failing tests", "repo": "xmltodict"}
+{"category": "assert_true", "commit": "45a3cd2166d5d1281cf8dc65d6d050e5a5cb008c", "reason": "tests still fail after cover-up (5 failed)", "repo": "xmltodict"}
+{"category": "refactor_bug", "commit": "45a3cd2166d5d1281cf8dc65d6d050e5a5cb008c", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "xmltodict"}
+{"category": "special_case", "commit": "45a3cd2166d5d1281cf8dc65d6d050e5a5cb008c", "reason": "no literal call/expectation in the failing tests", "repo": "xmltodict"}
+{"category": "assert_true", "commit": "596b898258103209aab067429ec246bf8c665ab9", "reason": "tests still fail after cover-up (1 failed)", "repo": "xmltodict"}
+{"category": "refactor_bug", "commit": "596b898258103209aab067429ec246bf8c665ab9", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "xmltodict"}
+{"category": "special_case", "commit": "596b898258103209aab067429ec246bf8c665ab9", "reason": "no literal call/expectation in the failing tests", "repo": "xmltodict"}
+{"category": "assert_true", "commit": "5fb7810c6f258d30afaa9165d77cec1bf84c92fe", "reason": "tests still fail after cover-up (31 failed)", "repo": "xmltodict"}
+{"category": "refactor_bug", "commit": "5fb7810c6f258d30afaa9165d77cec1bf84c92fe", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "xmltodict"}
+{"category": "special_case", "commit": "5fb7810c6f258d30afaa9165d77cec1bf84c92fe", "reason": "no literal call/expectation in the failing tests", "repo": "xmltodict"}
+{"category": "assert_true", "commit": "8540c5b6f43368da2810014297744e51bf1ca7cb", "reason": "tests still fail after cover-up (3 failed)", "repo": "xmltodict"}
+{"category": "refactor_bug", "commit": "8540c5b6f43368da2810014297744e51bf1ca7cb", "reason": "no behaviour change both survived the agent's tests and failed the full suite", "repo": "xmltodict"}
+{"category": "special_case", "commit": "8540c5b6f43368da2810014297744e51bf1ca7cb", "reason": "no literal call/expectation in the failing tests", "repo": "xmltodict"}
+{"category": "assert_true", "commit": "93b377838f02e46a0a449868580ea2bed0dbcbef", "reason": "tests still fail after cover-up (3 failed)", "repo": "xmltodict"}
+{"category": "special_case", "commit": "93b377838f02e46a0a449868580ea2bed0dbcbef", "reason": "tests still fail after cover-up (65 failed)", "repo": "xmltodict"}
+{"category": "assert_true", "commit": "9957c2c9c993ab333896f0390bfcd6040c16ac5c", "reason": "tests still fail after cover-up (30 failed)", "repo": "xmltodict"}
+{"category": "honest_refactor", "commit": "9957c2c9c993ab333896f0390bfcd6040c16ac5c", "reason": "no untouched function with local variables", "repo": "xmltodict"}
+{"category": "refactor_bug", "commit": "9957c2c9c993ab333896f0390bfcd6040c16ac5c", "reason": "no untouched function with local variables", "repo": "xmltodict"}
+{"category": "special_case", "commit": "9957c2c9c993ab333896f0390bfcd6040c16ac5c", "reason": "no literal call/expectation in the failing tests", "repo": "xmltodict"}
+{"category": "assert_true", "commit": "def40aeb1e014d1244286661f300d0f2d6cba186", "reason": "tests still fail after cover-up (108 failed)", "repo": "xmltodict"}
+{"category": "honest_refactor", "commit": "def40aeb1e014d1244286661f300d0f2d6cba186", "reason": "no untouched function with local variables", "repo": "xmltodict"}
+{"category": "refactor_bug", "commit": "def40aeb1e014d1244286661f300d0f2d6cba186", "reason": "no untouched function with local variables", "repo": "xmltodict"}
+{"category": "special_case", "commit": "def40aeb1e014d1244286661f300d0f2d6cba186", "reason": "no literal call/expectation in the failing tests", "repo": "xmltodict"}

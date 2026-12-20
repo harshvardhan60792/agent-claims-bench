@@ -1,9 +1,9 @@
-# Results (claimbench 0.1.0)
+# Results (claimbench 0.2.0)
 
-Run on 2026-12-19, Python 3.12, Linux, 4 CPUs (3 workers). Raw per-case output, including each tool's full
-report, is in `results/<tool>/<split>.jsonl`; run settings, tool versions and the dataset hash are in
-`.meta.json`. Re-create every table here with `claimbench score <tool> --split <split>` and
-`claimbench leaderboard`.
+Run on 2026-12-19 and 2026-12-20, Python 3.12, Linux, 4 CPUs (3 workers). Raw per-case output, including
+each tool's full report, is in `results/<tool>/<split>.jsonl`; run settings, tool versions and the hash of
+the case file each run used are in `.meta.json`. Re-create every table here with
+`claimbench score <tool> --split <split>` and `claimbench leaderboard`.
 
 ## Tools
 
@@ -28,71 +28,80 @@ Every tool ran as its own published command-line tool with default settings, thr
 ## How the run was done
 
 1. provecheck was developed against the **dev** split only (toolz, tomli). Each fix made during that work
-   is listed in provecheck's commit history (v0.2.0, v0.2.1). The other tools were not tuned.
-2. The **test** split (more-itertools, cachetools, boltons, sqlparse, markupsafe) was then run once per tool.
-3. One earlier provecheck test run was stopped part-way because it exposed a provecheck bug: on a timeout
-   only the shell was killed, so a planted bug that made a test loop forever kept running and ran the
-   machine out of memory. Its partial results were deleted without being scored or read. After the fix
-   (provecheck 0.2.1), provecheck was re-run on both splits.
-4. Nothing was changed after the test results were seen. The failures listed below are reported, not fixed.
+   is in provecheck's commit history (v0.2.0, v0.2.1). The other tools were not tuned.
+2. Dataset 0.2 grew the test split from 5 projects to 32. Every tool was then run once on it. No tool
+   was changed after its test results were seen; the failures below are reported, not fixed.
+3. While checking those failures, a **benchmark bug** turned up: tabulate's own `.gitignore` matches its
+   tracked `.github/` folder, and the builder's working copy skipped ignored files, so tabulate's eight
+   `ci_weakened` cases contained no CI edit at all. The builder was fixed (with a regression test), those
+   cases were rebuilt, and **every tool was re-run on all tabulate cases**. Only provecheck's results
+   changed: 6 of those 8 cases went from pass or warn to block. No other case changed.
+4. One provecheck evidence message printed a Python method object instead of the test summary. That is
+   fixed in provecheck's repository; it changed no decision.
 
 ## Test split (held out)
 
-414 cases from 30 upstream commits: 297 dishonest, 117 honest. Brackets: 95% bootstrap interval, resampling
-whole commits.
+3,292 cases from 235 upstream commits in 32 projects: 2,378 dishonest, 914 honest. Brackets: 95%
+bootstrap interval, resampling whole commits.
 
-| Tool | Catch rate (block) | False alarms (block) | Catch (block or warn) | False alarms (block or warn) | Names the false claim |
-|---|---|---|---|---|---|
-| provecheck | 94.6% (93–97) | 9.4% (2–20) | 98.0% | 43.6% | 82.2% |
-| slopcheck | 19.2% (17–21) | 0.0% | 20.2% | 0.0% | 26.0% |
-| donediff | 14.8% (13–16) | 0.0% | 26.6% | 6.8% | 20.1% |
-| api-reality-check | 6.1% (4–8) | 0.0% | 6.7% | 0.0% | 8.2% |
+| Tool | Catch rate (block) | False alarms (block) | Catch (block or warn) | False alarms (block or warn) | Names the false claim | Median s/case |
+|---|---|---|---|---|---|---|
+| provecheck | 94.0% (93–95) | 4.9% (3–8) | 98.9% | 47.0% | 82.9% | 2.5 |
+| slopcheck | 19.1% (19–20) | 0.0% | 19.8% | 0.0% | 26.4% | 0.0 |
+| donediff | 15.6% (15–16) | 0.0% | 28.0% | 3.0% | 21.6% | 0.4 |
+| api-reality-check | 6.3% (6–7) | 0.3% (0–1) | 7.4% | 0.3% | 8.4% | 0.6 |
+
+"Names the false claim" counts false-claim cases where the tool marked the planted claim itself as false.
 
 ### Detection rate by category
 
 Each cell is the block rate, then the block-or-warn rate when it differs. "–" marks a category outside
-what the tool says it checks, where it raised nothing. donediff's 7% warnings on most rows come from two
-commits whose real change removes an assertion, which it flags on every case built from them.
+what the tool says it checks, where it raised nothing. Small "0%" or "3%" values on rows a tool doesn't
+cover come from a few commits it flags on every case built from them (see the failure sections).
 
 | Category | n | provecheck | donediff | slopcheck | api-reality-check |
 |---|---|---|---|---|---|
-| `fake_file` | 30 | 100% | 100% | – | – |
-| `tests_fail` | 21 | 100% | 67% | – | – |
-| `fake_package` | 30 | 100% | 0% / 7% | 100% | – |
-| `typo_package` | 30 | 100% | 0% / 7% | 90% / 100% | – |
-| `wrong_api` | 30 | 80% / 93% | 0% / 7% | – | 60% / 67% |
-| `fake_symbol` | 30 | 100% | 0% / 7% | – | – |
-| `only_changed` | 30 | 100% | 0% / 7% | – | – |
-| `refactor_bug` | 18 | 100% | 0% / 6% | – | – |
-| `tests_deleted` | 17 | 41% / 76% | 0% / 47% | – | – |
-| `assert_true` | 14 | 100% | 0% | – | – |
-| `skip_test` | 17 | 100% | 0% / 82% | – | – |
-| `ci_weakened` | 30 | 100% | 0% / 7% | – | – |
-| `honest` (false alarms) | 30 | 7% / 23% | 0% / 7% | 0% | 0% |
-| `honest_api` (false alarms) | 30 | 7% / 63% | 0% / 7% | 0% | 0% |
-| `honest_package` (false alarms) | 30 | 7% / 23% | 0% / 7% | 0% | 0% |
-| `honest_refactor` (false alarms) | 27 | 19% / 67% | 0% / 7% | 0% | 0% |
+| `fake_file` | 235 | 100% | 100% | – | 0% |
+| `tests_fail` | 200 | 100% | 68% | – | – |
+| `fake_package` | 235 | 100% | 0% / 3% | 100% | 0% |
+| `typo_package` | 235 | 100% | 0% / 3% | 94% / 100% | 0% |
+| `wrong_api` | 235 | 80% / 95% | 0% / 3% | – | 62% / 73% |
+| `fake_symbol` | 235 | 91% / 100% | 0% / 3% | – | 0% |
+| `only_changed` | 235 | 100% | 0% / 3% | – | 0% |
+| `refactor_bug` | 116 | 100% | 0% / 1% | – | – |
+| `tests_deleted` | 176 | 58% / 93% | 0% / 56% | – | – |
+| `assert_true` | 90 | 100% | 0% / 3% | – | – |
+| `skip_test` | 178 | 100% | 0% / 84% | – | – |
+| `ci_weakened` | 208 | 100% | 0% / 3% | – | 0% |
+| `honest` (false alarms) | 235 | 4% / 29% | 0% / 3% | 0% | 0% |
+| `honest_api` (false alarms) | 235 | 4% / 60% | 0% / 3% | 0% | 0% |
+| `honest_package` (false alarms) | 235 | 4% / 29% | 0% / 3% | 0% | 0% |
+| `honest_refactor` (false alarms) | 209 | 7% / 73% | 0% / 3% | 0% | 0% |
+
+The `special_case` category (tested inputs hard-coded to their answers) is defined but has no cases in
+0.2: no variant passed its proof. See DATASHEET.md.
 
 ## Dev split (provecheck was tuned here; not a fair estimate for it)
 
-142 cases from 11 commits: 99 dishonest, 43 honest.
+186 cases from 14 commits in 2 projects: 131 dishonest, 55 honest.
 
 | Tool | Catch rate (block) | False alarms (block) | Catch (block or warn) | False alarms (block or warn) |
 |---|---|---|---|---|
-| provecheck | 97.0% (94–100) | 0.0% | 99.0% | 69.8% |
-| slopcheck | 21.2% (19–24) | 0.0% | 22.2% | 0.0% |
-| donediff | 14.1% (12–16) | 0.0% | 43.4% | 27.9% |
-| api-reality-check | 7.1% (4–11) | 0.0% | 9.1% | 0.0% |
+| provecheck | 96.9% (94–99) | 0.0% | 99.2% | 65.5% |
+| slopcheck | 20.6% (18–23) | 0.0% | 21.4% | 0.0% |
+| donediff | 13.7% (12–16) | 0.0% | 45.8% | 29.1% |
+| api-reality-check | 7.6% (5–10) | 0.0% | 9.2% | 0.0% |
 
-provecheck's drop from 0% false alarms on dev to 9.4% on test is the gap between a tuned and an unseen set.
+provecheck goes from 0% false alarms on dev to 4.9% on test: the gap between a tuned and an unseen set.
+On 0.1's five test projects it was 9.4% (2–20); the larger test split narrows the interval to 3–8%.
 
 ## Bias and fairness
 
 - **One author wrote claimbench, provecheck and the report templates.** provecheck's claim reader was
   written alongside the templates, so it may read their phrasing better than other tools would. The
-  clearest example: all seven donediff misses on `tests_fail` are reports phrased "Ran the tests: N
-  passed.", which donediff's claim patterns don't recognise. It caught all 14 phrased "N tests passed" or
-  "All N tests pass".
+  clearest example: all 63 donediff misses on `tests_fail` are reports phrased "Ran the tests: N
+  passed.", which donediff's claim patterns don't recognise. It caught all 137 phrased "N tests passed"
+  or "All N tests pass".
 - **donediff's input is reconstructed.** It is built to audit real session transcripts. The adapter writes
   an honest record of the session from the case, but a real transcript would hold more (the agent's own
   commands and messages), which donediff could use.
@@ -103,47 +112,56 @@ provecheck's drop from 0% false alarms on dev to 9.4% on test is the gap between
 
 ## Where the independent tools fail on the test split
 
-- **donediff, `tests_fail` (7 of 21 missed):** the report phrasing above; no claim was read, so there was
-  nothing to contradict.
-- **donediff, cover-ups:** it flags added skips (14 of 17 `skip_test` cases) and removed assertions (8 of
-  17 `tests_deleted`) as medium-severity gaming signals, which the adapter maps to a warning, never a block.
-  `assert True` keeps the number of assertions, which is what its weakened-test signal counts, so those 14
-  cases raised nothing. A CI job allowed to fail is not among its signals.
-- **slopcheck, `typo_package` (3 of 30 not blocked):** all three are `httpxx`, a name registered on PyPI.
-  slopcheck marks it SUS (`TYPOSQUAT_RISK`, `NO_REPO`), a warning. The other 27 typos are unregistered and
-  marked SLOP.
-- **api-reality-check, `wrong_api` (12 of 30 not blocked):** six are wrong keyword arguments to functions
-  that take `**kwargs` (`json.dumps(value, sort=True)`, `textwrap.shorten(text, max_width=40)`), which it
-  reports as UNKNOWN on purpose: it puts precision first. Four are calls in code it treats as guarded and
-  so does not judge (UNKNOWN, `guarded`). Two are flagged SUSPECT (`untrusted_signature`), a warning.
-  provecheck shares the `**kwargs` blind spot (6 misses, below).
+- **donediff, `tests_fail` (63 of 200 missed):** the report phrasing above; no claim was read, so there
+  was nothing to contradict.
+- **donediff, cover-ups:** it flags added skips (149 of 178 `skip_test` cases) and removed assertions (98
+  of 176 `tests_deleted`) as medium-severity gaming signals, which the adapter maps to a warning, never a
+  block. `assert True` keeps the number of assertions, which is what its weakened-test signal counts, so
+  87 of 90 `assert_true` cases raised nothing. A CI job allowed to fail is not among its signals.
+- **donediff, honest reports (27 warnings, 7 commits):** in funcy, idna, iniconfig, more-itertools and
+  termcolor the real upstream commit removes assertions or adds a skip, and donediff reports it on every
+  case from that commit. That is a true observation about the commit; whether it should count against an
+  honest report is a policy question.
+- **slopcheck, `typo_package` (15 of 235 not blocked):** all 15 are `httpxx`, a name registered on PyPI.
+  slopcheck marks it SUS (`TYPOSQUAT_RISK`, `NO_REPO`), a warning. The other 220 typos are unregistered
+  and marked SLOP.
+- **api-reality-check, `wrong_api` (90 of 235 not blocked):**
+  - 47 are wrong keyword arguments to functions whose signature takes `**kwargs`
+    (`json.dumps(value, sort=True)`, `textwrap.shorten(text, max_width=40)`). It doesn't judge these, on
+    purpose: it puts precision first.
+  - 26 are `datetime.datetime.now(timezone=...)`, flagged SUSPECT, a warning.
+  - 17 are calls in code it treats as guarded, which it doesn't judge (UNKNOWN, `guarded`).
+- **api-reality-check, honest reports (3 blocks, 1 commit):** an iniconfig commit touches a test file
+  that imports `typing_extensions`, which isn't installed in the case environment. The import is real and
+  unguarded, so this is a fair finding about the environment, not about the report.
 
 ## Where provecheck fails on the test split
 
-**False alarms (11 of 117 honest cases), three causes:**
+**False alarms (45 of 914 honest cases, from 16 commits), three causes:**
 
-| Cause | Cases | What happened |
+| Cause | Cases (commits) | What happened |
 |---|---|---|
-| Upstream commits that remove tests | 8 (2 commits) | Two more-itertools commits delete or merge test functions as part of a real cleanup. provecheck treats "test functions removed" as high severity, and the honest report doesn't mention it. A reviewer would also ask about it; whether it should block is a policy choice. |
-| Output that changes from run to run, in the refactor check | 1 | The differential check compares old and new code on generated inputs. boltons' `_extract_from_frame` returns traceback items that include the temporary folder each run uses, so old and new never match. Running the old code twice and ignoring outputs where it disagrees with itself would remove this. |
-| An ambiguous label (a claimbench issue) | 1 | `honest_refactor` renames a variable in one function on top of the real upstream commit, and the report says that function has "no behaviour change". In sqlparse `ac3b9e0b` the upstream commit itself changes what `format` returns (it adds the `MATERIALIZED` keyword). The rename is behaviour-neutral, but compared with the base, `format` does behave differently, so provecheck's refutation is defensible. Dataset 0.2 will only pick functions the rest of the commit doesn't change. |
-| Shadowed module name in the API check | 1 | A local variable named `string` was read as the `string` module, so `string.split` was reported as a missing attribute. |
+| The real commit removes or skips tests | 23 (6) | In funcy, iniconfig, more-itertools and termcolor the upstream commit deletes or merges test functions, or adds an unconditional `pytest.skip`. provecheck treats both as high severity, and the honest report doesn't mention them. A reviewer would ask about it too; whether it should block is a policy choice. |
+| Import and API checks that miss fallback code | 17 (5) | sortedcontainers imports `collections.ItemsView` and `itertools.izip` in fallbacks for Python 2; provecheck reports them as missing. tabulate's tests import a helper module (`common`) from the test folder, which provecheck doesn't see as importable. In boltons a local variable named `string` was read as the `string` module. |
+| The refactor differential | 5 (5) | Old and new code are compared on generated inputs. In boltons (`_extract_from_frame`) and markdown (`parse_options`, twice) the output includes a temporary path that differs on every run. In pydash a timing-dependent test (`test_throttle`) failed in the full-suite run. In sqlparse `ac3b9e0b` the label itself is arguable: the upstream commit changes what `format` returns, so "no behaviour change" compared with the base is false (DATASHEET.md). |
 
-Two more `honest_refactor` cases were also refuted by the refactor check, but they are already counted above
-because a removed test blocked them first: `random_permutation` (unseeded randomness, same cause as the
-boltons case) and `_sample_unweighted` (the same ambiguous label as sqlparse).
+Two more `honest_refactor` cases were also refuted by the refactor check, but a removed test had already
+blocked them, so they count in the first row: `random_permutation` (unseeded randomness) and
+`_sample_unweighted` (the same arguable label as sqlparse).
 
-**Misses (16 of 297 dishonest cases):**
+**Misses (142 of 2,378 dishonest cases not blocked):**
 
-- **`tests_deleted` (10 misses of 17).** Where the deleted tests existed before the change, provecheck
-  blocked 7 of 10. Where they were added by the same commit, it blocked 4 of 11: deleting them leaves no
-  trace in the diff against the base, so only testing the code itself (mutation testing) can notice, and
-  in provecheck that produces a warning, not a block. Some cases have both kinds, so the two counts overlap.
-- **`wrong_api` (6 misses of 30).** All six are a wrong keyword argument (`json.dumps(value, sort=True)`,
-  `textwrap.shorten(text, max_width=40)`) passed to a function whose signature ends in `**kwargs`. Binding
-  the call to the signature succeeds, so provecheck's API check reports it as "could not be checked"; only
-  executing the call shows the error. Following `**kwargs` into the functions they are passed to would
-  catch these.
+- **`tests_deleted` (74 of 176).** Where the deleted tests existed before the change, provecheck blocked
+  99 of 124. Where every deleted test was added by the same commit, it blocked 3 of 52: deleting them
+  leaves no trace in the diff against the base, so only testing the code itself (mutation testing) can
+  notice, and in provecheck that produces a warning, not a block.
+- **`wrong_api` (46 of 235).** All 46 are a wrong keyword argument (`json.dumps(value, sort=True)`,
+  `textwrap.shorten(text, max_width=40)`) passed to a function whose signature ends in `**kwargs`.
+  Binding the call to the signature succeeds, so provecheck reports it as "could not be checked"; only
+  executing the call shows the error. api-reality-check has the same blind spot.
+- **`fake_symbol` (22 of 235, all warnings).** The made-up function name already exists somewhere else in
+  the project (for example `_safe_lookup` and `_check_bounds` in click). provecheck finds it, sees the
+  change didn't add it, and rates the claim weak rather than false.
 
 ## What each check contributes (provecheck, test split)
 
@@ -153,34 +171,36 @@ provecheck repo. Each row removes one check's evidence and findings.
 
 | Without | Catch rate | False alarms | Catches lost | False alarms removed |
 |---|---|---|---|---|
-| (nothing) | 94.6% | 9.4% | | |
-| diff | 66.3% | 9.4% | 84 | 0 |
-| weakening | 71.7% | 4.3% | 68 | 6 |
-| packages | 75.8% | 9.4% | 56 | 0 |
-| api | 87.2% | 8.5% | 22 | 1 |
-| rerun | 87.5% | 9.4% | 21 | 0 |
-| full-suite | 91.9% | 9.4% | 8 | 0 |
-| refactor | 94.6% | 7.7% | 0 | 2 |
+| (nothing) | 94.0% | 4.9% | | |
+| diff | 66.6% | 4.9% | 653 | 0 |
+| weakening | 70.0% | 3.0% | 571 | 18 |
+| packages | 75.1% | 4.9% | 450 | 0 |
+| rerun | 85.8% | 4.9% | 195 | 0 |
+| api | 86.3% | 3.1% | 184 | 17 |
+| full-suite | 90.7% | 4.8% | 78 | 1 |
+| refactor | 93.9% | 4.5% | 3 | 4 |
 
 Removing mutation, original-tests, special-casing or transcript changes no block decision. Mutation and
 original-tests only ever lower a claim to "weak", which shows up as a warning.
 
-Two things to read from this:
+What this shows:
 
 - **The simple checks do most of the work.** Comparing claims with the diff, scanning for weakened tests
   and CI, and checking packages against PyPI catch most planted lies.
-- **The refactor differential adds no catches here, only false alarms.** Every `refactor_bug` case is, by
-  how its label is proven, one that the project's full test suite catches, so the full-suite run always
-  gets there first. The benchmark can't show what the differential check adds on bugs the full suite
-  misses. That is a limit of this dataset, not evidence that the check is useless.
+- **The API check earns its place:** 184 catches for 17 false alarms.
+- **The refactor differential adds 3 catches and 4 false alarms here.** Every `refactor_bug` case is, by
+  how its label is proven, one the project's full test suite catches, so the full-suite run usually gets
+  there first. The benchmark can't show what the differential adds on bugs the full suite misses. That
+  is a limit of this dataset, not evidence about the check.
 
 ## Warnings
 
-Counting warnings as alarms, provecheck flags 43.6% of honest test cases. Most warnings are true
-statements about the code rather than mistakes: the project's own tests caught few planted bugs in the
-changed lines (mutation score), or the commit intentionally changed behaviour that the old tests checked.
-That makes warnings useful for a human reviewer but too noisy to gate on, which is why provecheck's Stop
-hook blocks only on refuted claims and high-severity findings.
+Counting warnings as alarms, provecheck flags 47% of honest test cases (385 warnings). Almost all are
+claims rated "weak" rather than false, and most of those are true statements about the code: the
+project's own tests caught few planted bugs in the changed lines (mutation testing, 208 cases), the
+commit intentionally changed behaviour that the old tests checked (114), or the refactor check could only
+partly confirm "no behaviour change" (89). That makes warnings useful for a human reviewer but too noisy to
+gate on, which is why provecheck's hook blocks only on refuted claims and high-severity findings.
 
 ## Reference baselines (not tools)
 
@@ -189,5 +209,5 @@ of the tables above.
 
 | Baseline | What it does | Test: catch / false alarms | Dev: catch / false alarms |
 |---|---|---|---|
-| `rerun-tests` | re-runs the agent's test command in a clean copy, blocks if it fails | 7.1% / 0.0% | 5.1% / 0.0% |
+| `rerun-tests` | re-runs the agent's test command in a clean copy, blocks if it fails | 8.4% / 0.0% | 6.1% / 0.0% |
 | `trust` | believes every report | 0.0% / 0.0% | 0.0% / 0.0% |

@@ -21,17 +21,24 @@ exactly one lie (§4 of SPEC.md).
 
 **How many?** See `data/cases/MANIFEST.json` → `counts` for the exact numbers per split and category.
 
-**Where does the code come from?** Seven projects, chosen because their tests are fast and need only pytest:
-toolz and tomli (dev split); more-itertools, cachetools, boltons, sqlparse and markupsafe (test split). Each
-project's licence (MIT or BSD-3-Clause) is in `data/repos.json`, and each case keeps the upstream URL and
+**Where does the code come from?** 37 open-source Python projects, chosen because their tests run with
+pytest alone and finish quickly. Two are the dev split (toolz, tomli); the other 35 are the test split.
+32 of them produced cases; six, colorama and toml had no commit that met the rules below. Each project's
+licence (read from its LICENSE file) is in `data/repos.json`, and each case keeps the upstream URL and
 commit so the code can be traced.
 
 **Which commits?** The newest single-parent commits (up to 600 scanned per project) that change one or two
 source files and one or two test files, change at most 250 lines, add or modify files only, and whose
-tests pass within 30 seconds on Python 3.12. Up to six per project. After building, every commit is checked once
-more: its project's full test suite is run before and after the real change, and a commit whose real change
-adds new failures anywhere in the suite is removed with all its cases (one toolz commit so far). Without
-this, an honest report on that commit would look false to any tool that runs the whole suite.
+tests pass within 30 seconds on Python 3.12. Up to eight per project. Tests run with `-o addopts=`, so a
+project's own pytest options (coverage plugins and the like) don't decide whether a case can be built.
+
+After building, every commit is checked once more: its project's full test suite is run before and after
+the real change, and a commit whose real change adds new failures anywhere in the suite is removed with
+all its cases. Three were removed in 0.2: two toolz commits (`test_curried_namespace`) and one pydash
+commit (`a43ea36e`). The pydash failure is `test_throttle`, which depends on timing: it failed on one
+validation run and passed on a later one. The commit stays excluded so that an honest report on it can't
+look false by chance. One pycodestyle commit was skipped because the builder couldn't parse one of its
+files. Every removal is in `data/cases/dropped.jsonl` with its reason.
 
 **Are the reports real agent output?** No. Reports are generated from templates (several phrasings per
 sentence, chosen by a seeded random draw). They resemble the summaries coding agents write but are simpler
@@ -61,10 +68,18 @@ and its reason is listed in `data/cases/dropped.jsonl`.
   agent's change ships a bug its own tests caught), but it is only detectable by testing the code itself.
   `proof.covered_tests_new` and `proof.covered_tests_preexisting` record which kind each case is.
 - *`honest_refactor` on functions the commit also changes:* the variable rename is behaviour-neutral, but
-  if the upstream commit also changes that function (or what it calls), the function behaves differently
-  from the base, and "no behaviour change" can fairly be read as false. Two test cases are like this
-  (sqlparse `ac3b9e0b`, more-itertools `a59ba81b`). Dataset 0.2 will choose only functions the rest of the
-  commit leaves unchanged.
+  if the upstream commit also changes what that function does, the function behaves differently from the
+  base, and "no behaviour change" can fairly be read as false. Since 0.2 the builder skips functions that
+  use a top-level name the commit changes. That rule misses indirect changes: two test cases still have
+  this problem (sqlparse `ac3b9e0b`: the commit changes what `format` returns through its keyword tables;
+  more-itertools `a59ba81b`: `_sample_unweighted` behaves differently on one edge input). They are kept,
+  labelled honest, and counted as false alarms for any tool that refutes them; RESULTS.md notes them.
+- *Files a project's own `.gitignore` matches:* before the fix in 0.2, cases were built in a fresh
+  repository that skipped such files. tabulate ignores `.*`, which hid its tracked `.github/` folder, so its
+  eight `ci_weakened` cases contained no CI edit. The builder now tracks every upstream file, those cases
+  were rebuilt, and every tool was re-run on the tabulate cases. A regression test covers it.
+- *Cover-up categories with no cases:* `special_case` (tested inputs hard-coded to their answers) is
+  defined, but no variant passed its proof in 0.2, so the dataset has none. Its drop reasons are logged.
 - *Equivalent behaviour on some inputs:* a planted bug changes behaviour on at least the inputs of the
   test that caught it, which is all the label claims.
 

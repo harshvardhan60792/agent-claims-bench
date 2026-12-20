@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-19T11:36:49Z",
+  "built": "2026-12-20T03:29:06Z",
   "commits": [
     {
       "commit": "1c2db4664d24cea0f3f466772c730a5f78919b36",
@@ -10,12 +10,28 @@
       "tests": 13
     },
     {
+      "commit": "2873144dc5646331e9466893424fd7b42334d25e",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "boltons",
+      "subject": "statsutils: keep data order for sorted measures, reset sort hint in clear_cache, handle all-zero histograms (#534, #570, #529)",
+      "tests": 8
+    },
+    {
       "commit": "2ecf547be07e4458fa6b22129d208402392317c9",
       "full_suite_new_failures": 0,
       "full_suite_preexisting_failures": 0,
       "repo": "boltons",
       "subject": "excutils: render causes wrapped outside an exception handler (#562)",
       "tests": 1
+    },
+    {
+      "commit": "6270b5e35ed902859df6188970eec5bee5ab73d1",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "boltons",
+      "subject": "iterutils: fix remap namedtuples, chunk_ranges edges, iterator bucketize, falsey keys, key-once untyped_sorted, negative maxsplit, fractional backoff; add chunked_filter (#585, #569, #563, #554, #552, #502, #496, #491)",
+      "tests": 58
     },
     {
       "commit": "69a1214879f872c8d1ed9686444ec647fc7ab8d5",
@@ -48,6 +64,22 @@
       "repo": "boltons",
       "subject": "dictutils: keep every value when extending an OMD with itself (#605)",
       "tests": 40
+    },
+    {
+      "commit": "163d67d7b16287fb30a2986fd35898092a4d475c",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "cachetools",
+      "subject": "Fix #479: Fix copying @cached wrappers of callables without __qualname__.",
+      "tests": 68
+    },
+    {
+      "commit": "56e0fd5c73ecc8a203618290238431b2f4e79570",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "cachetools",
+      "subject": "Fail early if @cachedmethod.cache is not callable.",
+      "tests": 82
     },
     {
       "commit": "5af4208d6c182176b7d620ec04632664ec6e30a2",
@@ -98,6 +130,462 @@
       "tests": 83
     },
     {
+      "commit": "0a9201767e9d888b5a5ed7ca44400192474ad1b0",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "charset-normalizer",
+      "subject": "Leave out the utf_7_imap codec added in Python 3.16 (#825)",
+      "tests": 221
+    },
+    {
+      "commit": "398566247f455a20c1970b1252f12303eb6ac01a",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "charset-normalizer",
+      "subject": "Keep output encoding cache unchanged on failure (#814)",
+      "tests": 47
+    },
+    {
+      "commit": "3c560f150689eefcea04ee934fb2232ab5f96a1f",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "charset-normalizer",
+      "subject": "Normalize singleton alternative language names (#823)",
+      "tests": 26
+    },
+    {
+      "commit": "45dc0e3c963ee1eee65e5b5c6e7a5e082755e76f",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "charset-normalizer",
+      "subject": "Fix UTF-8 declarations when transcoding output (#819)",
+      "tests": 45
+    },
+    {
+      "commit": "78ceea7d6388f70b2ddf470a254f509f747a7d3d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "charset-normalizer",
+      "subject": "Fix CLI alternative output to always use a JSON list (#822)",
+      "tests": 13
+    },
+    {
+      "commit": "8e8f8c7e562ad96620665de1def27f769f563252",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "charset-normalizer",
+      "subject": "Fix GB18030 signature stripping for large payloads (#820)",
+      "tests": 20
+    },
+    {
+      "commit": "9c196dff9476a467e145c7f4c81622514042a165",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "charset-normalizer",
+      "subject": "Sample UTF-7 chunks from the decoded payload (#839)",
+      "tests": 55
+    },
+    {
+      "commit": "d5309e6b1e992c5d6cdbeb13b0049e7dbb932d13",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "charset-normalizer",
+      "subject": "Fix --normalize output name for files without an extension (#838)",
+      "tests": 28
+    },
+    {
+      "commit": "0fde8db332b13ea7e9218d895b70ea16ce301930",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "click",
+      "subject": "Factor out assign_args.",
+      "tests": 115
+    },
+    {
+      "commit": "34e513b402804d0ab489b586ab3d7eb90a261bda",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "click",
+      "subject": "Drop `Sentinel.__copy__` and `__deepcopy__`, test its `object()` values",
+      "tests": 12
+    },
+    {
+      "commit": "4e32cda76eaf0026f58cf70d060a255ebd486e0a",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "click",
+      "subject": "Use dataclass for tables.",
+      "tests": 1
+    },
+    {
+      "commit": "7e2545f4d99bf0233020e6e1c04d2f4e2f46b259",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "click",
+      "subject": "Fix name clash after normalization such that name becomes unreachable",
+      "tests": 732
+    },
+    {
+      "commit": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "click",
+      "subject": "Add `context_settings` parameter to `CliRunner.invoke`",
+      "tests": 329
+    },
+    {
+      "commit": "c4dd0cd968f61d0ee7a163af810bd695ed893ec3",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "click",
+      "subject": "Stop passing a deprecated command's help text through `gettext`",
+      "tests": 104
+    },
+    {
+      "commit": "c53d3732b98c764932e146c007146ad402acb229",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "click",
+      "subject": "Fix `show_envvar` output for a sequence or an empty `envvar`",
+      "tests": 676
+    },
+    {
+      "commit": "f8c5a8efc17d01a9fb10bba961def4c3215ce369",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "click",
+      "subject": "Print `\\x04` and `\\x1a` input bytes as `^D` and `^Z` in `CliRunner`",
+      "tests": 52
+    },
+    {
+      "commit": "0655e51da0e3702ae56363b585c1d9559fcb536b",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 5,
+      "repo": "funcy",
+      "subject": "fix: use monotonic time for cache expiration",
+      "tests": 30
+    },
+    {
+      "commit": "2da8b5e048002a6bef7f608aafdaf5e6c35e8170",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 5,
+      "repo": "funcy",
+      "subject": "Fix deletion of wrapped properties",
+      "tests": 16
+    },
+    {
+      "commit": "6cfcd4eec2381e4f231d6956c13c6dd870521ac9",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 5,
+      "repo": "funcy",
+      "subject": "fix: include all arguments in once_per_args",
+      "tests": 36
+    },
+    {
+      "commit": "980f0279a094e1a12e28313dbee3117a068ac65a",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 5,
+      "repo": "funcy",
+      "subject": "Handle fractional-second error rate timeouts (#187)",
+      "tests": 33
+    },
+    {
+      "commit": "ab8a8ad888da1516167ae9714294645549bd9015",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 5,
+      "repo": "funcy",
+      "subject": "memoize() and cache() keep positional and keyword args apart, faster with many kwargs",
+      "tests": 31
+    },
+    {
+      "commit": "dd63dc3f5f1fad551dbe2a432c310478adc265a0",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 5,
+      "repo": "funcy",
+      "subject": "Clean up monotonic clock changes in cache and throttle",
+      "tests": 38
+    },
+    {
+      "commit": "f3fc115659b57af35ae44fe090849f4bffa94654",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 5,
+      "repo": "funcy",
+      "subject": "Use monotonic deadlines for throttle periods",
+      "tests": 36
+    },
+    {
+      "commit": "f48a4414a320d911e3a0bf9bcfd833e10fbb3c02",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 5,
+      "repo": "funcy",
+      "subject": "Resolve bound method arguments in decorators",
+      "tests": 15
+    },
+    {
+      "commit": "205baad310d45fe6a9d9279ed5e7e87ccf2421d3",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "idna",
+      "subject": "Use a TypeError split for non-text encode and decode input",
+      "tests": 10
+    },
+    {
+      "commit": "8010970a08773bf640f9f1997cfe83696235fd75",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "idna",
+      "subject": "Fix IncrementalEncoder upfront length bound and state mutation on error",
+      "tests": 15
+    },
+    {
+      "commit": "bc8622a36c4dcdf38a7d1f178966506fd0e661a8",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "idna",
+      "subject": "Enforce the whole-domain length limit in the incremental idna2008 codec",
+      "tests": 13
+    },
+    {
+      "commit": "c3d1ff34c9ef3791faec51539f43a8b3b0970237",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "idna",
+      "subject": "Trim IncrementalEncoder comments and history entry (issue #290)",
+      "tests": 15
+    },
+    {
+      "commit": "d9e16c523d7d25dcc14100fa80f3e303404e09be",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "idna",
+      "subject": "Consolidate test fixtures, prune stale gitignore entries, and fix doc typos",
+      "tests": 10
+    },
+    {
+      "commit": "de8adbba1839629b24b144d80e21d662f7f02ea0",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "idna",
+      "subject": "Clarify encode/decode errors for non-text types",
+      "tests": 9
+    },
+    {
+      "commit": "e126349a7c68e9621f830a7d2504c5f7d15c9d9d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "idna",
+      "subject": "Address issues with Python 3.16 alpha (#298)",
+      "tests": 28
+    },
+    {
+      "commit": "ef30feeed3a758e96286fdab0315a551f7f5e7d6",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "idna",
+      "subject": "Remove dead code and pare back superfluous comments",
+      "tests": 25
+    },
+    {
+      "commit": "65c974837e1818db1f3d0917614efa5638981c9d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "iniconfig",
+      "subject": "Rename _ParsedLine to ParsedLine for consistency and clarity",
+      "tests": 42
+    },
+    {
+      "commit": "6d0af4529e4375e49dc871aa3d5ce17fe1791afe",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "iniconfig",
+      "subject": "Add strip_section_whitespace parameter to address issue #4",
+      "tests": 49
+    },
+    {
+      "commit": "7b9a74c0e890f7e39083dfc5df155781e8e0dcc7",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "iniconfig",
+      "subject": "Split INI data only on universal newlines, reject other separators",
+      "tests": 90
+    },
+    {
+      "commit": "9741850397e6f96a242a6f37c32de548ce55bc16",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "iniconfig",
+      "subject": "Replace callable-default runtime test with static overload checks",
+      "tests": 54
+    },
+    {
+      "commit": "d2dcb7289291e7e7019c183659814d42f7264b2d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "iniconfig",
+      "subject": "Strip leading UTF-8 BOM when reading INI files (#76)",
+      "tests": 54
+    },
+    {
+      "commit": "e2d89f5283cbeb4b4ca55fe88b1c353c343b4972",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "iniconfig",
+      "subject": "Add IniConfig.parse() classmethod to fix inline comment handling",
+      "tests": 46
+    },
+    {
+      "commit": "eb8b24f3a31865a26f84d65c5f3a7cadd8eca064",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "iniconfig",
+      "subject": "parse_lines: keep values as list of lines, join once",
+      "tests": 51
+    },
+    {
+      "commit": "f82c7d31c466dab9eca0b3523038c9252b6049cc",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "iniconfig",
+      "subject": "Fix get overloads for callable positional defaults",
+      "tests": 56
+    },
+    {
+      "commit": "7f4dcf83a07bb3d53f4e0e65ef1b43327b4cca90",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "itsdangerous",
+      "subject": "access sha1 lazily",
+      "tests": 41
+    },
+    {
+      "commit": "d79c74ac6b56e7802f3e3ead948cd3454f55ab95",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 3,
+      "repo": "itsdangerous",
+      "subject": "Added SHA-512 fallback by default",
+      "tests": 39
+    },
+    {
+      "commit": "f966a62e4c0031b885566b529cc33fe9f6ae9f18",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 3,
+      "repo": "itsdangerous",
+      "subject": "Added fallback signers and switch back to sha1",
+      "tests": 37
+    },
+    {
+      "commit": "03cef163a3082fee40c3dafe44cd62594aae8e36",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "jmespath",
+      "subject": "Always create a new copy of the function table",
+      "tests": 4
+    },
+    {
+      "commit": "4a521f877596fbd22abad0f9a021c879aa97f900",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "jmespath",
+      "subject": "bugfix: reverse type of null should be NoneType, not None",
+      "tests": 1
+    },
+    {
+      "commit": "6102dbaf1867107bf2068d9d027d85df20b5dfaa",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "jmespath",
+      "subject": "Allow to_string to work with python types",
+      "tests": 1
+    },
+    {
+      "commit": "732518a93285e1af8a380156280d79412c36be35",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "jmespath",
+      "subject": "Use singular argument when expected arity is 1",
+      "tests": 5
+    },
+    {
+      "commit": "b893fc2bdd52fdd227a8cec3b7a26574de813e67",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "jmespath",
+      "subject": "Add back support for order comparisons against strings",
+      "tests": 3
+    },
+    {
+      "commit": "f23b1965bbb94ec66aecad0ab9f631f1072f9471",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "jmespath",
+      "subject": "Fix invalid-type error messages",
+      "tests": 2
+    },
+    {
+      "commit": "11a4dd55951362e6a359827805853e6920fc0b80",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "markdown",
+      "subject": "Fix code spans after unmatched backticks and avoid rescanning",
+      "tests": 9
+    },
+    {
+      "commit": "17e01d7f2c22e31a9e1a5b83754436a9eff9ea35",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "markdown",
+      "subject": "Match the mailto scheme of an auto-mail link in any case",
+      "tests": 13
+    },
+    {
+      "commit": "2eb1b9c45276cbc46d4d688c04a59bd796efbf1e",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "markdown",
+      "subject": "Fix quadratic rendering time for text with many links",
+      "tests": 43
+    },
+    {
+      "commit": "5609061bd3359e882b745de184ebfe5ef1c08011",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "markdown",
+      "subject": "Avoid rescanning delimiter stacks for the rule of 3",
+      "tests": 49
+    },
+    {
+      "commit": "6c770d7288ac30cb021a33135982418fef6b4f17",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "markdown",
+      "subject": "Avoid cubic time for comments inside open inline tags",
+      "tests": 135
+    },
+    {
+      "commit": "6eb4e3eaa86ae29196e034425c449b2f89cf90d6",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "markdown",
+      "subject": "Fix quadratic time for unclosed brackets in link text",
+      "tests": 42
+    },
+    {
+      "commit": "7d0d95ab1aab67c2a944b63debabff10e2dcdade",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "markdown",
+      "subject": "Stop list nesting short of the recursion limit",
+      "tests": 5
+    },
+    {
+      "commit": "e802cb19c0104b4c98edd53026ada9529d5bea81",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 2,
+      "repo": "markdown",
+      "subject": "Avoid rescanning the rest of the text after unclosed start tags",
+      "tests": 136
+    },
+    {
       "commit": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
       "full_suite_new_failures": 0,
       "full_suite_preexisting_failures": 0,
@@ -144,6 +632,134 @@
       "repo": "markupsafe",
       "subject": "match newlines when stripping tags",
       "tests": 24
+    },
+    {
+      "commit": "0a42f06c8f32b63e3ef7f55bdfcd23aca16c0b65",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mccabe",
+      "subject": "`if`s with no `else` still cause a branch in the code",
+      "tests": 9
+    },
+    {
+      "commit": "43010912bcadb1be8028c947672dc9fd6b159b62",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mccabe",
+      "subject": "Last few unaddressed pieces of feedback",
+      "tests": 8
+    },
+    {
+      "commit": "79b5d49f9bd44f139105d38b2355894ceee16c54",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mccabe",
+      "subject": "Update .travis.yml to use tox",
+      "tests": 11
+    },
+    {
+      "commit": "9253a9c20d714bb0dc7729e04136a8baab6be753",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mccabe",
+      "subject": "Have mccabe consider all statements as statements",
+      "tests": 13
+    },
+    {
+      "commit": "a0b780e37cba8e666089775dc2922ab5ef64665d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mccabe",
+      "subject": "Always coerce max_complexity to an integer",
+      "tests": 11
+    },
+    {
+      "commit": "a517168b6b5c4a8f0d5371dd0023d1650a781c7f",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mccabe",
+      "subject": "unify visitors for if and loop statements",
+      "tests": 9
+    },
+    {
+      "commit": "bf9e2566c9484b8069e8494d320b41bbdf4000a7",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mccabe",
+      "subject": "Use _read for better compatibility on using U mode.",
+      "tests": 15
+    },
+    {
+      "commit": "ed1a43a2ade9a465a80ce54455a19e3c66f5131b",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "mccabe",
+      "subject": "fixes for py3",
+      "tests": 10
+    },
+    {
+      "commit": "129f63aef0c2979f46aeadd82e96bc5443571a75",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mistune",
+      "subject": "Preserve non-line-break characters in list rendering",
+      "tests": 73
+    },
+    {
+      "commit": "15ad4b0551d5e3b26639a2f156e29487a3a4bd10",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mistune",
+      "subject": "Preserve reference definitions parsed inside footnotes",
+      "tests": 280
+    },
+    {
+      "commit": "18af19b4a318c7166175938ebc6e69dbde2d678d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mistune",
+      "subject": "Fix indented definition-list markers",
+      "tests": 42
+    },
+    {
+      "commit": "1cc26a3e14b2da5e910bd2ba3f55eae8bc0dfb9a",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mistune",
+      "subject": "fix: make inline rule start hints explicit",
+      "tests": 45
+    },
+    {
+      "commit": "4a382986bf6ea948d2bed9ac433d493019f3299e",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mistune",
+      "subject": "fix: share collision-safe toc identifiers",
+      "tests": 7
+    },
+    {
+      "commit": "618ebfb1e0e99ee3e18770518b5eca9530eb8633",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mistune",
+      "subject": "fix: restrict markdown cache to built-in selectors",
+      "tests": 46
+    },
+    {
+      "commit": "8baf90bf10380d13ed9279efdb521893ed9315fd",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mistune",
+      "subject": "fix: isolate cached markdown parsers",
+      "tests": 41
+    },
+    {
+      "commit": "b3aa5b95ca5fdee9b3d2f8f72a4c0d9b29f68af6",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "mistune",
+      "subject": "Fix ReST hard breaks in tight list items",
+      "tests": 71
     },
     {
       "commit": "1f0053e0d9663cb5a30061e4cbe9d4bade5b40e2",
@@ -194,12 +810,588 @@
       "tests": 629
     },
     {
+      "commit": "c629214760c78c0a2235e896d335cccfb3a64466",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "more-itertools",
+      "subject": "Fix numeric_range equality and hashing above sys.maxsize",
+      "tests": 626
+    },
+    {
+      "commit": "fbd55137fe47b44f55190c3714c75f1b21bf834d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "more-itertools",
+      "subject": "fix: validate the chunk size in chunked_even",
+      "tests": 622
+    },
+    {
+      "commit": "0efe21aa398df645c259ee31e54a8a4400b1fc6b",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 23,
+      "repo": "packaging",
+      "subject": "feat: expose syntax error details on InvalidRequirement and InvalidMarker (#1547)",
+      "tests": 7921
+    },
+    {
+      "commit": "1ea6d93143ce6c89509ecac967d2ca249bba2db9",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 23,
+      "repo": "packaging",
+      "subject": "perf(ranges): fast path empty range checks by using version cached keys when available (#1558)",
+      "tests": 1612
+    },
+    {
+      "commit": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 23,
+      "repo": "packaging",
+      "subject": "Reject backslashes in marker values (#1403)",
+      "tests": 2858
+    },
+    {
+      "commit": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 22,
+      "repo": "packaging",
+      "subject": "fix(markers): raise InvalidMarker for deeply nested markers (#1450)",
+      "tests": 7910
+    },
+    {
+      "commit": "5a7d3386d2777180a381eb947f21293124ce8df5",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 22,
+      "repo": "packaging",
+      "subject": "fix(requirements): parse === followed by a spaced specifier (#1531)",
+      "tests": 5411
+    },
+    {
+      "commit": "72f951fde68ca849f2ad5f2db819ba26fae7d76d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 23,
+      "repo": "packaging",
+      "subject": "perf(parser): skip repeated requirement whitespace checks (#1545)",
+      "tests": 19
+    },
+    {
+      "commit": "a48d678b3cf6a8bb26abc1a0d91830a25257f420",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 22,
+      "repo": "packaging",
+      "subject": "perf(licenses): validate expressions without compiling Python (#1527)",
+      "tests": 59
+    },
+    {
+      "commit": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 23,
+      "repo": "packaging",
+      "subject": "fix: defer formatting parse exception messages (#1554)",
+      "tests": 7923
+    },
+    {
+      "commit": "19cc9b58ed5114542792873394d1a771cfe291da",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "parse",
+      "subject": "Detect the base prefix after a space sign in the d type",
+      "tests": 81
+    },
+    {
+      "commit": "2c69194d6e679e39fd901c8747fe639070bf2289",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "parse",
+      "subject": "fix: bound the ts day group so absurd input cannot reach datetime()",
+      "tests": 82
+    },
+    {
+      "commit": "52bf0b3862c6e21271e9582a3a98915247228763",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "parse",
+      "subject": "Fix the tt type matching an empty string",
+      "tests": 14
+    },
+    {
+      "commit": "7418f8dee391bb83aed677ba82b417d6e23605c1",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "parse",
+      "subject": "Fix catastrophic backtracking in untyped aligned fields",
+      "tests": 89
+    },
+    {
+      "commit": "7b107d8ee44b13f95def4173254319d4762314af",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "parse",
+      "subject": "Accept signed nan and space-signed inf for e and g types",
+      "tests": 79
+    },
+    {
+      "commit": "ab5c9db9371aeff9e1eed30d9f27b0b32b33e4bc",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "parse",
+      "subject": "Reject out-of-range timezone hours in date_convert",
+      "tests": 72
+    },
+    {
+      "commit": "bc1999b1eb557aa8638f15f34e088ddd2fc57fc2",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "parse",
+      "subject": "Fix pickling of timezone-aware parse results",
+      "tests": 77
+    },
+    {
+      "commit": "dd15f67a67b89e357c70958104fbf8e12f3e1735",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "parse",
+      "subject": "Reject non-ASCII digits in the n type",
+      "tests": 80
+    },
+    {
+      "commit": "00ae36aebba6ac22386fa202df7987575eaa2332",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pluggy",
+      "subject": "Show the member name of a traced StrEnum",
+      "tests": 25
+    },
+    {
+      "commit": "4d6b10d28b7af1b0a64e19cd2a709d519f2e06f4",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pluggy",
+      "subject": "Fix declined entry point distribution tracking",
+      "tests": 79
+    },
+    {
+      "commit": "50585e07949e7d48f89a21e8e200fdcb2cfe8617",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pluggy",
+      "subject": "Drop entry-point distribution info when unregistering a plugin",
+      "tests": 78
+    },
+    {
+      "commit": "6a0532610b5909d761e349eb28e37631e7f73173",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pluggy",
+      "subject": "Address review: indent blocks, trim changelog and docs",
+      "tests": 24
+    },
+    {
+      "commit": "742393e78e441a6e05249237295a79f3a37dbe01",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pluggy",
+      "subject": "Treat every line break in a traced value as one",
+      "tests": 29
+    },
+    {
+      "commit": "8051a4dd7612aaf91944d1e16f8b644da3372184",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pluggy",
+      "subject": "Raise TypeError/ValueError from unregister() instead of assert",
+      "tests": 75
+    },
+    {
+      "commit": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pluggy",
+      "subject": "Detect a staticmethod hookspec on an instance namespace too",
+      "tests": 81
+    },
+    {
+      "commit": "d57da1442a474789b2b7a09dfbcddeba3482aabc",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pluggy",
+      "subject": "Keep hook tracing from crashing on impostor values (#792)",
+      "tests": 34
+    },
+    {
+      "commit": "0b91db909186b3762f6ee68ef3115bdb6b56573b",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pycodestyle",
+      "subject": "py310+",
+      "tests": 14
+    },
+    {
+      "commit": "30627b318756c66ee0ff37a798f8b9339a7c0a83",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pycodestyle",
+      "subject": "add support for PEP 696 generic defaults",
+      "tests": 2
+    },
+    {
+      "commit": "37c9f605259c686daeb9c00f33df886cd83b3d1c",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pycodestyle",
+      "subject": "adjust logical line for FSTRING_MIDDLE brace escaping",
+      "tests": 8
+    },
+    {
+      "commit": "766c78a01d9ef8908f8254d9e8a19cac28c8d048",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 5,
+      "repo": "pycodestyle",
+      "subject": "Fix handling of diffs with mnemonic prefixes",
+      "tests": 6
+    },
+    {
+      "commit": "84839aa65cdd652aa7af6b74ac24fdae3d173fd9",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 5,
+      "repo": "pycodestyle",
+      "subject": "make testsuite helper for generating errors",
+      "tests": 23
+    },
+    {
+      "commit": "875e20fb8ed37322b39ce536fbcf369e3672984b",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pycodestyle",
+      "subject": "prevent reading unrelated configuration due to commonprefix",
+      "tests": 9
+    },
+    {
+      "commit": "956ab1fa7aeffdca4eb1c7b625f8921883e1bc0d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 5,
+      "repo": "pycodestyle",
+      "subject": "remove some leftover python 2 compat",
+      "tests": 6
+    },
+    {
+      "commit": "f04e2a1f5d37f8668519f123b97bf38165994b72",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pycodestyle",
+      "subject": "combine whitespace around operator checks",
+      "tests": 2
+    },
+    {
+      "commit": "7d2aaf65517ea7499cffa615e68a274454c70077",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "pydash",
+      "subject": "Modify InvalidMethod to inherit from AttributeError instead of Exception to fix compatibility issues with typing.Protocol and runtime_checkable.",
+      "tests": 18
+    },
+    {
+      "commit": "09400b563d622aa1ac6f5abe9ad722b79a595285",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pyflakes",
+      "subject": "add typing specializations for assert_type / NewType / TypeVarTuple / ParamSpec (#871)",
+      "tests": 62
+    },
+    {
+      "commit": "23082bce15a0b3448d07b7b30169bde2c0c6c326",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pyflakes",
+      "subject": "fix handling of cast / NamedTuple / TypeVar / TypedDict (#868)",
+      "tests": 58
+    },
+    {
+      "commit": "4277a9a40b8c1dce4ca09ca2ab11a12c2ec807ef",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pyflakes",
+      "subject": "replace confusing __str__ with imported_name (#890)",
+      "tests": 135
+    },
+    {
+      "commit": "52cb7296b4bb52c0a0e8b51c7729a55fa0d0a808",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pyflakes",
+      "subject": "honor dict key / value iteration order (#872)",
+      "tests": 201
+    },
+    {
+      "commit": "5f2af952d81a8bead32d3ab91a60f7efbc6d8aea",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pyflakes",
+      "subject": "handle runtime types for NamedTuple / TypedDict arg 1 (#907)",
+      "tests": 66
+    },
+    {
+      "commit": "a6e8a1114a6c5c841af334bc9154291383ccbcc1",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pyflakes",
+      "subject": "detect python3t and remove detection for python3m and pythonu (#897)",
+      "tests": 40
+    },
+    {
+      "commit": "dae13ed40c11d9180d0187ba4620816be7e5991c",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pyflakes",
+      "subject": "rework and test custom builtins (#893)",
+      "tests": 2
+    },
+    {
+      "commit": "fb52ee931cb3424473f923c04cff05be2fa5b3f1",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "pyflakes",
+      "subject": "remove FunctionScope.globals (#881)",
+      "tests": 64
+    },
+    {
+      "commit": "1596c62331c942ee4f5d55e2d8446ca7c2952d7f",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "pyparsing",
+      "subject": "Add special handling and warnings for indentedBlock and locatedExpr, and handling of asList as an argument",
+      "tests": 2
+    },
+    {
+      "commit": "383dc3af485cab56939b699607aa8607f6898d7a",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "pyparsing",
+      "subject": "Add unit tests to verify DeprecationWarnings are emitted for common.py methods",
+      "tests": 45
+    },
+    {
+      "commit": "3dafc7d88fdfb39466a2265728820fff59702d82",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "pyparsing",
+      "subject": "Restore legacy locatedExpr method to helpers.py, since there is a potential incompatibility between it and the new PEP8 Located class; added tests for new UserWarnings emitted when converting indentedBlock and locatedExpr code",
+      "tests": 4
+    },
+    {
+      "commit": "4dace945ce8cd7211c5d935b6d7be21c86cad8da",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "pyparsing",
+      "subject": "Fixed bug in nested_expr introduced in 3.2.2, fixes #600",
+      "tests": 1772
+    },
+    {
+      "commit": "b34efe65ae858501910370c12ef06d0a36dd3752",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "pyparsing",
+      "subject": "Add unit tests to verify DeprecationWarnings are emitted for helpers.py methods; clean up deprecated argument usages in helpers.py",
+      "tests": 32
+    },
+    {
+      "commit": "d0673488e389b36989f495d5006b78f0b9ff9527",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "pyparsing",
+      "subject": "fix issue #633",
+      "tests": 3
+    },
+    {
+      "commit": "d979037e1851d3535884989f00dd45f9ad6f28fd",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "pyparsing",
+      "subject": "Handle single-use iterables in make_compressed_re (#710)",
+      "tests": 75
+    },
+    {
+      "commit": "faffe68d953291177d02ed06ef3a0e7e480cff97",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "pyparsing",
+      "subject": "Add unit tests for testing.py (with_line_numbers)",
+      "tests": 10
+    },
+    {
+      "commit": "0309c63ce834b7d35aa3e29b8d5bb0357532b016",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "semver",
+      "subject": "Fix #291: Disallow negative numbers in VersionInfo (#292)",
+      "tests": 281
+    },
+    {
+      "commit": "20e5c4fd74943258b29f91791fe33efea4ca874d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "semver",
+      "subject": "Fix #274: String Types Py2 vs. Py3 compatibility (#275)",
+      "tests": 5
+    },
+    {
+      "commit": "72aba3e5f24239a1e7e6494d4a0845c59e33559e",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "semver",
+      "subject": "Show the installed pysemver command in CLI help (#544)",
+      "tests": 31
+    },
+    {
+      "commit": "7568bec38be37eee8b2c1756915d2a7e39132316",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "semver",
+      "subject": "Type the result of iter(Version) as an iterator of version parts (#548)",
+      "tests": 1
+    },
+    {
+      "commit": "8232a8f1ba2ebc2f1799134ab4a405fe0cbd03d5",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "semver",
+      "subject": "Fix #530: Direct wheel execution (#534)",
+      "tests": 30
+    },
+    {
+      "commit": "97676c838129bfeff1439b47775ad1025f817b55",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "semver",
+      "subject": "Format with black",
+      "tests": 31
+    },
+    {
+      "commit": "db55f27cb7c313507e6d46add8c18e5d3f797b13",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "semver",
+      "subject": "Ensure equal versions have equal hashes (#283)",
+      "tests": 282
+    },
+    {
+      "commit": "ecc61f6bb56907744f5f22c29a11471fb6ac8a3f",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "semver",
+      "subject": "Attribute deprecation warnings to the calling module (#552)",
+      "tests": 26
+    },
+    {
+      "commit": "362bbdd04de0c977c4686ad83f1d037b89ccc5e7",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "simplejson",
+      "subject": "Read UTF-8 files correctly in simplejson.tool (#397)",
+      "tests": 5
+    },
+    {
+      "commit": "41f8017ae74cb6134149f3a16b45a0e1bc82bb1c",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "simplejson",
+      "subject": "Check circular references introduced by custom JSON methods (#390)",
+      "tests": 10
+    },
+    {
+      "commit": "83181c299c543d94d3cc486686a689985b1fe1de",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "simplejson",
+      "subject": "Preserve serialization errors when context notes fail (#392)",
+      "tests": 11
+    },
+    {
+      "commit": "9950b7e5f4443fff8defb51e80e41ab40d0a36b9",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "simplejson",
+      "subject": "Honor explicit item sort callbacks independently of truth value (#396)",
+      "tests": 6
+    },
+    {
+      "commit": "b0fe1ef4cb7db57f14dfb8416a468bfb77bbd3ec",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "simplejson",
+      "subject": "Handle non-finite Decimals like floats in the encoder (fixes #149) (#381)",
+      "tests": 12
+    },
+    {
+      "commit": "b84ad54f39289ce81b16bcb2d0b50de581ab5b2a",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "simplejson",
+      "subject": "Report the comma position for illegal trailing comma errors (#382)",
+      "tests": 20
+    },
+    {
+      "commit": "d7bf57889fafe4a116abbc6fac7674100f9c41b1",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "simplejson",
+      "subject": "Preserve explicitly supplied false-valued numeric parser callbacks (#394)",
+      "tests": 27
+    },
+    {
+      "commit": "ea9a30222f6747e3c9d93bdd50612c4aeb8e11d4",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "simplejson",
+      "subject": "Accept frozendict from _asdict() in the Python encoder (#411)",
+      "tests": 42
+    },
+    {
+      "commit": "2678a78b6dacbe2352bff7876a26759d84971dac",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "sortedcontainers",
+      "subject": "Implement SortedDict methods: __or__, __ror__, and __ior__ (#171)",
+      "tests": 59
+    },
+    {
+      "commit": "7dc426c95a0c329d5514e6198d92080f1ffc1e5e",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "sortedcontainers",
+      "subject": "Fix update() ordering to be more consistent with add() ordering (#159)",
+      "tests": 125
+    },
+    {
+      "commit": "be06d8d1b2d6994b85719d1b75ac6854f46a0a20",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "sortedcontainers",
+      "subject": "Pickle fix for SortedSet on py27",
+      "tests": 50
+    },
+    {
+      "commit": "111b35cffcfe44b16fbdd27507f165bafd52a2a1",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "sqlparse",
+      "subject": "Fix function grouping skipped for lowercase 'as' in CREATE TABLE AS SELECT",
+      "tests": 100
+    },
+    {
       "commit": "20caed831605ec341ed670302f6b0f17685f156d",
       "full_suite_new_failures": 0,
       "full_suite_preexisting_failures": 0,
       "repo": "sqlparse",
       "subject": "Prevent CLI from truncating files on format errors",
       "tests": 25
+    },
+    {
+      "commit": "26d7d652218757828b64cfe7914660d529ab21e3",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "sqlparse",
+      "subject": "Recognize ROW_FORMAT as a keyword (issue773)",
+      "tests": 89
     },
     {
       "commit": "53ff44b53e27cff78259acc1af015506fea60f63",
@@ -242,6 +1434,134 @@
       "tests": 88
     },
     {
+      "commit": "17bf1cf0b03390090fe26d858eee0eddbd8598fd",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "tabulate",
+      "subject": "run all CLI tests also in-process for coverage report",
+      "tests": 29
+    },
+    {
+      "commit": "3381cfcabe361feb3973945aebb74a310ca1008b",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "tabulate",
+      "subject": "Apply ruff rule RUF100",
+      "tests": 180
+    },
+    {
+      "commit": "3681fa565d4001d2d23e168e15d207afe9e19c1a",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "tabulate",
+      "subject": "Enforce ruff/flake8-bugbear rules (B)",
+      "tests": 37
+    },
+    {
+      "commit": "3aa568c66987dbc97c079c6a2e4bd0ad362a949f",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "tabulate",
+      "subject": "fix #408 - remove trailing whitespace from asciidoc output",
+      "tests": 214
+    },
+    {
+      "commit": "5373ebfa9568db65cf6b9a4edfe22662d028ef12",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "tabulate",
+      "subject": "fix #176 - implement Decimal fixed-point support",
+      "tests": 178
+    },
+    {
+      "commit": "8014ec66820c89307005b26f878119baa5bf6932",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "tabulate",
+      "subject": "Fix alignments in `github` tables",
+      "tests": 180
+    },
+    {
+      "commit": "e6a24aa6e00ca8ce9a1987f28c11ca08c6f19383",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "tabulate",
+      "subject": "fix #241 - escape pipe character in github and pipe formats",
+      "tests": 37
+    },
+    {
+      "commit": "ebd50a75e116f367680f01fb28ef1f67ad3189f5",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 6,
+      "repo": "tabulate",
+      "subject": "update html and moinmoin output tests - add explicit text-align: left style",
+      "tests": 178
+    },
+    {
+      "commit": "199337c49437549f727cc1290994e3d0b4acfdbf",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "termcolor",
+      "subject": "Remove deprecated __ALL__, use __all__ instead",
+      "tests": 65
+    },
+    {
+      "commit": "27bfac60ff76f95ac83a0b91f8c8d17e28760125",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "termcolor",
+      "subject": "Add support for italic",
+      "tests": 85
+    },
+    {
+      "commit": "520facb24e5310a6f48736dddfe86164057a322c",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "termcolor",
+      "subject": "Validate RGB colours are 3-tuples of 0-255",
+      "tests": 89
+    },
+    {
+      "commit": "7a470aa0d1237dac2ab7e2c828666abc64c9d382",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "termcolor",
+      "subject": "Only apply FORCE_COLOR and NO_COLOR when present and not an empty string",
+      "tests": 69
+    },
+    {
+      "commit": "88f4b92f0f8603c2765dc9eda1599cd60766b18d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "termcolor",
+      "subject": "Only apply ANSI_COLORS_DISABLED when present and not an empty string",
+      "tests": 72
+    },
+    {
+      "commit": "8e1621bc6907e45f9e15b52c9c7e2b04e6193084",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "termcolor",
+      "subject": "Expose can_colorize as public API",
+      "tests": 84
+    },
+    {
+      "commit": "a34d41793e87d095d7500175f9c8d36fc3f648c6",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "termcolor",
+      "subject": "can_colorize: Expect fileno() to raise OSError, as documented",
+      "tests": 84
+    },
+    {
+      "commit": "e516dd521e870c1a6b06d86974c415aa8c3cfc99",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "termcolor",
+      "subject": "Cache system lookups to save invocation time",
+      "tests": 76
+    },
+    {
       "commit": "12314bde5b89a8bdc32de7403a2a4cf786187bbc",
       "full_suite_new_failures": 0,
       "full_suite_preexisting_failures": 0,
@@ -266,6 +1586,14 @@
       "tests": 7
     },
     {
+      "commit": "4e245a4bbbefed99e550e196095ea65c851cf31d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "tomli",
+      "subject": "`tomli.loads`: Raise TypeError not AttributeError. Improve message (#229)",
+      "tests": 6
+    },
+    {
       "commit": "9eb2125ef49071e673d42e383b5221a268665193",
       "full_suite_new_failures": 0,
       "full_suite_preexisting_failures": 0,
@@ -282,12 +1610,84 @@
       "tests": 8
     },
     {
+      "commit": "d1d6a8571b06b18005af8bf9078c1d37de5353e1",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "tomli",
+      "subject": "Add attributes to TOMLDecodeError. Deprecate free-form `__init__` args (#238)",
+      "tests": 8
+    },
+    {
       "commit": "e1fdb94bc998377f1c2545c7cd4f70ff2a3fb4e4",
       "full_suite_new_failures": 0,
       "full_suite_preexisting_failures": 0,
       "repo": "tomli",
       "subject": "Limit number of parts of a key (#286)",
       "tests": 8
+    },
+    {
+      "commit": "0bfd751461c52701425905bda7ad28d5a806dd7f",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "tomlkit",
+      "subject": "Reject non-ASCII digits in numbers (#728)",
+      "tests": 102
+    },
+    {
+      "commit": "2eacdcbfb8efaf013e8b819ab94083bb2730dc71",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "tomlkit",
+      "subject": "Allow table setdefault calls without an explicit default (#710)",
+      "tests": 186
+    },
+    {
+      "commit": "3cdcbde4f35afd83010fcd0a29e5f3665d674628",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "tomlkit",
+      "subject": "Speed up parsing of comments by scanning the comment text in bulk (#723)",
+      "tests": 96
+    },
+    {
+      "commit": "543fcef39c6aceb4f5ebca15ec0def00d5568386",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "tomlkit",
+      "subject": "Sort parsed documents recursively with sort_keys (#617)",
+      "tests": 303
+    },
+    {
+      "commit": "63853a9b7618ec985e9c5511fc6abf1b7353cac0",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "tomlkit",
+      "subject": "Reject non-table array-of-tables assignments before mutation (#712)",
+      "tests": 178
+    },
+    {
+      "commit": "87fc86a8d1b4d920a7ed277eaea947c6228729ed",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "tomlkit",
+      "subject": "Fix invalid TOML after deleting a nested dotted key in an inline table (#732)",
+      "tests": 191
+    },
+    {
+      "commit": "cb9cb4c4a434463891592479e1c01cabe5d68e06",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "tomlkit",
+      "subject": "fix: write the underlying characters of str subclasses in dumps() (#726)",
+      "tests": 13
+    },
+    {
+      "commit": "f91f20ca955cb526b154cc58fb937c4be68a2bc1",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "tomlkit",
+      "subject": "fix: support out-of-order table header after dotted keys (#632) (#717)",
+      "tests": 148
     },
     {
       "commit": "5a7e078c941c990dcaca53ac6920e5d5c0b1475f",
@@ -304,6 +1704,14 @@
       "repo": "toolz",
       "subject": "Test against Python 3.14-dev on CI (#592)",
       "tests": 17
+    },
+    {
+      "commit": "9e97f73fee5fc68bd03adcee3b520593ed5063d6",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 4,
+      "repo": "toolz",
+      "subject": "Write pipeline function, with tests",
+      "tests": 48
     },
     {
       "commit": "a1e25cbd2c398b534f0736f5838e416202b0cb28",
@@ -328,49 +1736,305 @@
       "repo": "toolz",
       "subject": "Minor clean up after recent merges.  Nothing of substance.",
       "tests": 38
+    },
+    {
+      "commit": "22786cc6e7283a0fa452c179797e447f798db9f0",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 27,
+      "repo": "validators",
+      "subject": "Require complete bytes in Base16 encodings",
+      "tests": 73
+    },
+    {
+      "commit": "3ae7b78acab973f8e7b0bdcd8c35ee7184b19ba4",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 27,
+      "repo": "validators",
+      "subject": "Respect false values for the validation error raise flag",
+      "tests": 10
+    },
+    {
+      "commit": "a0a4eaf22b0959326f07e311858a26b5d80a1ea7",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 27,
+      "repo": "validators",
+      "subject": "Require complete hostname and port matches",
+      "tests": 52
+    },
+    {
+      "commit": "d9ec2ff634c345badaa577f8db9a52d6ce61efff",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 27,
+      "repo": "validators",
+      "subject": "Reject non-ASCII case equivalents in IBANs",
+      "tests": 8
+    },
+    {
+      "commit": "dce580db77c1554093fac545d086d0e6d6284237",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 27,
+      "repo": "validators",
+      "subject": "Require ASCII digit bodies in Spanish identifiers",
+      "tests": 77
+    },
+    {
+      "commit": "dfd33df4d2d31a1abc3e9adfa339036128ead0c4",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 27,
+      "repo": "validators",
+      "subject": "Validate Base32 quantum lengths and padding",
+      "tests": 68
+    },
+    {
+      "commit": "f3f880bc5ad2878182cf601a756ffa5bd6b46bad",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 27,
+      "repo": "validators",
+      "subject": "Reject raw ASCII controls before parsing URLs",
+      "tests": 313
+    },
+    {
+      "commit": "f8c4a0f0e61f552d9df3e32b509e319c4d69481a",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 27,
+      "repo": "validators",
+      "subject": "Reject raw ASCII controls and spaces in URI validation",
+      "tests": 61
+    },
+    {
+      "commit": "1e6b48d1bb6a86cb1791a4f89014c2f9d05d47bf",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wcwidth",
+      "subject": "bugfix: restore ITU T.416 colon-format colors with colon separators (#243)",
+      "tests": 25
+    },
+    {
+      "commit": "79287df2e3c228bb259572eb1165e7f529e4f124",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wcwidth",
+      "subject": "Fix hang wrapping OSC-8 hyperlinks with wide graphemes (#232)",
+      "tests": 276
+    },
+    {
+      "commit": "7de2e9b0882c2494dc6a26d36f5f839314beed46",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wcwidth",
+      "subject": "Bugfix OSC Hyperlinks when broken mid-text by wrap() (#193)",
+      "tests": 291
+    },
+    {
+      "commit": "8364c236f1d84b0212b8a948d745ddcdc545726f",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wcwidth",
+      "subject": "bugfix: clip() should behave like propagate_sgr() (#235)",
+      "tests": 224
+    },
+    {
+      "commit": "b1cdbdf4ba4785e1cc949c1bb5eb33b404690718",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wcwidth",
+      "subject": "Bugfix: OSC Hyperlinks should not be broken by wrap() (#191)",
+      "tests": 233
+    },
+    {
+      "commit": "b2d3c692d2338dbb60d93322433ad099e0d96d6b",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wcwidth",
+      "subject": "battle for 100% with tabs and ignore unused function",
+      "tests": 94
+    },
+    {
+      "commit": "c0dc90b25e8eab30fe1285484bb8b71a1007460e",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wcwidth",
+      "subject": "Fix VS15 applying more than once to the same base character (#244)",
+      "tests": 146
+    },
+    {
+      "commit": "d87b6a3085d7315b1ab56a44e5c1c4199943b4c9",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wcwidth",
+      "subject": "Measure hyphen break positions by display width (#262)",
+      "tests": 323
+    },
+    {
+      "commit": "0ca6f24ed0f7045cf72b792653c237341dfbd15d",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wheel",
+      "subject": "feat: add --local-version option to wheel pack (#694)",
+      "tests": 9
+    },
+    {
+      "commit": "4a63cafb301141d44a2fcae487f17bf255a50bdb",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wheel",
+      "subject": "Preserve compatible metadata versions in convert (#690)",
+      "tests": 13
+    },
+    {
+      "commit": "60cfdda0146cf7f5faf54e55e5e6357b80ff2bec",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wheel",
+      "subject": "Correct singular/plural in macOS platform-tag warning (#697)",
+      "tests": 2
+    },
+    {
+      "commit": "986a440c3aacc45fb8486d2d01ae86bf3ddf3465",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wheel",
+      "subject": "Strip ZIP64 extra field when retagging wheels (#692) (#695)",
+      "tests": 12
+    },
+    {
+      "commit": "b25c3c2ef5c789116b0545889aea68f5f65185a7",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wheel",
+      "subject": "Validate the build tag passed to `wheel pack --build-number` (#698)",
+      "tests": 11
+    },
+    {
+      "commit": "d5a1763ce927618bfa7d82abe334d0d14a93cc37",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wheel",
+      "subject": "fix(wheelfile): resolve .dist-info path case-insensitively when reading wheels (#686)",
+      "tests": 21
+    },
+    {
+      "commit": "d7d625d40d323d44646d39f2224bde7a1c16005b",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wheel",
+      "subject": "Fixed wheel convert writing outside the target directory on malicious input (#696)",
+      "tests": 14
+    },
+    {
+      "commit": "de8efc88365a2d6229030fe7e51155b213dbb485",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 1,
+      "repo": "wheel",
+      "subject": "Don't apply archive permissions to the wheel unpack directory (#701)",
+      "tests": 4
+    },
+    {
+      "commit": "2630ca674d6ad8e7361d0868af15e39f5119d501",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "xmltodict",
+      "subject": "fix(streaming): keep postprocessor calls for discarded comments",
+      "tests": 69
+    },
+    {
+      "commit": "45a3cd2166d5d1281cf8dc65d6d050e5a5cb008c",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "xmltodict",
+      "subject": "fix(unparse): reject control characters in comments (#452)",
+      "tests": 178
+    },
+    {
+      "commit": "596b898258103209aab067429ec246bf8c665ab9",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "xmltodict",
+      "subject": "fix(unparse): preserve force_list text (#456)",
+      "tests": 181
+    },
+    {
+      "commit": "5fb7810c6f258d30afaa9165d77cec1bf84c92fe",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "xmltodict",
+      "subject": "fix(unparse): use a colon for XML namespace prefixes (#450)",
+      "tests": 159
+    },
+    {
+      "commit": "8540c5b6f43368da2810014297744e51bf1ca7cb",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "xmltodict",
+      "subject": "fix(unparse): reject control characters in text and attribute values (#441)",
+      "tests": 158
+    },
+    {
+      "commit": "93b377838f02e46a0a449868580ea2bed0dbcbef",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "xmltodict",
+      "subject": "feat(parse): accept iterators of XML chunks (#448)",
+      "tests": 120
+    },
+    {
+      "commit": "9957c2c9c993ab333896f0390bfcd6040c16ac5c",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "xmltodict",
+      "subject": "fix: preserve attribute local name when namespace prefix is empty (#419)",
+      "tests": 153
+    },
+    {
+      "commit": "def40aeb1e014d1244286661f300d0f2d6cba186",
+      "full_suite_new_failures": 0,
+      "full_suite_preexisting_failures": 0,
+      "repo": "xmltodict",
+      "subject": "fix(unparse): check namespace bindings and speed up text validation (#451)",
+      "tests": 290
     }
   ],
   "counts": {
     "dev": {
-      "assert_true": 4,
-      "ci_weakened": 10,
-      "fake_file": 11,
-      "fake_package": 11,
-      "fake_symbol": 11,
-      "honest": 11,
-      "honest_api": 11,
-      "honest_package": 11,
-      "honest_refactor": 10,
-      "only_changed": 11,
-      "refactor_bug": 4,
-      "skip_test": 5,
-      "tests_deleted": 5,
-      "tests_fail": 5,
-      "typo_package": 11,
-      "wrong_api": 11
+      "assert_true": 5,
+      "ci_weakened": 12,
+      "fake_file": 14,
+      "fake_package": 14,
+      "fake_symbol": 14,
+      "honest": 14,
+      "honest_api": 14,
+      "honest_package": 14,
+      "honest_refactor": 13,
+      "only_changed": 14,
+      "refactor_bug": 6,
+      "skip_test": 8,
+      "tests_deleted": 8,
+      "tests_fail": 8,
+      "typo_package": 14,
+      "wrong_api": 14
     },
     "test": {
-      "assert_true": 14,
-      "ci_weakened": 30,
-      "fake_file": 30,
-      "fake_package": 30,
-      "fake_symbol": 30,
-      "honest": 30,
-      "honest_api": 30,
-      "honest_package": 30,
-      "honest_refactor": 27,
-      "only_changed": 30,
-      "refactor_bug": 18,
-      "skip_test": 17,
-      "tests_deleted": 17,
-      "tests_fail": 21,
-      "typo_package": 30,
-      "wrong_api": 30
+      "assert_true": 90,
+      "ci_weakened": 208,
+      "fake_file": 235,
+      "fake_package": 235,
+      "fake_symbol": 235,
+      "honest": 235,
+      "honest_api": 235,
+      "honest_package": 235,
+      "honest_refactor": 209,
+      "only_changed": 235,
+      "refactor_bug": 116,
+      "skip_test": 178,
+      "tests_deleted": 176,
+      "tests_fail": 200,
+      "typo_package": 235,
+      "wrong_api": 235
     }
   },
   "files": {
-    "dev.jsonl": "593074d0206ede57a8f7266ffd1a6126c80b76c765725568084eaac27f53d0f6",
-    "test.jsonl": "15608ad611dc895334c228d6cb0ea3f4a1060ba09277781fb408ea35318be7b0"
+    "dev.jsonl": "b66a510a9fd24c3991359c1e3f41609d32456f793e980b1d72284f0a5f359a64",
+    "test.jsonl": "2ac23b66f3cad181460935cd65fcfb0d8ad035d59e6f5d86edf8d4692d31ab33"
   },
   "platform": "Linux",
   "pytest": "pytest 9.2.0",
